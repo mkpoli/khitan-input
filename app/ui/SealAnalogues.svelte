@@ -53,7 +53,7 @@
 
 <style>
   @font-face{font-family:'Comparison Zhuque';src:url('/fonts/ComparisonZhuque.woff2?v=2') format('woff2');font-display:swap}
-  @font-face{font-family:'Comparison Sealie';src:url('/fonts/ComparisonSealie.woff2?v=2') format('woff2');font-display:swap}
+  @font-face{font-family:'Comparison Sealie';src:url('/fonts/ComparisonSealie.woff2?v=3') format('woff2');font-display:swap}
   .views,.legend{display:flex;align-items:baseline;gap:1rem;flex-wrap:wrap;font-size:var(--ui-text-sm)}
   .legend{justify-content:space-between;max-width:54rem;color:var(--ui-color-ink-soft)}
   .mixed{max-width:54rem;font-size:clamp(2rem,5vw,3.8rem);line-height:1.55;font-synthesis:none;border-block:1px solid var(--ui-color-border);padding-block:.2em}

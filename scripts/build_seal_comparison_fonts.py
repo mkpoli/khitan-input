@@ -17,7 +17,7 @@ parser.add_argument("zhuque", type=Path)
 args = parser.parse_args()
 rows = json.loads((ROOT / "data/seal/font/analogues.json").read_text())
 for family, source, digest, points in [
-    ("Sealie", args.sealie, "81b448889d484731ecc803a9514fd6888a29678bc28584fa11bfc540048e3581",
+    ("Sealie", args.sealie, "1c37cadc407130b9ae3ea9c6481bfcac58d57f417bf8e07c1dc8fe50e6c3e758",
      {int(row["smallSeal"][2:], 16) for row in rows}),
     ("Zhuque", args.zhuque, "5cb9aca8a85825a204ba58c9e975d8298e7370494b845694ee8a6882d0d6ed37",
      {ord(row["han"]) for row in rows}),

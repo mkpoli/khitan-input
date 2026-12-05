@@ -40,7 +40,7 @@ Sixteen proposed characters bring the font to 54 code points. These modern desig
 | U+18C52 | DZ-01 | 文 | U+3E9C6 | A detached slant above a horizontal. Only the descending right-hand entry of the crossing pair meets the horizontal. |
 | U+18C28 | DZ-07 | 八 | U+3D323 | Two separate, outward-falling strokes. The right entry rises higher and the inner gap stays open. |
 
-The Han columns illustrate changes of stroke treatment. Their pairings use `kSEAL_MCJK` in the [ids-input SealSources data](https://github.com/mkpoli/ids-input/blob/dbb49a933f301ee710dc88d580d77aee3456785d/data/seal-sources.txt.gz). The Han comparison uses [Zhuque Fangsong](https://github.com/mkpoli/ids-input/blob/dbb49a933f301ee710dc88d580d77aee3456785d/fonts/ZhuqueFangsong-Regular.woff2) and [Sealie](https://github.com/iebb/sealie/tree/303bf0b3c506bb3f1c39a868fe63d1e422a91d24/fonts). Each web subset contains the comparison characters listed above. The Khitan drawings use independent centrelines in `analogues.json`.
+The Han columns illustrate changes of stroke treatment. Their pairings use `kSEAL_MCJK` in the [ids-input SealSources data](https://github.com/mkpoli/ids-input/blob/dbb49a933f301ee710dc88d580d77aee3456785d/data/seal-sources.txt.gz). The Han comparison uses [Zhuque Fangsong](https://github.com/mkpoli/ids-input/blob/dbb49a933f301ee710dc88d580d77aee3456785d/fonts/ZhuqueFangsong-Regular.woff2) and [Sealie v1.4.0](https://github.com/iebb/sealie/releases/tag/v1.4.0). Each web subset contains the comparison characters listed above. The Khitan drawings use independent centrelines in `analogues.json`.
 
 ## Record
 
@@ -61,6 +61,6 @@ The Han columns illustrate changes of stroke treatment. Their pairings use `kSEA
 
 ```sh
 uv run scripts/build_seal_font.py
-uv run scripts/build_seal_comparison_fonts.py path/to/Sealie.woff path/to/ZhuqueFangsong-Regular.woff2
+uv run scripts/build_seal_comparison_fonts.py path/to/Sealie-Regular.ttf path/to/ZhuqueFangsong-Regular.woff2
 uv run tests/seal_gaps.py
 ```
