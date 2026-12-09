@@ -1,6 +1,7 @@
 {
  "app.name": "Khitan Input",
  "app.sites": "Sites",
+ "app.sites.atlas": "Glyph Atlas",
  "app.sites.tangut": "Tangut Input",
  "app.sites.jurchen": "Jurchen Input",
  "app.sites.ids": "IDS Workshop",

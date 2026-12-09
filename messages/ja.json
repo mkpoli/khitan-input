@@ -1,6 +1,7 @@
 {
  "app.name": "契丹文字入力",
  "app.sites": "サイト",
+ "app.sites.atlas": "字形大図譜",
  "app.sites.tangut": "西夏文字入力",
  "app.sites.jurchen": "女真文字入力",
  "app.sites.ids": "IDS工房",

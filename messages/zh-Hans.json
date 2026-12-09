@@ -1,6 +1,7 @@
 {
  "app.name": "契丹文输入",
  "app.sites": "网站",
+ "app.sites.atlas": "字形大图谱",
  "app.sites.tangut": "西夏文输入",
  "app.sites.jurchen": "女真文输入",
  "app.sites.ids": "IDS工坊",
