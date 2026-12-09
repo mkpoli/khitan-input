@@ -9,6 +9,7 @@
   const uid = $props.id()
   const SITES = [
     { id: 'khitan', href: '/', logo: '/favicon.svg', name: 'app.name' },
+    { id: 'atlas', href: 'https://glyphatlas.org/', logo: '/sites/glyph-atlas.svg', name: 'app.sites.atlas' },
     { id: 'tangut', href: 'https://tangut.mkpo.li/', logo: '/sites/tangut.svg', name: 'app.sites.tangut' },
     { id: 'jurchen', href: 'https://jurchen.mkpo.li/', logo: '/sites/jurchen.svg', name: 'app.sites.jurchen' },
     { id: 'ids', href: 'https://ids.mkpo.li/', logo: '/sites/ids.svg', name: 'app.sites.ids' },
