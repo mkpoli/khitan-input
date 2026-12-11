@@ -74,6 +74,15 @@ describe('page SEO', () => {
       expect(nodes.some(n => n.attrs.name === 'robots')).toBe(false)
       expect(nodes.find(n => n.attrs.rel === 'canonical')?.attrs.href).toBe('https://khitan.mkpo.li/syllabary')
       expect(nodes.find(n => n.attrs.property === 'og:url')?.attrs.content).toBe('https://khitan.mkpo.li/syllabary')
+      applySeo(null)
+      expect(doc.title).toBe('Page not found · Khitan Input')
+      expect(nodes.find(n => n.attrs.name === 'robots')?.attrs.content).toBe('noindex, nofollow')
+      expect(nodes.find(n => n.attrs.rel === 'canonical')).toBeUndefined()
+      expect(nodes.find(n => n.attrs.property === 'og:url')).toBeUndefined()
+      expect(nodes.find(n => n.attrs.property === 'og:title')?.attrs.content).toBe('Page not found · Khitan Input')
+      const say = (/** @type {string} */ key) => /** @type {Record<string, string>} */ (ja)[key]
+      applySeo(null, say)
+      expect(doc.title).toBe(`${ja['notFound.title']} · Khitan Input`)
     } finally {
       Object.defineProperty(globalThis, 'document', { value: prev, configurable: true, writable: true })
     }

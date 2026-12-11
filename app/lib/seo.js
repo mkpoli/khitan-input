@@ -57,14 +57,21 @@ export function seoOf(page, say = english) {
 }
 
 /**
- * Put a page's title, description and canonical address into the document.
- * @param {string} page
+ * The document title for an address no page answers at.
+ * @param {(key: string) => string} [say] the reader's language; English when left out
+ */
+export function notFoundTitle(say = english) {
+  return `${say('notFound.title')} · ${SITE.name}`
+}
+
+/**
+ * Put a page's title, description and canonical address into the document, or mark an unknown
+ * address as not found and noindex without claiming a canonical URL.
+ * @param {string | null} page
  * @param {(key: string) => string} [say] the reader's language; English when left out
  */
 export function applySeo(page, say = english) {
   if (typeof document === 'undefined') return
-  const { title, description, url } = seoOf(page, say)
-  document.title = title
   /** @param {string} selector @param {string} value @param {string} [attribute] @param {() => HTMLElement} [create] */
   const set = (selector, value, attribute = 'content', create) => {
     let element = document.head.querySelector(selector)
@@ -74,6 +81,21 @@ export function applySeo(page, say = english) {
     }
     element?.setAttribute(attribute, value)
   }
+  if (page === null) {
+    const title = notFoundTitle(say)
+    document.title = title
+    set('meta[name="robots"]', 'noindex, nofollow', 'content', () => {
+      const meta = document.createElement('meta')
+      meta.setAttribute('name', 'robots')
+      return meta
+    })
+    document.head.querySelector('link[rel="canonical"]')?.remove()
+    document.head.querySelector('meta[property="og:url"]')?.remove()
+    set('meta[property="og:title"]', title)
+    return
+  }
+  const { title, description, url } = seoOf(page, say)
+  document.title = title
   document.head.querySelector('meta[name="robots"]')?.remove()
   set('meta[name="description"]', description)
   set('link[rel="canonical"]', url, 'href', () => {
