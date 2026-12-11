@@ -13,6 +13,7 @@ export const PAGES = /** @type {const} */ ([
   { path: 'jurchen', label: 'nav.jurchen', hint: 'nav.jurchen.hint' },
   { path: 'seal', label: 'nav.seal', hint: 'nav.seal.hint' },
   { path: 'codes', label: 'nav.codes', hint: 'nav.codes.hint' },
+  { path: 'convert', label: 'nav.convert', hint: 'nav.convert.hint' },
 ])
 
 // Reached from links and the footer rather than the tabs.

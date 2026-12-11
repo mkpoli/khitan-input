@@ -25,6 +25,7 @@
   import Jurchen from './pages/Jurchen.svelte'
   import Seal from './pages/Seal.svelte'
   import Codes from './pages/Codes.svelte'
+  import Convert from './pages/Convert.svelte'
   import Documents from './pages/Documents.svelte'
   import About from './pages/About.svelte'
   import NotFound from './pages/NotFound.svelte'
@@ -34,7 +35,7 @@
 
   let settingsOpen = $state(false)
   let sponsorOpen = $state(false)
-  const FULL = new Set(['about', 'documents', 'large', 'jurchen', 'seal', 'codes'])
+  const FULL = new Set(['about', 'documents', 'large', 'jurchen', 'seal', 'codes', 'convert'])
 
   $effect(() => {
     applySeo(route.page, t)
@@ -124,6 +125,7 @@
         {:else if route.page === 'jurchen'}<Jurchen />
         {:else if route.page === 'seal'}<Seal />
         {:else if route.page === 'codes'}<Codes />
+        {:else if route.page === 'convert'}<Convert />
         {:else if route.page === 'documents'}<Documents />
         {:else if route.page === 'about'}<About />
         {:else}<NotFound />{/if}
