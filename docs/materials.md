@@ -19,6 +19,7 @@ Citations and terms are in `data/sources.tsv`.
 | Ōtake (2017), [AOASH 70(2): 189–206](https://doi.org/10.1556/062.2017.70.2.3) | spellings with transcriptions | free on [REAL](https://real.mtak.hu/56021/) |
 | [Unicode 18.0 UCD](https://www.unicode.org/Public/18.0.0/ucd/) | code points, names, radical groups | Unicode License V3 |
 | [KSS_Mappings](https://babelstone.co.uk/Khitan/KSS_Mappings.pdf), West, Zaytsev and Everson, 2020 | code point to 16 catalogue numberings | none stated |
+| [KSS_PUA_Mappings.txt](https://www.babelstone.co.uk/Fonts/KSS_PUA_Mappings.txt), Andrew West | pre-Unicode BabelStone Khitan Small PUA (`U+E000–U+E1C4`, 453 codes; `U+E1C3` unmapped) to Unicode | none stated |
 | [N4725R](https://www.unicode.org/L2/L2016/16113r-n4725r-khitan-small-script.pdf) Table 6, 2016 | values by six scholars, relations between characters | none stated |
 | [Kane 2009 index](https://babelstone.co.uk/Khitan/Kane2009List.html), transcribed by West | values and glosses | Brill's book; page states none |
 | Róna-Tas (2026), [vol. 2](https://konfuciuszintezet.hu/downloads/monographs/Rona-Tas_Gaoshi_VOL-2.pdf) 19.1, the Höhhot list revised | values and CWJ (2017) numbers for 452 graphemes, 444 with a code point | free download; no licence stated |
