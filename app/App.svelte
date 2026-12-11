@@ -27,6 +27,7 @@
   import Codes from './pages/Codes.svelte'
   import Documents from './pages/Documents.svelte'
   import About from './pages/About.svelte'
+  import NotFound from './pages/NotFound.svelte'
 
   load()
   applyTheme()
@@ -109,7 +110,7 @@
   {#if db.status === 'failed'}
     <p class="fault">{t('app.failed')}</p>
   {:else}
-    <div class="body" class:full={FULL.has(route.page)}>
+    <div class="body" class:full={route.page === null || FULL.has(route.page)}>
       <main class="finder">
         {#if route.page === ''}<Find />
         {:else if route.page === 'syllabary'}<Syllabary />
@@ -124,13 +125,14 @@
         {:else if route.page === 'seal'}<Seal />
         {:else if route.page === 'codes'}<Codes />
         {:else if route.page === 'documents'}<Documents />
-        {:else}<About />{/if}
+        {:else if route.page === 'about'}<About />
+        {:else}<NotFound />{/if}
         <footer class="foot ui-hint">
           <a href="/documents" onclick={event => nav(event, 'documents')}>{t('nav.documents')}</a> ·
           <a href="/about" onclick={event => nav(event, 'about')}>{t('nav.about')}</a>
         </footer>
       </main>
-      {#if !FULL.has(route.page)}
+      {#if route.page !== null && !FULL.has(route.page)}
         <aside class="card" class:open={ui.sheet} aria-label={t('card.label')}><Card /></aside>
       {/if}
     </div>

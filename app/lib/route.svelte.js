@@ -1,11 +1,11 @@
-// Where the reader is: the page in the path, the open grapheme in `?g=`, the page's query in `?q=`.
-import { OTHER, PAGES } from './pages.js'
+// Where the reader is: the page in the path (or null when unknown), the open grapheme in `?g=`, the page's query in `?q=`.
+import { pageOf } from './seo.js'
 
+/** @returns {{ page: string | null, q: string, g: string, path: string }} */
 function read() {
-  const path = location.pathname.replace(/^\/+|\/+$/g, '')
-  const page = [...PAGES.map(p => p.path), ...OTHER].includes(path) ? path : ''
+  const page = pageOf(location.pathname)
   const params = new URLSearchParams(location.search)
-  return { page, q: params.get('q') ?? '', g: params.get('g') ?? '' }
+  return { page, q: params.get('q') ?? '', g: params.get('g') ?? '', path: location.pathname }
 }
 
 export const route = $state(read())
@@ -23,20 +23,21 @@ function href(next) {
 export function go(page, q = '') {
   route.page = page
   route.q = q
-  history.pushState(null, '', href(route))
+  route.path = `/${page}`
+  history.pushState(null, '', href({ page, q, g: route.g }))
   scrollTo(0, 0)
 }
 
 /** @param {string} id */
 export function open(id) {
   route.g = id
-  history.replaceState(null, '', href(route))
+  if (route.page !== null) history.replaceState(null, '', href({ page: route.page, q: route.q, g: route.g }))
 }
 
 /** @param {string} q */
 export function setQuery(q) {
   route.q = q
-  history.replaceState(null, '', href(route))
+  if (route.page !== null) history.replaceState(null, '', href({ page: route.page, q: route.q, g: route.g }))
 }
 
 /** @param {string} page @param {string} [q] */

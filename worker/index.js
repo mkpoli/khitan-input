@@ -1,7 +1,7 @@
 // Serves the built app, answers the app's own paths with index.html, and lets everything else keep
 // its 404 so a mistyped address does not look like the home page. A page's own head is written
 // before it is sent, so a crawler that runs no script reads the right title and address.
-import { SITE, pageOf, seoOf } from '../app/lib/seo.js'
+import { notFoundTitle, pageOf, seoOf } from '../app/lib/seo.js'
 
 /** @param {URL} url @param {Request} request @returns {Request} */
 const indexAt = (url, request) => {
@@ -41,9 +41,11 @@ export function withSeo(html, page) {
  * @param {string} html the served index.html
  */
 export function withoutPage(html) {
+  const title = notFoundTitle()
   /** @type {[RegExp, string][]} */
   const head = [
-    [/<title>[\s\S]*?<\/title>/, `<title>${escaped(SITE.name)}</title>`],
+    [/<title>[\s\S]*?<\/title>/, `<title>${escaped(title)}</title>`],
+    [/<meta property="og:title"[^>]*>/, `<meta property="og:title" content="${escaped(title)}">`],
     [/<link rel="canonical"[^>]*>/, '<meta name="robots" content="noindex, nofollow">'],
     [/<meta property="og:url"[^>]*>\n?/, ''],
   ]
