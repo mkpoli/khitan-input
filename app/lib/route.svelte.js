@@ -1,11 +1,11 @@
 // Where the reader is: the page in the path (or null when unknown), the open grapheme in `?g=`, the page's query in `?q=`.
 import { pageOf } from './seo.js'
 
-/** @returns {{ page: string | null, q: string, g: string, path: string }} */
+/** @returns {{ page: string | null, q: string, g: string, path: string, nav: number }} */
 function read() {
   const page = pageOf(location.pathname)
   const params = new URLSearchParams(location.search)
-  return { page, q: params.get('q') ?? '', g: params.get('g') ?? '', path: location.pathname }
+  return { page, q: params.get('q') ?? '', g: params.get('g') ?? '', path: location.pathname, nav: 0 }
 }
 
 export const route = $state(read())
@@ -21,10 +21,11 @@ function href(next) {
 
 /** @param {string} page @param {string} [q] */
 export function go(page, q = '') {
+  history.pushState(null, '', href({ page, q, g: route.g }))
   route.page = page
   route.q = q
   route.path = `/${page}`
-  history.pushState(null, '', href({ page, q, g: route.g }))
+  route.nav += 1
   scrollTo(0, 0)
 }
 
@@ -43,4 +44,8 @@ export function setQuery(q) {
 /** @param {string} page @param {string} [q] */
 export const link = (page, q = '') => href({ page, q, g: route.g })
 
-addEventListener('popstate', () => Object.assign(route, read()))
+addEventListener('popstate', () => {
+  const next = read()
+  next.nav = route.nav + 1
+  Object.assign(route, next)
+})

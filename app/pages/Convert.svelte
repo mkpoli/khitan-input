@@ -1,7 +1,6 @@
 <script>
   // Convert: Khitan Private Use Area text to Unicode and back where a mapping exists.
   // Codes with no counterpart stay in the result and are listed.
-  import { onMount } from 'svelte'
   import { analyzeLarge, analyzeSmall, convert, unconverted } from '../lib/convert.js'
   import { KLS_BABELSTONE_RANGE, KLS_ZHZK_RANGE, KSS_BABELSTONE_UNMAPPED } from '../lib/pua-map.js'
   import { route } from '../lib/route.svelte.js'
@@ -11,8 +10,11 @@
 
   function readParams() {
     const params = new URLSearchParams(typeof location !== 'undefined' ? location.search : '')
+    const saved = typeof history !== 'undefined' && history.state && typeof history.state === 'object' && typeof history.state.convertInput === 'string'
+      ? history.state.convertInput
+      : ''
     return {
-      q: params.get('q') ?? '',
+      q: params.get('q') ?? saved,
       script: /** @type {'small' | 'large'} */ (params.get('script') === 'large' ? 'large' : 'small'),
       direction: /** @type {'unicode' | 'babelstone'} */ (params.get('to') === 'babelstone' ? 'babelstone' : 'unicode'),
     }
@@ -24,12 +26,11 @@
   let script = $state(initial.script)
   /** @type {'unicode' | 'babelstone'} */
   let direction = $state(initial.direction)
-  let syncedQ = initial.q
+  let syncedNav = route.nav
 
   function syncUrl() {
     if (typeof history === 'undefined' || route.page !== 'convert') return
     const nextQ = input.length < 200 ? input : ''
-    syncedQ = nextQ
     route.q = nextQ
     const params = new URLSearchParams()
     if (nextQ) params.set('q', nextQ)
@@ -37,7 +38,8 @@
     if (script === 'small' && direction === 'babelstone') params.set('to', 'babelstone')
     if (route.g) params.set('g', route.g)
     const search = params.toString()
-    history.replaceState(null, '', `/convert${search ? `?${search}` : ''}`)
+    const state = input.length >= 200 ? { convertInput: input } : null
+    history.replaceState(state, '', `/convert${search ? `?${search}` : ''}`)
   }
 
   function restoreFromUrl() {
@@ -45,19 +47,13 @@
     input = next.q
     script = next.script
     direction = next.direction
-    syncedQ = next.q
   }
 
   $effect(() => {
-    if (route.q !== syncedQ) {
-      input = route.q
-      syncedQ = route.q
+    if (route.nav !== syncedNav) {
+      syncedNav = route.nav
+      restoreFromUrl()
     }
-  })
-
-  onMount(() => {
-    addEventListener('popstate', restoreFromUrl)
-    return () => removeEventListener('popstate', restoreFromUrl)
   })
 
   const output = $derived(convert(input, { script, direction }))
