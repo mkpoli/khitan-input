@@ -12,8 +12,15 @@ export const ix = {
   /** @type {any[]} */ sources: [],
   /** @type {any[]} */ large: [],
   /** @type {Map<string, any>} */ largeByPua: new Map(),
+  /** @type {Map<string, { r: any, role: string, context?: string }[]>} */ largeByHanzi: new Map(),
+  /** @type {Map<string, any[]>} */ wordsByHanzi: new Map(),
   /** @type {Map<string, any>} */ source: new Map(),
   /** @type {{ key: string, g: any, rank: number }[]} */ readings: [],
+}
+
+/** Decode a space-separated Private Use hex list into characters. @param {string} [pua] */
+export function largeGlyphs(pua) {
+  return (pua ?? '').split(' ').filter(Boolean).map(hex => String.fromCodePoint(parseInt(hex, 16))).join('')
 }
 
 /** Otake's values rank above other scholars', stated values above inferred ones. @param {any} r */
@@ -24,8 +31,22 @@ function rankOf(r) {
   return 4
 }
 
+const ROLE_ORDER = /** @type {Record<string, number>} */ ({ whole: 0, initial: 1, medial: 2, final: 3 })
+
+/** Check whether a small-script word satisfies an optional context phrase from a large-script entry. @param {any} w @param {string} [context] */
+function matchesContext(w, context) {
+  return !context || (w.uses ?? []).some((/** @type {string} */ u) => u.includes(context))
+}
+
 /** @param {any} data */
 export function fill(data) {
+  ix.byId.clear()
+  ix.byChar.clear()
+  ix.largeByPua.clear()
+  ix.largeByHanzi.clear()
+  ix.wordsByHanzi.clear()
+  ix.source.clear()
+  ix.readings = []
   Object.assign(ix, { graphemes: data.graphemes, words: data.words, examples: data.examples, documents: data.documents, inscriptions: data.inscriptions, sources: data.sources, large: data.large })
   for (const g of ix.graphemes) {
     g.char = g.cp ? fromHex(g.cp) : ''
@@ -37,9 +58,26 @@ export function fill(data) {
     const parts = /** @type {string[]} */ ((r.pua ?? '').split(' ').filter(Boolean))
     r.char = parts.map(hex => String.fromCodePoint(parseInt(hex, 16))).join('')
     for (const hex of parts) ix.largeByPua.set(String.fromCodePoint(parseInt(hex, 16)), r)
+    for (const { word, role, context } of largeHanzi(r.c)) {
+      let list = ix.largeByHanzi.get(word)
+      if (!list) ix.largeByHanzi.set(word, list = [])
+      if (!list.some(item => item.r.n === r.n && item.role === role && item.context === context)) list.push({ r, role, context })
+    }
+  }
+  for (const list of ix.largeByHanzi.values()) {
+    list.sort((a, b) => (ROLE_ORDER[a.role] ?? 9) - (ROLE_ORDER[b.role] ?? 9) || a.r.n - b.r.n)
   }
   for (const s of ix.sources) ix.source.set(s.id, s)
-  for (const w of ix.words) w.search = [w.f, w.f && fold(w.f), w.g, w.h, w.sg].filter(Boolean).join(' ').toLowerCase()
+  for (const w of ix.words) {
+    w.large = w.h ? (ix.largeByHanzi.get(w.h) ?? []).filter(item => matchesContext(w, item.context)) : []
+    if (w.h) {
+      let list = ix.wordsByHanzi.get(w.h)
+      if (!list) ix.wordsByHanzi.set(w.h, list = [])
+      list.push(w)
+    }
+    const largeTerms = w.large.flatMap((/** @type {{ r: any }} */ item) => [item.r.char, item.r.r, item.r.r && fold(item.r.r)])
+    w.search = [w.f, w.f && fold(w.f), w.g, w.h, w.sg, ...largeTerms].filter(Boolean).join(' ').toLowerCase()
+  }
 }
 
 /** Graphemes whose reading matches, best first. @param {string} query */
@@ -69,7 +107,14 @@ export function matchedReading(g, query) {
 export function searchWords(query, kind = '') {
   const q = query.trim().toLowerCase()
   const folded = fold(q)
-  return ix.words.filter(w => (!kind || w.k === kind) && (!q || w.search.includes(q) || w.search.includes(folded)))
+  return ix.words.filter(w => {
+    if (kind === 'paired') {
+      if (!w.large?.length) return false
+    } else if (kind && w.k !== kind) {
+      return false
+    }
+    return !q || w.search.includes(q) || w.search.includes(folded)
+  })
 }
 
 /** A grapheme by catalogue number or code point. @param {string} query */
@@ -99,16 +144,75 @@ const ROLE = /\b(initial|final|medial)\b/g
  * @returns {{ role: string, word: string }[]}
  */
 export function largeUses(c) {
-  /** @type {{ role: string, word: string }[]} */
-  const uses = []
-  if (!c) return uses
-  let last = 0
+  return largeHanzi(c)
+    .filter(({ role }) => role !== 'whole')
+    .map(({ role, word }) => ({ role, word }))
+}
+
+/**
+ * Every Chinese word a large-script character transcribes, with its job
+ * ('whole' when printed without a role marker, or 'initial' | 'medial' | 'final')
+ * and an optional context phrase when restricted by a parenthetical such as "(in 尚父)".
+ * Handles flattened line breaks where a whole-syllable line meets a role-marked line
+ * (e.g. "雲, 尹巡 final" -> 雲/尹 whole, 巡 final).
+ * @param {string} [c]
+ * @returns {{ role: string, word: string, context?: string }[]}
+ */
+export function largeHanzi(c) {
+  if (!c) return []
+  const ctxMatch = /\(([^)]*)\)/.exec(c)
+  const ctxHanzi = ctxMatch ? ctxMatch[1].match(/[\u4E00-\u9FFF]+/)?.[0] : undefined
+  const clean = c.replace(/\([^)]*\)/g, '').trim()
+  if (!clean) return []
+  /** @type {{ role: string, word: string, context?: string }[]} */
+  const out = []
   ROLE.lastIndex = 0
-  for (let m; (m = ROLE.exec(c)); ) {
-    for (const word of c.slice(last, m.index).split(/[,，、\s]+/)) if (word) uses.push({ role: m[1], word })
-    last = ROLE.lastIndex
+  if (ROLE.test(clean)) {
+    let last = 0
+    ROLE.lastIndex = 0
+    for (let m; (m = ROLE.exec(clean)); ) {
+      const tokens = clean.slice(last, m.index).split(/[,，、\s]+/).filter(Boolean)
+      const splitAt = tokens.findIndex(tok => [...tok].length === 2)
+      if (splitAt >= 0) {
+        const [first, second] = [...tokens[splitAt]]
+        for (let i = 0; i < splitAt; i++) out.push({ role: 'whole', word: tokens[i] })
+        out.push({ role: 'whole', word: first })
+        out.push({ role: m[1], word: second })
+        for (let i = splitAt + 1; i < tokens.length; i++) out.push({ role: m[1], word: tokens[i] })
+      } else {
+        for (const word of tokens) out.push({ role: m[1], word })
+      }
+      last = ROLE.lastIndex
+    }
+    return out
   }
-  return uses
+  for (const word of clean.split(/[,，、\s]+/)) {
+    if (word) out.push(ctxHanzi ? { role: 'whole', word, context: ctxHanzi } : { role: 'whole', word })
+  }
+  return out
+}
+
+/** Small-script word entries paired with a Chinese gloss. @param {string} word */
+export const smallForHanzi = word => ix.wordsByHanzi.get(word) ?? []
+
+/**
+ * Paired small-script word groups for a large-script row, keyed by shared Chinese gloss.
+ * Respects parenthetical context restrictions such as "尚 (in 尚父)".
+ * @param {any} row
+ * @returns {{ word: string, role: string, words: any[] }[]}
+ */
+export function smallForLarge(row) {
+  /** @type {{ word: string, role: string, words: any[] }[]} */
+  const groups = []
+  const seen = new Set()
+  for (const { word, role, context } of largeHanzi(row?.c)) {
+    const key = `${word}:${role}:${context ?? ''}`
+    if (seen.has(key)) continue
+    seen.add(key)
+    const words = smallForHanzi(word).filter(w => matchesContext(w, context))
+    if (words.length) groups.push({ word, role, words })
+  }
+  return groups
 }
 
 /**

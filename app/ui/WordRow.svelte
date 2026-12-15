@@ -1,6 +1,7 @@
 <script>
   // A word in a list: its block, form and meaning, opening onto its evidence.
-  import { put } from '../lib/ui.svelte.js'
+  import { copy, put } from '../lib/ui.svelte.js'
+  import { go, link } from '../lib/route.svelte.js'
   import { t } from '../lib/i18n.svelte.js'
   import Block from './Block.svelte'
 
@@ -9,6 +10,17 @@
   let open = $state(false)
   const spellings = $derived((w.sp ?? '').split('~').map((/** @type {string} */ s) => s.trim()))
   const scholar = $derived(t(`scholar.${w.src}`))
+  const large = $derived(w.large ?? [])
+
+  /** First variant glyph of a large-script entry, for compact inline display. @param {any} r */
+  const leadGlyph = r => (r.char ? [...r.char][0] : '')
+
+  /** @param {MouseEvent} e @param {string} q */
+  function openLarge(e, q) {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
+    e.preventDefault()
+    go('large', q)
+  }
 </script>
 
 <li class="word">
@@ -17,6 +29,16 @@
     <button class="main" type="button" aria-expanded={open} onclick={() => { open = !open }}>
       <span class="form said">{w.f ?? ''}</span>
       {#if w.h}<span class="han">{w.h}</span>{/if}
+      {#if large.length}
+        <span class="large-pair" title={t('word.large')}>
+          {#each large as item (`${item.r.n}:${item.role}`)}
+            <span class="large-pill">
+              <span class="large-glyph">{leadGlyph(item.r)}</span>
+              {#if item.role !== 'whole'}<span class="role">{t(`large.${item.role}`)}</span>{/if}
+            </span>
+          {/each}
+        </span>
+      {/if}
       {#if w.g}<span class="gloss">{w.g}</span>{/if}
       <span class="kind ui-hint">{t(`kind.${w.k}`)}</span>
     </button>
@@ -24,6 +46,20 @@
   </div>
   {#if open}
     <dl class="more">
+      {#if large.length}
+        <dt>{t('word.large')}</dt>
+        <dd class="large-detail">
+          {#each large as item (`${item.r.n}:${item.role}`)}
+            <span class="large-item">
+              <button class="large-copy large-glyph" type="button" title={t('common.copy')} onclick={() => copy(item.r.char)}>{item.r.char}</button>
+              <span class="said">{item.r.r}</span>
+              {#if item.role !== 'whole'}<span class="ui-hint">{t(`large.${item.role}`)}</span>{/if}
+              <a class="large-ref ui-mono" href={link('large', w.h ?? '')} onclick={e => openLarge(e, w.h ?? '')}>#{item.r.n}</a>
+            </span>
+          {/each}
+          <span class="ui-hint">({t('word.largeSource')})</span>
+        </dd>
+      {/if}
       {#if w.pos}<dt>{t('word.pos')}</dt><dd>{w.pos}</dd>{/if}
       {#if w.sg}<dt>{t('word.segments')}</dt><dd class="said">{w.sg}</dd>{/if}
       {#if w.sec}<dt>{t('word.section')}</dt><dd>{w.sec}</dd>{/if}
@@ -43,9 +79,19 @@
   .main{flex:1;min-inline-size:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--ui-space-sm);padding:var(--ui-space-2xs) var(--ui-space-xs);border:0;border-radius:var(--ui-radius-sm);background:none;color:inherit;text-align:start;font:inherit}
   .main:hover{background:var(--ui-color-surface-hover)}
   .form{font-size:var(--ui-text-md)}
+  .large-pair{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:var(--ui-space-xs)}
+  .large-pill{display:inline-flex;align-items:baseline;gap:2px;padding:0 var(--ui-space-2xs);border:1px solid var(--ui-color-border);border-radius:var(--ui-radius-xs);background:var(--ui-color-surface-sunken);line-height:1.15}
+  .large-pill .large-glyph{font-size:20px;line-height:1.1}
+  .role{font-size:var(--ui-text-2xs);color:var(--ui-color-ink-muted)}
   .gloss{font-size:var(--ui-text-sm);color:var(--ui-color-ink-soft)}
   .kind{margin-inline-start:auto;font-size:var(--ui-text-2xs)}
   .more{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:2px var(--ui-space-md);margin:var(--ui-space-xs) 0 var(--ui-space-sm) 64px;font-size:var(--ui-text-xs)}
   .more dt{color:var(--ui-color-ink-muted)}
   .more dd{margin:0;overflow-wrap:anywhere}
+  .large-detail{display:flex;flex-wrap:wrap;align-items:center;gap:var(--ui-space-xs) var(--ui-space-sm)}
+  .large-item{display:inline-flex;align-items:center;gap:var(--ui-space-2xs)}
+  .large-copy{padding:0 var(--ui-space-2xs);border:0;border-radius:var(--ui-radius-xs);background:none;color:inherit;font-size:24px;line-height:1.15}
+  .large-copy:hover{background:var(--ui-color-surface-hover)}
+  .large-ref{color:var(--ui-color-ink-muted);text-decoration:none;font-size:var(--ui-text-2xs)}
+  .large-ref:hover{color:var(--ui-color-accent-ink);text-decoration:underline}
 </style>

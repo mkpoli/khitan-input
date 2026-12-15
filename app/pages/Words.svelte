@@ -24,8 +24,8 @@
     aria-label={t('words.label')} placeholder={t('words.placeholder')}
     oninput={(/** @type {Event & { currentTarget: HTMLInputElement }} */ event) => { query = event.currentTarget.value; setQuery(query) }} use:autofocus />
   <div class="tools">
-    {#each ['', 'cognate', 'loan', 'rhyme', 'form'] as key (key)}
-      <button type="button" class="ui-chip" aria-pressed={kind === key} onclick={() => { kind = key }}>{t(key ? `kind.${key}` : 'graphemes.all')}</button>
+    {#each ['', 'paired', 'cognate', 'loan', 'rhyme', 'form'] as key (key)}
+      <button type="button" class="ui-chip" aria-pressed={kind === key} onclick={() => { kind = key }}>{t(key === 'paired' ? 'words.paired' : key ? `kind.${key}` : 'graphemes.all')}</button>
     {/each}
     <span class="ui-count">{hits.length}</span>
   </div>
