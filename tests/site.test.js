@@ -59,7 +59,7 @@ const chart = codeChart(codeData.graphemes)
 
 test('the phonetic table covers the words the source marks', () => {
   const table = phoneticTable(codeData.large)
-  expect(table).toHaveLength(37)
+  expect(table).toHaveLength(31)
   expect(table[0].word).toBe('建')
   for (const row of table) {
     for (const role of ['initial', 'final', 'medial']) for (const r of row[role]) expect(r.c).toContain(row.word)
@@ -67,6 +67,17 @@ test('the phonetic table covers the words the source marks', () => {
   const yuan = table.find(r => r.word === '元')
   expect(yuan.medial.map(r => r.r)).toEqual(['wo'])
   expect(yuan.final.map(r => r.r)).toEqual(['ɑn'])
+  // Flattened mixed rows split cleanly so table keys match small-script glosses.
+  expect(table.find(r => r.word === '韓')?.initial.map(r => r.n)).toEqual([126])
+  expect(table.find(r => r.word === '韓')?.final.map(r => r.n)).toEqual([44])
+  expect(table.find(r => r.word === '內')?.initial.map(r => r.n)).toEqual([40])
+  expect(table.find(r => r.word === '內')?.final.map(r => r.n)).toEqual([41])
+  expect(table.find(r => r.word === '承')?.initial.map(r => r.n)).toEqual([18])
+  expect(table.find(r => r.word === '承')?.final.map(r => r.n)).toEqual([95])
+  expect(table.find(r => r.word === '令')?.initial.map(r => r.n)).toEqual([170])
+  for (const broken of ['安韓', '知承', '奴內', '尉內', '尹巡', '理令']) {
+    expect(table.find(r => r.word === broken)).toBeUndefined()
+  }
 })
 
 describe('large and small script pairings', () => {
@@ -135,8 +146,10 @@ describe('large and small script pairings', () => {
     expect(smallForLarge(row5).map(g => g.word)).toEqual(['軍', '郡'])
     expect(smallForHanzi('開').length).toBeGreaterThan(0)
 
-    // Large-script reconstruction is searchable on paired words.
+    // Large-script reconstruction is searchable on paired words, both raw and folded.
     expect(searchWords('kun', 'paired').some(w => w.h === '軍')).toBe(true)
+    expect(searchWords('nǐo', 'paired').some(w => w.h === '女')).toBe(true)
+    expect(searchWords('nio', 'paired').some(w => w.h === '女')).toBe(true)
   })
 })
 

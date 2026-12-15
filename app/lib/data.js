@@ -75,7 +75,7 @@ export function fill(data) {
       if (!list) ix.wordsByHanzi.set(w.h, list = [])
       list.push(w)
     }
-    const largeTerms = w.large.flatMap((/** @type {{ r: any }} */ item) => [item.r.char, item.r.r])
+    const largeTerms = w.large.flatMap((/** @type {{ r: any }} */ item) => [item.r.char, item.r.r, item.r.r && fold(item.r.r)])
     w.search = [w.f, w.f && fold(w.f), w.g, w.h, w.sg, ...largeTerms].filter(Boolean).join(' ').toLowerCase()
   }
 }
@@ -144,16 +144,9 @@ const ROLE = /\b(initial|final|medial)\b/g
  * @returns {{ role: string, word: string }[]}
  */
 export function largeUses(c) {
-  /** @type {{ role: string, word: string }[]} */
-  const uses = []
-  if (!c) return uses
-  let last = 0
-  ROLE.lastIndex = 0
-  for (let m; (m = ROLE.exec(c)); ) {
-    for (const word of c.slice(last, m.index).split(/[,，、\s]+/)) if (word) uses.push({ role: m[1], word })
-    last = ROLE.lastIndex
-  }
-  return uses
+  return largeHanzi(c)
+    .filter(({ role }) => role !== 'whole')
+    .map(({ role, word }) => ({ role, word }))
 }
 
 /**
