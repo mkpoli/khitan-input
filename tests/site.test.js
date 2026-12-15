@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import { largeUses, matchedReading, phoneticTable } from '../app/lib/data.js'
+import { fill, ix, largeGlyphs, largeHanzi, largeUses, matchedReading, phoneticTable, searchWords, smallForHanzi, smallForLarge } from '../app/lib/data.js'
 import { readFileSync } from 'node:fs'
 import { indexShapes, parseShapes, rankShapes, rasterize, SIZE } from '../app/lib/shape.js'
 import { blockRows, fold, parseWord, FILLER } from '../app/lib/script.js'
@@ -67,6 +67,77 @@ test('the phonetic table covers the words the source marks', () => {
   const yuan = table.find(r => r.word === '元')
   expect(yuan.medial.map(r => r.r)).toEqual(['wo'])
   expect(yuan.final.map(r => r.r)).toEqual(['ɑn'])
+})
+
+describe('large and small script pairings', () => {
+  test('extracts whole-character, context-restricted, and role-marked Chinese glosses', () => {
+    expect(largeHanzi('軍, 郡')).toEqual([{ role: 'whole', word: '軍' }, { role: 'whole', word: '郡' }])
+    expect(largeHanzi('討 (in the official title 招討)')).toEqual([{ role: 'whole', word: '討', context: '招討' }])
+    expect(largeHanzi('尚 (in 尚父)')).toEqual([{ role: 'whole', word: '尚', context: '尚父' }])
+    expect(largeHanzi('開 initial')).toEqual([{ role: 'initial', word: '開' }])
+    expect(largeHanzi('元, 原 medial')).toEqual([{ role: 'medial', word: '元' }, { role: 'medial', word: '原' }])
+    // Flattened line breaks between whole-syllable and role-marked lines.
+    expect(largeHanzi('雲, 尹巡 final')).toEqual([
+      { role: 'whole', word: '雲' },
+      { role: 'whole', word: '尹' },
+      { role: 'final', word: '巡' },
+    ])
+    expect(largeHanzi('置, 知承, 鄭 initial')).toEqual([
+      { role: 'whole', word: '置' },
+      { role: 'whole', word: '知' },
+      { role: 'initial', word: '承' },
+      { role: 'initial', word: '鄭' },
+    ])
+    expect(largeHanzi('安韓 final')).toEqual([
+      { role: 'whole', word: '安' },
+      { role: 'final', word: '韓' },
+    ])
+    expect(largeHanzi('')).toEqual([])
+    expect(largeGlyphs('E4A3 E16D')).toBe('\uE4A3\uE16D')
+  })
+
+  test('pairs small-script words and large-script readings that share a Chinese gloss', () => {
+    fill(structuredClone(codeData))
+    const paired = searchWords('', 'paired')
+    expect(paired.length).toBeGreaterThan(150)
+    for (const w of paired) {
+      expect(w.h).toBeTruthy()
+      expect(w.large.length).toBeGreaterThan(0)
+      for (const item of w.large) expect(item.r.c).toContain(w.h)
+    }
+
+    // Whole-character pairing: 軍 appears in both Otake (2020) loans and Liu & Wang (2004).
+    const jun = searchWords('軍', 'paired')
+    expect(jun.length).toBeGreaterThan(0)
+    expect(jun[0].large.map(x => x.r.n)).toEqual([5, 36, 89])
+    expect(jun[0].large.every(x => x.role === 'whole')).toBe(true)
+
+    // Mixed whole + phonogram pairing: 上 has whole (#49), initial (#30), final (#31), ordered whole first.
+    const shang = ix.largeByHanzi.get('上') ?? []
+    expect(shang.map(x => [x.r.n, x.role])).toEqual([[49, 'whole'], [30, 'initial'], [31, 'final']])
+
+    // Flattened mixed rows keep exact roles: 雲/尹 are whole (#43), 知 is whole (#18), 安 is whole (#44).
+    expect((ix.largeByHanzi.get('雲') ?? []).map(x => [x.r.n, x.role])).toEqual([[43, 'whole']])
+    expect((ix.largeByHanzi.get('尹') ?? []).map(x => [x.r.n, x.role])).toEqual([[43, 'whole']])
+    expect((ix.largeByHanzi.get('知') ?? []).map(x => [x.r.n, x.role])).toEqual([[18, 'whole']])
+    expect((ix.largeByHanzi.get('安') ?? []).map(x => [x.r.n, x.role])).toEqual([[44, 'whole']])
+    expect((ix.largeByHanzi.get('韓') ?? []).map(x => [x.r.n, x.role])).toEqual([[126, 'initial'], [44, 'final']])
+
+    // Parenthetical context restriction: #171 尚 (in 尚父) pairs only with šaŋγ (尚父), not čaŋγ (尚書).
+    const shangLoans = smallForHanzi('尚')
+    expect(shangLoans.filter(w => w.large.length > 0).map(w => w.f)).toEqual(['šaŋγ'])
+    expect(shangLoans.filter(w => w.large.length === 0).every(w => w.f === 'čaŋγ')).toBe(true)
+    const row171 = ix.large.find(r => r.n === 171)
+    expect(smallForLarge(row171).flatMap(g => g.words.map(w => w.f))).toEqual(['šaŋγ'])
+
+    // Reverse lookup from large script to small script.
+    const row5 = ix.large.find(r => r.n === 5)
+    expect(smallForLarge(row5).map(g => g.word)).toEqual(['軍', '郡'])
+    expect(smallForHanzi('開').length).toBeGreaterThan(0)
+
+    // Large-script reconstruction is searchable on paired words.
+    expect(searchWords('kun', 'paired').some(w => w.h === '軍')).toBe(true)
+  })
 })
 
 test('the code chart pages the block in runs of sixteen', () => {
