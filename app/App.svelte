@@ -7,7 +7,8 @@
   import { applySeo } from './lib/seo.js'
   import { ui, toast, applyTheme } from './lib/ui.svelte.js'
   import { MARK } from './lib/script.js'
-  import { t } from './lib/i18n.svelte.js'
+  import { i18n, t } from './lib/i18n.svelte.js'
+  import { COMMUNITY_LABEL, communityUrl } from './lib/community.js'
   import SiteSelect from './ui/SiteSelect.svelte'
   import Writing from './ui/Writing.svelte'
   import SettingsRows from './ui/SettingsRows.svelte'
@@ -131,7 +132,8 @@
         {:else}<NotFound />{/if}
         <footer class="foot ui-hint">
           <a href="/documents" onclick={event => nav(event, 'documents')}>{t('nav.documents')}</a> ·
-          <a href="/about" onclick={event => nav(event, 'about')}>{t('nav.about')}</a>
+          <a href="/about" onclick={event => nav(event, 'about')}>{t('nav.about')}</a> ·
+          <a href={communityUrl(i18n.locale)} target="_blank" rel="noopener noreferrer">{COMMUNITY_LABEL}</a>
         </footer>
       </main>
       {#if route.page !== null && !FULL.has(route.page)}
