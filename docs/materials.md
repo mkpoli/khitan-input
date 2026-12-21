@@ -27,7 +27,7 @@ Citations and terms are in `data/sources.tsv`.
 | [BabelStone Khitan Large Glyphs](https://www.babelstone.co.uk/Fonts/KhitanLarge.html) v1.012, 2023 | the face of the Large script page and the large-script drawing search; 1,469 Private Use glyphs, unordered and experimental | redistributable, not for sale alone |
 | Kiyose Gizaburō Norifu 清瀬義三郎則府, 「女真文字」, [地球ことば村](https://www.chikyukotobamura.org/muse/wr_easia_9.html), updated 2022-06-18 | the nine Jurchen characters with a Khitan large-script form, and the four directions written with a stem and a suffix | cited |
 | T. A. Kane, *The Sino-Jurchen Vocabulary of the Bureau of Interpreters*, 1989, tables 7–8, pp. 22–23 ([scan](https://archive.org/details/Khitan-et-Jurchen-languages)) | Jurchen characters derived from Chinese through the Khitan large script (天 年 月 日), and from distorted Chinese characters (東 西 南 北) | cited, not redistributed |
-| Jin Guangping 金光平 and Jin Qizong 金啓孮, 《女真語言文字研究》, 1980, pp. 56–57 ([PDF](https://archive.org/download/Khitan-et-Jurchen-languages/%E5%A5%B3%E7%9C%9F%E8%AF%AD%E8%A8%80%E6%96%87%E5%AD%97%E7%A0%94%E7%A9%B6.pdf#page=67)) | Chinese-based characters on p. 56; characters shared with, or altered from, Jinxi Khitan characters on p. 57 | cited |
+| Jin Guangping 金光平 and Jin Qizong 金啓孮, 《女真語言文字研究》, 1980, pp. 56–58 ([PDF](https://archive.org/download/Khitan-et-Jurchen-languages/%E5%A5%B3%E7%9C%9F%E8%AF%AD%E8%A8%80%E6%96%87%E5%AD%97%E7%A0%94%E7%A9%B6.pdf#page=67)) | Chinese-based characters on p. 56; characters shared with, or altered from, Jinxi Khitan characters on pp. 57–58 (including 時 `U+E039` → `U+18EEC` `fo`) | cited |
 | Alari Xuwasun Jurchen, `AlariXuwasunJurchen-Regular.woff2`, by Sulfa, Dooran and Raxon7, [朝花·夕拾 電子藏書閣](https://dorontu.com/#/cloud), folder 女真文资料/女真文字体 | the Jurchen face on the comparison page; 914 characters and 51 radicals | SIL OFL 1.1, stated in the font's name table |
 | [Noto Serif Khitan Small Script](https://github.com/notofonts/khitan-small-script) | the small-script drawing search; shapes compared by eye; 470 of the block, plus the filler, without U+18CD6–18CDA and U+18CFF | OFL 1.1 |
 | [Sealie](https://github.com/iebb/sealie), ieb | the 30-unit round pen, 1024-unit em and fixed advance for the seal typeface | SIL OFL 1.1 |
@@ -60,9 +60,12 @@ yaw- (YER 17); its 31 quotations are not transcribed here.
 
 ## The Jurchen comparison
 
-Nine characters of the comparison page come from Kiyose's figure. Each Khitan form was drawn from
-BabelStone's Private Use font and matched to the figure by shape; the match is this site's work, and
-every pair was checked side by side. The codes are BabelStone's order, not a stable encoding:
+The comparison page lists ten cited pairs (not an exhaustive list; Jin and Jin 1980, pp. 57–58 list
+further characters shared with or altered from Khitan large script). The first nine come from
+Kiyose's figure; each Khitan form was drawn from BabelStone's Private Use font and matched to the
+figure by shape (checked side by side). The tenth, 時 (`U+E039` → `U+18EEC`, reading `fo` / *fon*),
+comes from Jin and Jin (1980, pp. 57–58) and Liu and Wang (2004, #110, glossing `U+E039` as `pho`
+"time" 時). The codes are BabelStone's order, not a stable encoding:
 
 | Gloss | Khitan | Jurchen |
 | --- | --- | --- |
@@ -75,9 +78,10 @@ every pair was checked side by side. The codes are BabelStone's order, not a sta
 | 聽 | U+E47C | U+1907C |
 | 中 | U+E345 | U+190FB |
 | 福 | U+E034 | U+19182 |
+| 時 | U+E039 | U+18EEC |
 
-Liu and Wang 2004 gloss U+E00A as 人 and U+E018 as 年, which agrees with the matches. The four
-directions are not among the nine; Kiyose gives them only in Jurchen, and the sources place them with
+Liu and Wang 2004 gloss U+E00A as 人, U+E018 as 年, and U+E039 as 時, which agrees with the matches. The four
+directions are not among these pairs; Kiyose gives them only in Jurchen, and the sources place them with
 Chinese rather than Khitan. Jurchen readings follow Jin Qizong's dictionary (1984).
 
 ## How the script is encoded

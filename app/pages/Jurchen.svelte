@@ -1,11 +1,11 @@
 <script>
-  // The Jurchen side of the comparison: nine characters a cited figure sets beside Khitan large-script
-  // forms, drawn here from BabelStone's Private Use glyphs and the Jurchen face, and the four
-  // directions the figure leaves without a Khitan counterpart.
+  // The Jurchen side of the comparison: cited characters set beside Khitan large-script forms,
+  // drawn here from BabelStone's Private Use glyphs and the Jurchen face, and the four
+  // directions Kiyose leaves without a Khitan counterpart.
   import { t } from '../lib/i18n.svelte.js'
 
-  /** The nine of Kiyose's figure, with the gloss it prints above them. */
-  const NINE = [
+  /** Cited Jurchen–Khitan pairs: nine from Kiyose's figure, plus 時 from Jin & Jin (1980, pp. 57–58) and Liu & Wang (2004, #110). */
+  const PAIRS = [
     { gloss: '天', khitan: '\u{E000}', jurchen: '\u{18E16}', reading: 'abxa' },
     { gloss: '年', khitan: '\u{E018}', jurchen: '\u{19012}', reading: 'ania' },
     { gloss: '日', khitan: '\u{E0C9}', jurchen: '\u{18F7A}', reading: 'inəŋgi' },
@@ -15,6 +15,7 @@
     { gloss: '聽', khitan: '\u{E47C}', jurchen: '\u{1907C}', reading: 'dondi' },
     { gloss: '中', khitan: '\u{E345}', jurchen: '\u{190FB}', reading: 'duli' },
     { gloss: '福', khitan: '\u{E034}', jurchen: '\u{19182}', reading: 'xutu' },
+    { gloss: '時', khitan: '\u{E039}', jurchen: '\u{18EEC}', reading: 'fo' },
   ]
 
   /** The four directions as Kiyose writes them: a stem and a suffix, two characters in all. */
@@ -33,11 +34,11 @@
   </header>
 
   <section class="ui-section">
-    <h2 class="ui-label">{t('jurchen.nineTitle')}</h2>
+    <h2 class="ui-label">{t('jurchen.pairsTitle')}</h2>
     <div class="ui-table-wrap"><table class="ui-table">
       <thead><tr><th>{t('jurchen.gloss')}</th><th>{t('jurchen.khitan')}</th><th>{t('jurchen.jurchen')}</th><th>{t('jurchen.reading')}</th></tr></thead>
       <tbody>
-        {#each NINE as item (item.gloss)}
+        {#each PAIRS as item (item.gloss)}
           <tr>
             <th scope="row" class="gloss">{item.gloss}</th>
             <td><span class="k-glyph">{item.khitan}</span></td>
@@ -66,7 +67,8 @@
     <ul class="sources">
       <li><a href="https://www.chikyukotobamura.org/muse/wr_easia_9.html">Kiyose Gizaburō Norifu, 「女真文字」, 地球ことば村, 2022</a></li>
       <li><a href="https://archive.org/details/Khitan-et-Jurchen-languages">Kane, <cite>The Sino-Jurchen Vocabulary of the Bureau of Interpreters</cite>, 1989, pp. 22–23</a></li>
-      <li><a href="https://archive.org/download/Khitan-et-Jurchen-languages/%E5%A5%B3%E7%9C%9F%E8%AF%AD%E8%A8%80%E6%96%87%E5%AD%97%E7%A0%94%E7%A9%B6.pdf#page=67">Jin Guangping and Jin Qizong, 《女真語言文字研究》, 1980, pp. 56–57</a></li>
+      <li><a href="https://archive.org/download/Khitan-et-Jurchen-languages/%E5%A5%B3%E7%9C%9F%E8%AF%AD%E8%A8%80%E6%96%87%E5%AD%97%E7%A0%94%E7%A9%B6.pdf#page=67">Jin Guangping and Jin Qizong, 《女真語言文字研究》, 1980, pp. 56–58</a></li>
+      <li><a href="https://babelstone.co.uk/Khitan/LiuWang2004.html">Liu Fengzhu and Wang Yunlong, 2004, Appendix I (transcribed by Andrew West)</a></li>
     </ul>
   </section>
 </article>
