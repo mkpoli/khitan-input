@@ -133,7 +133,8 @@
         <footer class="foot ui-hint">
           <a href="/documents" onclick={event => nav(event, 'documents')}>{t('nav.documents')}</a> ·
           <a href="/about" onclick={event => nav(event, 'about')}>{t('nav.about')}</a> ·
-          <a href={communityUrl(i18n.locale)} target="_blank" rel="noopener noreferrer">{COMMUNITY_LABEL}</a>
+          <a href={communityUrl(i18n.locale)} target="_blank" rel="noopener noreferrer">{COMMUNITY_LABEL}</a> ·
+          <a href="#feedback" data-feedback-open data-feedback-label>Feedback</a>
         </footer>
       </main>
       {#if route.page !== null && !FULL.has(route.page)}
