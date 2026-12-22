@@ -97,6 +97,12 @@ class Database(unittest.TestCase):
                 for gid in re.findall(r"\S+", spelling.replace("~", " ")):
                     self.assertIn(gid, known, f"{table}: {spelling}")
 
+    def test_jurchen_links_match_large_readings(self):
+        self.assertEqual(self.one("SELECT count(*) FROM jurchen_link"), 18)
+        for pua, lw in self.db.execute("SELECT khitan_pua, liu_wang_no FROM jurchen_link WHERE liu_wang_no IS NOT NULL"):
+            row_pua = self.one("SELECT babelstone_pua FROM large_reading WHERE number=?", lw)
+            self.assertIn(pua, row_pua.split(), f"#{lw}: {pua} not in {row_pua}")
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -1,16 +1,22 @@
 <script>
   // The large script has no Unicode encoding yet, so its characters stand on Private Use code points.
   import { db } from '../lib/db.svelte.js'
-  import { ix, largeGlyphs, phoneticTable, smallForHanzi, smallForLarge } from '../lib/data.js'
+  import { ix, jurchenForLarge, jurchenLink, largeGlyphs, phoneticTable, smallForHanzi, smallForLarge } from '../lib/data.js'
   import { go, link, route } from '../lib/route.svelte.js'
   import { copy } from '../lib/ui.svelte.js'
   import { t } from '../lib/i18n.svelte.js'
   import Block from '../ui/Block.svelte'
 
   let query = $state(route.q)
+  $effect(() => { query = route.q })
   let view = $state('list')
   const ready = $derived(db.status === 'ready')
-  const rows = $derived(!ready ? [] : ix.large.filter(r => !query.trim() || [r.r, r.c, r.m, r.pua].join(' ').toLowerCase().includes(query.trim().toLowerCase())))
+  const rows = $derived(!ready ? [] : ix.large.filter(r => {
+    const q = query.trim().toLowerCase()
+    if (!q) return true
+    const jurchen = jurchenForLarge(r).flatMap(p => [p.jurchen, p.j, p.reading, p.gloss])
+    return [r.r, r.c, r.m, r.pua, ...jurchen].join(' ').toLowerCase().includes(q)
+  }))
   const table = $derived(ready ? phoneticTable(ix.large) : [])
   const COLS = ['initial', 'final', 'medial']
 
@@ -39,10 +45,11 @@
   </div>
   {#if view === 'list'}
     <div class="ui-table-wrap"><table class="ui-table">
-      <thead><tr><th>{t('large.number')}</th><th>{t('large.glyph')}</th><th>{t('large.reconstruction')}</th><th>{t('large.chinese')}</th><th>{t('large.small')}</th><th>{t('large.meaning')}</th><th>PUA</th></tr></thead>
+      <thead><tr><th>{t('large.number')}</th><th>{t('large.glyph')}</th><th>{t('large.reconstruction')}</th><th>{t('large.chinese')}</th><th>{t('large.small')}</th><th>{t('large.jurchen')}</th><th>{t('large.meaning')}</th><th>PUA</th></tr></thead>
       <tbody>
         {#each rows as r (r.n)}
           {@const paired = smallForLarge(r)}
+          {@const jurchen = jurchenForLarge(r)}
           <tr>
             <td>{r.n}</td>
             <td><button class="glyph large-glyph" type="button" title={t('common.copy')} onclick={() => copy(largeGlyphs(r.pua))}>{largeGlyphs(r.pua)}</button></td>
@@ -57,6 +64,18 @@
                       <Block spelling={group.words[0].sp.split('~')[0]} size={18} />
                       <span class="said">{group.words[0].f}</span>
                       {#if group.words.length > 1}<span class="ui-hint">+{group.words.length - 1}</span>{/if}
+                    </a>
+                  {/each}
+                </div>
+              {/if}
+            </td>
+            <td>
+              {#if jurchen.length}
+                <div class="small-pairs">
+                  {#each jurchen as pair (pair.j)}
+                    <a class="small-pair" href={jurchenLink(pair.j)} target="_blank" rel="noreferrer" title={`U+${pair.j} · ${pair.gloss} · ${t('app.sites.jurchen')}`}>
+                      <span class="j-glyph">{pair.jurchen}</span>
+                      <span class="said">{pair.reading}</span>
                     </a>
                   {/each}
                 </div>
@@ -111,4 +130,5 @@
   .small-pair{display:inline-flex;align-items:center;gap:var(--ui-space-2xs);padding:2px var(--ui-space-xs);border-radius:var(--ui-radius-xs);color:inherit;text-decoration:none;white-space:nowrap}
   .small-pair:hover{background:var(--ui-color-surface-hover)}
   .pair-han{color:var(--ui-color-ink-muted);font-size:var(--ui-text-xs)}
+  .j-glyph{font-family:'Alari Xuwasun Jurchen',serif;font-size:24px;line-height:1.1}
 </style>

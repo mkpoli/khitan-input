@@ -57,6 +57,7 @@ CREATE TABLE bibliography (section TEXT, entry TEXT NOT NULL, page INTEGER);
 CREATE TABLE erratum (glyph TEXT NOT NULL, printed_label TEXT NOT NULL, page INTEGER);  -- glyph and printed number disagree in the source
 
 CREATE TABLE large_reading (number INTEGER PRIMARY KEY, babelstone_pua TEXT, reconstruction TEXT, chinese_transcription TEXT, meaning TEXT, source TEXT NOT NULL);
+CREATE TABLE jurchen_link (jurchen_unicode TEXT NOT NULL, jurchen_reading TEXT, khitan_pua TEXT, liu_wang_no INTEGER, relation TEXT NOT NULL, gloss TEXT NOT NULL, work TEXT NOT NULL);
 
 CREATE TABLE example (n INTEGER PRIMARY KEY, source TEXT NOT NULL, citation TEXT, translation TEXT, note TEXT, page INTEGER);
 CREATE TABLE example_line (n INTEGER NOT NULL REFERENCES example, line INTEGER NOT NULL, transcription TEXT, gloss TEXT);

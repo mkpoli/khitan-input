@@ -11,6 +11,9 @@ export const ix = {
   /** @type {any[]} */ inscriptions: [],
   /** @type {any[]} */ sources: [],
   /** @type {any[]} */ large: [],
+  /** @type {any[]} */ jurchenLinks: [],
+  /** @type {{ pua: string, khitan: string, j: string, jurchen: string, reading: string, gloss: string, lw: number | null, items: { rel: string, g: string, w: string }[] }[]} */ jurchenPairs: [],
+  /** @type {Map<string, { pua: string, khitan: string, j: string, jurchen: string, reading: string, gloss: string, lw: number | null, items: { rel: string, g: string, w: string }[] }[]>} */ jurchenByPua: new Map(),
   /** @type {Map<string, any>} */ largeByPua: new Map(),
   /** @type {Map<string, { r: any, role: string, context?: string }[]>} */ largeByHanzi: new Map(),
   /** @type {Map<string, any[]>} */ wordsByHanzi: new Map(),
@@ -43,11 +46,37 @@ export function fill(data) {
   ix.byId.clear()
   ix.byChar.clear()
   ix.largeByPua.clear()
+  ix.jurchenByPua.clear()
   ix.largeByHanzi.clear()
   ix.wordsByHanzi.clear()
   ix.source.clear()
   ix.readings = []
-  Object.assign(ix, { graphemes: data.graphemes, words: data.words, examples: data.examples, documents: data.documents, inscriptions: data.inscriptions, sources: data.sources, large: data.large })
+  Object.assign(ix, { graphemes: data.graphemes, words: data.words, examples: data.examples, documents: data.documents, inscriptions: data.inscriptions, sources: data.sources, large: data.large, jurchenLinks: data.jurchen ?? [] })
+  /** @type {Map<string, { pua: string, khitan: string, j: string, jurchen: string, reading: string, gloss: string, lw: number | null, items: { rel: string, g: string, w: string }[] }>} */
+  const jurchenMap = new Map()
+  for (const row of ix.jurchenLinks) {
+    if (!row.pua) continue
+    const key = `${row.pua}:${row.j}`
+    let pair = jurchenMap.get(key)
+    if (!pair) {
+      pair = {
+        pua: row.pua,
+        khitan: String.fromCodePoint(parseInt(row.pua, 16)),
+        j: row.j,
+        jurchen: String.fromCodePoint(parseInt(row.j, 16)),
+        reading: row.jr ?? '',
+        gloss: row.g,
+        lw: row.lw ?? null,
+        items: [],
+      }
+      jurchenMap.set(key, pair)
+      let list = ix.jurchenByPua.get(row.pua)
+      if (!list) ix.jurchenByPua.set(row.pua, list = [])
+      list.push(pair)
+    }
+    pair.items.push({ rel: row.rel, g: row.g, w: row.w })
+  }
+  ix.jurchenPairs = [...jurchenMap.values()]
   for (const g of ix.graphemes) {
     g.char = g.cp ? fromHex(g.cp) : ''
     ix.byId.set(g.id, g)
@@ -213,6 +242,24 @@ export function smallForLarge(row) {
     if (words.length) groups.push({ word, role, words })
   }
   return groups
+}
+
+/** Deep link to a Jurchen character card on Jurchen Input. @param {string} unicodeHex */
+export const jurchenLink = unicodeHex => `https://jurchen.mkpo.li/?c=${unicodeHex}`
+
+/** Jurchen counterparts linked to any BabelStone PUA code point in a large-script row. @param {any} row */
+export function jurchenForLarge(row) {
+  /** @type {typeof ix.jurchenPairs} */
+  const out = []
+  const seen = new Set()
+  for (const hex of (row?.pua ?? '').split(' ').filter(Boolean)) {
+    for (const pair of ix.jurchenByPua.get(hex) ?? []) {
+      if (seen.has(pair.j)) continue
+      seen.add(pair.j)
+      out.push(pair)
+    }
+  }
+  return out
 }
 
 /**
