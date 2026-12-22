@@ -269,7 +269,7 @@ describe('Khitan–Jurchen shared links', () => {
 })
 
 describe('Mongolic and Oirat cognate comparisons', () => {
-  test('extracts clean headwords and prioritizes Mongolian and Oirat in row previews', () => {
+  test('extracts clean headwords and prioritizes Mongolian, Oirat, and Dagur/Qinghai-Gansu in row previews', () => {
     expect(reflexHead('morin［抹舌鄰］《馬》〔HY 1:5a〕')).toBe('morin')
     expect(reflexHead('mör/n ‘horse’')).toBe('mör/n')
     const sample = [
@@ -278,22 +278,30 @@ describe('Mongolic and Oirat cognate comparisons', () => {
       ['Mong', 'mör《馬》'],
       ['WO', 'mori ‘horse’', 'birtalan2003', 226],
       ['SO', 'mör/n ‘horse’', 'birtalan2003', 212],
+      ['Dag', 'morj ‘horse’', 'yamakoshi2025'],
     ]
     expect(cognatePreview(sample)).toEqual([
       { lang: 'WM', head: 'mori(n)' },
-      { lang: 'Mong', head: 'mör' },
       { lang: 'WO', head: 'mori' },
+      { lang: 'Dag', head: 'morj' },
     ])
   })
 
-  test('indexes Mongolic and Oirat reflexes in word search and exports large-script cognates', () => {
+  test('indexes Mongolic, Oirat, Dagur, and Qinghai-Gansu reflexes in word search and exports large-script cognates', () => {
     fill(structuredClone(codeData))
     expect(searchWords('toulai', 'cognate').some(w => w.f === 'tawľaa')).toBe(true)
     expect(searchWords('yamaa', 'cognate').some(w => w.f?.startsWith('emaa'))).toBe(true)
     expect(searchWords('keln', 'cognate').some(w => w.f === 'kəl')).toBe(true)
+    expect(searchWords('fure', 'cognate').some(w => w.f === 'pur')).toBe(true)
+    expect(searchWords('taavun', 'cognate').some(w => w.f === 'taw')).toBe(true)
+    expect(searchWords('tawun', 'cognate').some(w => w.f === 'taw')).toBe(true)
     const horse = ix.large.find(r => r.n === 109)
     expect(horse?.cg?.some((/** @type {any} */ c) => c.l === 'WM' && c.t === 'mori(n)')).toBe(true)
     expect(horse?.cg?.some((/** @type {any} */ c) => c.l === 'SO' && c.s === 'birtalan2003')).toBe(true)
+    expect(horse?.cg?.some((/** @type {any} */ c) => c.l === 'Dag' && c.s === 'yamakoshi2025')).toBe(true)
+    expect(horse?.cg?.some((/** @type {any} */ c) => c.l === 'Dgx' && c.s === 'yamakoshi2025')).toBe(true)
+    expect(horse?.cg?.some((/** @type {any} */ c) => c.l === 'MgrH' && c.s === 'yamakoshi2025')).toBe(true)
+    expect(horse?.cg?.some((/** @type {any} */ c) => c.l === 'Bao' && c.s === 'yamakoshi2025')).toBe(true)
     const name = ix.large.find(r => r.n === 81)
     expect(name?.cg?.every((/** @type {any} */ c) => c.st === 'uncertain')).toBe(true)
   })

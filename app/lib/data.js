@@ -256,22 +256,35 @@ export function reflexHead(text) {
     .trim()
 }
 
-const PREVIEW_LANGS = ['WM', 'Mong', 'WO', 'SO', 'Kalm', 'MM', 'Dag']
+const PREVIEW_GROUPS = [
+  ['WM', 'Mong', 'MM'],
+  ['WO', 'SO', 'Kalm'],
+  ['Dag', 'MgrH', 'Dgx', 'Bao', 'EYu', 'Bur', 'Kmg'],
+]
+const PREVIEW_FALLBACK = ['Mong', 'MM', 'WO', 'SO', 'Kalm', 'Dag', 'MgrH', 'Dgx', 'Bao', 'EYu', 'Bur', 'Kmg', 'Kgj']
 
-/** Pick up to three representative reflexes (Mongolian + Oirat first) for a collapsed word row. @param {any[][]} [rf] */
+/** Pick up to three representative reflexes (Mongolian, Oirat, and Dagur/Qinghai-Gansu) for a collapsed word row. @param {any[][]} [rf] */
 export function cognatePreview(rf) {
   if (!rf?.length) return []
   /** @type {{ lang: string, head: string }[]} */
   const out = []
   const seen = new Set()
-  for (const lang of PREVIEW_LANGS) {
-    if (out.length >= 3) break
+  /** @param {string} lang */
+  const add = lang => {
     const hit = rf.find(r => r[0] === lang)
-    if (!hit) continue
+    if (!hit) return false
     const head = reflexHead(hit[1])
-    if (!head || seen.has(`${lang}:${head}`)) continue
+    if (!head || seen.has(`${lang}:${head}`)) return false
     seen.add(`${lang}:${head}`)
     out.push({ lang, head })
+    return true
+  }
+  for (const group of PREVIEW_GROUPS) {
+    for (const lang of group) if (add(lang)) break
+  }
+  for (const lang of PREVIEW_FALLBACK) {
+    if (out.length >= 3) break
+    add(lang)
   }
   return out
 }
