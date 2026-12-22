@@ -281,7 +281,7 @@ def main() -> None:
         db.execute("INSERT INTO large_reading VALUES (?,?,?,?,?,?)", (int(r["number"]), r["babelstone_pua"], r["reconstruction"], r["chinese_transcription"] or None, r["meaning"] or None, "liu_wang2004"))
     for r in tsv(DATA / "large/khitan_jurchen.tsv"):
         lw = int(r["liu_wang_no"]) if r["liu_wang_no"] else None
-        db.execute("INSERT INTO jurchen_link VALUES (?,?,?,?,?,?,?)", (r["jurchen_unicode"], r["jurchen_reading"] or None, r["khitan_pua"] or None, lw, r["relation"], r["gloss"], r["work"]))
+        db.execute("INSERT INTO jurchen_link VALUES (?,?,?,?,?,?,?,?)", (r["jurchen_unicode"], r["jurchen_reading"] or None, r["khitan_pua"] or None, r["khitan_reading"] or None, lw, r["relation"], r["gloss"], r["work"]))
     db.commit()
     for name in ("character", "grapheme", "reading", "primary_reading", "catalogue_number", "relation", "document", "inscription", "inscription_reference", "rhyme", "cognate", "cognate_reflex", "loan_spelling", "loan_use", "form", "attestation", "bibliography", "erratum", "large_reading", "jurchen_link", "example", "example_line", "example_word"):
         print(f"{name}: {db.execute(f'SELECT count(*) FROM {name}').fetchone()[0]}")
