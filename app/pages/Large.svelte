@@ -1,7 +1,8 @@
 <script>
   // The large script has no Unicode encoding yet, so its characters stand on Private Use code points.
   import { db } from '../lib/db.svelte.js'
-  import { ix, jurchenForLarge, jurchenLink, largeGlyphs, phoneticTable, smallForHanzi, smallForLarge } from '../lib/data.js'
+  import { ix, jurchenForLarge, jurchenLink, largeGlyphs, phoneticTable, reflexHead, smallForHanzi, smallForLarge } from '../lib/data.js'
+  import { fold } from '../lib/script.js'
   import { go, link, route } from '../lib/route.svelte.js'
   import { copy } from '../lib/ui.svelte.js'
   import { t } from '../lib/i18n.svelte.js'
@@ -10,12 +11,17 @@
   let query = $state(route.q)
   $effect(() => { query = route.q })
   let view = $state('list')
+  let onlyCognates = $state(false)
   const ready = $derived(db.status === 'ready')
   const rows = $derived(!ready ? [] : ix.large.filter(r => {
+    if (onlyCognates && !r.cg?.length) return false
     const q = query.trim().toLowerCase()
     if (!q) return true
+    const folded = fold(q)
     const jurchen = jurchenForLarge(r).flatMap(p => [p.jurchen, p.j, p.reading, p.gloss])
-    return [r.r, r.c, r.m, r.pua, ...jurchen].join(' ').toLowerCase().includes(q)
+    const cognates = (r.cg ?? []).flatMap((/** @type {any} */ c) => [c.l, c.t, fold(c.t)])
+    const hay = [r.r, r.c, r.m, r.pua, ...jurchen, ...cognates].join(' ').toLowerCase()
+    return hay.includes(q) || hay.includes(folded)
   }))
   const table = $derived(ready ? phoneticTable(ix.large) : [])
   const COLS = ['initial', 'final', 'medial']
@@ -25,6 +31,19 @@
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
     e.preventDefault()
     go('words', word)
+  }
+
+  /** Localized label for a cognate language code. @param {string} code @param {boolean} [short] */
+  function langLabel(code, short = false) {
+    const key = `${short ? 'cog.short' : 'cog.lang'}.${code}`
+    const val = t(key)
+    return val === key ? code : val
+  }
+
+  /** Full tooltip for a large-script cognate item. @param {any} c */
+  function cogTitle(c) {
+    const src = `${t(`scholar.${c.s}`)}${c.p ? `, p.${c.p}` : ''}`
+    return [langLabel(c.l), c.t, c.st === 'uncertain' ? t('cog.uncertain') : '', src, c.nt].filter(Boolean).join(' · ')
   }
 </script>
 
@@ -40,16 +59,20 @@
       {/each}
     </div>
     {#if view === 'list'}
+      <button type="button" class="ui-chip" aria-pressed={onlyCognates} onclick={() => { onlyCognates = !onlyCognates }}>{t('large.cognatesOnly')}</button>
       <input class="ui-input" data-size="lg" data-primary bind:value={query} spellcheck="false" autocomplete="off" aria-label={t('large.label')} placeholder={t('large.placeholder')} />
+      <span class="ui-count">{rows.length}</span>
     {/if}
   </div>
   {#if view === 'list'}
-    <div class="ui-table-wrap"><table class="ui-table">
-      <thead><tr><th>{t('large.number')}</th><th>{t('large.glyph')}</th><th>{t('large.reconstruction')}</th><th>{t('large.chinese')}</th><th>{t('large.small')}</th><th>{t('large.jurchen')}</th><th>{t('large.meaning')}</th><th>PUA</th></tr></thead>
+    <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+    <div class="ui-table-wrap" tabindex="0" role="region" aria-label={t('nav.large')}><table class="ui-table">
+      <thead><tr><th>{t('large.number')}</th><th>{t('large.glyph')}</th><th>{t('large.reconstruction')}</th><th>{t('large.chinese')}</th><th>{t('large.small')}</th><th>{t('large.cognates')}</th><th>{t('large.jurchen')}</th><th>{t('large.meaning')}</th><th>PUA</th></tr></thead>
       <tbody>
         {#each rows as r (r.n)}
           {@const paired = smallForLarge(r)}
           {@const jurchen = jurchenForLarge(r)}
+          {@const cognates = r.cg ?? []}
           <tr>
             <td>{r.n}</td>
             <td><button class="glyph large-glyph" type="button" title={t('common.copy')} onclick={() => copy(largeGlyphs(r.pua))}>{largeGlyphs(r.pua)}</button></td>
@@ -65,6 +88,19 @@
                       <span class="said">{group.words[0].f}</span>
                       {#if group.words.length > 1}<span class="ui-hint">+{group.words.length - 1}</span>{/if}
                     </a>
+                  {/each}
+                </div>
+              {/if}
+            </td>
+            <td>
+              {#if cognates.length}
+                <div class="cog-list">
+                  {#each cognates as c, i (`${c.l}:${i}`)}
+                    <span class="cog-item" title={cogTitle(c)}>
+                      <span class="cog-lang">{langLabel(c.l, true)}</span>
+                      <span class="said">{reflexHead(c.t)}</span>
+                      {#if c.st === 'uncertain'}<span class="cog-uncertain" aria-label={t('cog.uncertain')}>?</span>{/if}
+                    </span>
                   {/each}
                 </div>
               {/if}
@@ -93,7 +129,8 @@
     <p class="ui-hint">{t('large.source')}</p>
   {:else}
     <p class="ui-hint">{t('large.tableNote')}</p>
-    <div class="ui-table-wrap"><table class="ui-table">
+    <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+    <div class="ui-table-wrap" tabindex="0" role="region" aria-label={t('large.table')}><table class="ui-table">
       <thead><tr><th>{t('large.word')}</th><th>{t('large.initial')}</th><th>{t('large.final')}</th><th>{t('large.medial')}</th><th>{t('large.small')}</th></tr></thead>
       <tbody>
         {#each table as row (row.word)}
@@ -123,7 +160,8 @@
 </div>
 
 <style>
-  .tools{display:flex;flex-wrap:wrap;align-items:center;gap:var(--ui-space-md)}
+  .tools{display:flex;flex-wrap:wrap;align-items:center;gap:var(--ui-space-sm) var(--ui-space-md)}
+  .tools .ui-input{flex:1;min-inline-size:220px}
   .ui-segmented{display:flex;gap:var(--ui-space-2xs)}
   .ui-chip[aria-pressed='true']{background:var(--ui-color-accent-soft);color:var(--ui-color-accent-ink);border-color:var(--ui-color-accent)}
   .glyph{padding:0 var(--ui-space-xs);border:0;border-radius:var(--ui-radius-xs);background:none;color:inherit;font-size:30px;line-height:1.2}
@@ -133,6 +171,10 @@
   .small-pair{display:inline-flex;align-items:center;gap:var(--ui-space-2xs);padding:2px var(--ui-space-xs);border-radius:var(--ui-radius-xs);color:inherit;text-decoration:none;white-space:nowrap}
   .small-pair:hover{background:var(--ui-color-surface-hover)}
   .pair-han{color:var(--ui-color-ink-muted);font-size:var(--ui-text-xs)}
+  .cog-list{display:flex;flex-wrap:wrap;gap:3px;min-inline-size:130px;max-inline-size:220px}
+  .cog-item{display:inline-flex;align-items:baseline;gap:3px;padding:1px 5px;border:1px solid var(--ui-color-border);border-radius:var(--ui-radius-xs);background:var(--ui-color-surface-sunken);font-size:var(--ui-text-xs);line-height:1.35}
+  .cog-lang{font-size:var(--ui-text-2xs);color:var(--ui-color-ink-muted)}
+  .cog-uncertain{font-size:var(--ui-text-2xs);color:var(--ui-color-ink-muted)}
   .jurchen-pairs{display:grid;gap:var(--ui-space-2xs)}
   .jurchen-pair{display:flex;flex-wrap:wrap;align-items:center;gap:var(--ui-space-2xs)}
   .jurchen-rel{font-size:var(--ui-text-2xs);color:var(--ui-color-ink-muted)}

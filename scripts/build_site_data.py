@@ -63,7 +63,13 @@ def main():
     words = []
     reflex = defaultdict(list)
     for r in rows(db, "SELECT * FROM cognate_reflex"):
-        reflex[r["n"]].append([r["language"], r["text"]])
+        if r["source"] == "otake2020" and not r["status"] and not r["page"]:
+            reflex[r["n"]].append([r["language"], r["text"]])
+        else:
+            item = [r["language"], r["text"], r["source"], r["page"], r["status"]]
+            while len(item) > 2 and item[-1] is None:
+                item.pop()
+            reflex[r["n"]].append(item)
     for r in rows(db, "SELECT * FROM cognate"):
         words.append(compact({"k": "cognate", "sp": r["spelling"], "x": r["text"], "f": r["form"], "g": r["gloss"], "pos": r["pos"], "src": "otake2020", "p": r["page"], "at": atts[("cognate", r["n"])], "cf": r["cf"], "rf": reflex[r["n"]]}))
     uses = defaultdict(list)
@@ -102,10 +108,13 @@ def main():
                              "pe": r["place_en"], "pz": r["place_zh"], "la": r["latitude"], "lo": r["longitude"], "fe": r["found_en"], "fz": r["found_zh"], "he": r["held_en"], "hz": r["held_zh"],
                              "de": r["description_en"], "dz": r["description_zh"], "img": r["image"], "note": r["note_en"], "rfe": refs[(r["id"], "en")], "rfz": refs[(r["id"], "zh")]})
                     for r in rows(db, "SELECT * FROM inscription ORDER BY rowid")]
+    large_cog = defaultdict(list)
+    for r in rows(db, "SELECT * FROM large_cognate"):
+        large_cog[r["liu_wang_no"]].append(compact({"l": r["language"], "t": r["text"], "s": r["source"], "p": r["page"], "st": r["status"], "nt": r["note"]}))
     data = {
         "graphemes": graphemes, "words": words, "examples": examples, "documents": documents, "inscriptions": inscriptions,
         "sources": [compact({"id": s["id"], "c": s["citation"], "u": s["url"], "t": s["terms"], "n": s["note"]}) for s in rows(db, "SELECT * FROM source")],
-        "large": [compact({"n": r["number"], "pua": r["babelstone_pua"], "r": r["reconstruction"], "c": r["chinese_transcription"], "m": r["meaning"]}) for r in rows(db, "SELECT * FROM large_reading")],
+        "large": [compact({"n": r["number"], "pua": r["babelstone_pua"], "r": r["reconstruction"], "c": r["chinese_transcription"], "m": r["meaning"], "cg": large_cog.get(r["number"])}) for r in rows(db, "SELECT * FROM large_reading")],
         "jurchen": [compact({"j": r["jurchen_unicode"], "jr": r["jurchen_reading"], "pua": r["khitan_pua"], "kr": r["khitan_reading"], "lw": r["liu_wang_no"], "rel": r["relation"], "g": r["gloss"], "w": r["work"]}) for r in rows(db, "SELECT * FROM jurchen_link")],
     }
     out = ROOT / "app" / "public" / "data" / "khitan.json"

@@ -1,6 +1,7 @@
 <script>
   // A word in a list: its block, form and meaning, opening onto its evidence.
   import { copy, put } from '../lib/ui.svelte.js'
+  import { cognatePreview } from '../lib/data.js'
   import { go, link } from '../lib/route.svelte.js'
   import { t } from '../lib/i18n.svelte.js'
   import Block from './Block.svelte'
@@ -11,6 +12,7 @@
   const spellings = $derived((w.sp ?? '').split('~').map((/** @type {string} */ s) => s.trim()))
   const scholar = $derived(t(`scholar.${w.src}`))
   const large = $derived(w.large ?? [])
+  const preview = $derived(cognatePreview(w.rf))
 
   /** First variant glyph of a large-script entry, for compact inline display. @param {any} r */
   const leadGlyph = r => (r.char ? [...r.char][0] : '')
@@ -20,6 +22,13 @@
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
     e.preventDefault()
     go('large', q)
+  }
+
+  /** Localized label for a cognate language code. @param {string} code @param {boolean} [short] */
+  function langLabel(code, short = false) {
+    const key = `${short ? 'cog.short' : 'cog.lang'}.${code}`
+    const val = t(key)
+    return val === key ? code : val
   }
 </script>
 
@@ -40,6 +49,16 @@
         </span>
       {/if}
       {#if w.g}<span class="gloss">{w.g}</span>{/if}
+      {#if preview.length}
+        <span class="cog-preview">
+          {#each preview as item (`${item.lang}:${item.head}`)}
+            <span class="cog-pill" title={langLabel(item.lang)}>
+              <span class="cog-lang">{langLabel(item.lang, true)}</span>
+              <span class="said">{item.head}</span>
+            </span>
+          {/each}
+        </span>
+      {/if}
       <span class="kind ui-hint">{t(`kind.${w.k}`)}</span>
     </button>
     {#if w.x}<button class="ui-button" data-size="icon-sm" data-variant="quiet" type="button" aria-label={t('card.add')} title={t('card.add')} onclick={() => put(`${w.x} `)}>+</button>{/if}
@@ -63,7 +82,14 @@
       {#if w.pos}<dt>{t('word.pos')}</dt><dd>{w.pos}</dd>{/if}
       {#if w.sg}<dt>{t('word.segments')}</dt><dd class="said">{w.sg}</dd>{/if}
       {#if w.sec}<dt>{t('word.section')}</dt><dd>{w.sec}</dd>{/if}
-      {#each w.rf ?? [] as [language, text], i (i)}<dt>{language}</dt><dd class="said">{text}</dd>{/each}
+      {#each w.rf ?? [] as [language, text, src, page, status], i (i)}
+        <dt title={language}>{langLabel(language)}</dt>
+        <dd class="reflex">
+          <span class="said">{text}</span>
+          {#if status === 'uncertain'}<span class="cog-uncertain">{t('cog.uncertain')}</span>{/if}
+          {#if src}<span class="ui-hint">({t(`scholar.${src}`)}{page ? `, p.${page}` : ''})</span>{/if}
+        </dd>
+      {/each}
       {#each w.uses ?? [] as use, i (i)}<dt>{i ? '' : t('word.uses')}</dt><dd>{use}</dd>{/each}
       {#if w.at?.length}<dt>{t('word.attested')}</dt><dd>{w.at.join(', ')}</dd>{/if}
       {#if w.cf}<dt>Cf.</dt><dd>{w.cf.replace(/⟦[^⟧]*⟧/g, '□')}</dd>{/if}
@@ -84,10 +110,15 @@
   .large-pill .large-glyph{font-size:20px;line-height:1.1}
   .role{font-size:var(--ui-text-2xs);color:var(--ui-color-ink-muted)}
   .gloss{font-size:var(--ui-text-sm);color:var(--ui-color-ink-soft)}
+  .cog-preview{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:var(--ui-space-2xs)}
+  .cog-pill{display:inline-flex;align-items:baseline;gap:3px;padding:0 var(--ui-space-2xs);border:1px solid var(--ui-color-border);border-radius:var(--ui-radius-xs);background:var(--ui-color-surface-sunken);font-size:var(--ui-text-xs);line-height:1.35}
+  .cog-lang{font-size:var(--ui-text-2xs);color:var(--ui-color-ink-muted)}
   .kind{margin-inline-start:auto;font-size:var(--ui-text-2xs)}
   .more{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:2px var(--ui-space-md);margin:var(--ui-space-xs) 0 var(--ui-space-sm) 64px;font-size:var(--ui-text-xs)}
   .more dt{color:var(--ui-color-ink-muted)}
   .more dd{margin:0;overflow-wrap:anywhere}
+  .reflex{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--ui-space-2xs)}
+  .cog-uncertain{padding:0 4px;border:1px solid var(--ui-color-border);border-radius:var(--ui-radius-xs);font-size:var(--ui-text-2xs);color:var(--ui-color-ink-muted)}
   .large-detail{display:flex;flex-wrap:wrap;align-items:center;gap:var(--ui-space-xs) var(--ui-space-sm)}
   .large-item{display:inline-flex;align-items:center;gap:var(--ui-space-2xs)}
   .large-copy{padding:0 var(--ui-space-2xs);border:0;border-radius:var(--ui-radius-xs);background:none;color:inherit;font-size:24px;line-height:1.15}
