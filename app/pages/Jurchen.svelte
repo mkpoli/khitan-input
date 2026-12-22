@@ -8,6 +8,7 @@
 
   const ready = $derived(db.status === 'ready')
   const pairs = $derived(ready ? ix.jurchenPairs : [])
+  const nine = $derived(pairs.filter(item => item.items.some(rel => rel.w === 'kiyose')))
 
   const WORKS = /** @type {Record<string, { label: string, url: string }>} */ ({
     kiyose: { label: 'jurchen.cite.kiyose', url: 'https://www.chikyukotobamura.org/muse/wr_easia_9.html' },
@@ -97,8 +98,40 @@
   </section>
 
   <section class="ui-section">
+    <h2 class="ui-label">{t('jurchen.nineTitle')}</h2>
+    <p class="ui-prose">{t('jurchen.nineLead')}</p>
+
+    <figure class="plate">
+      <span class="paper">
+        <img src="/figures/kiyose-khitan-nine.png" width="1552" height="280" loading="lazy" decoding="async"
+          alt={t('jurchen.nineAlt')} />
+      </span>
+      <figcaption>{t('jurchen.nineCaption')} <a href="https://www.chikyukotobamura.org/muse/wr_easia_9.html">Kiyose 2022</a></figcaption>
+    </figure>
+
+    <ul class="nine">
+      {#each nine as item (item.j)}
+        <li class="tile">
+          <span class="gloss" lang="zh-Hant">{item.gloss}</span>
+          <a class="tile-link j-glyph" href={jurchenLink(item.j)} target="_blank" rel="noreferrer" lang="juc" title={`U+${item.j} · ${t('app.sites.jurchen')}`}>{item.jurchen}</a>
+          <span class="tile-reading">{item.reading}</span>
+        </li>
+      {/each}
+    </ul>
+  </section>
+
+  <section class="ui-section">
     <h2 class="ui-label">{t('jurchen.directionsTitle')}</h2>
     <p class="ui-prose">{t('jurchen.directionsLead')}</p>
+
+    <figure class="plate narrow">
+      <span class="paper">
+        <img src="/figures/kiyose-directions.png" width="728" height="372" loading="lazy" decoding="async"
+          alt={t('jurchen.directionsAlt')} />
+      </span>
+      <figcaption>{t('jurchen.directionsCaption')} <a href="https://www.chikyukotobamura.org/muse/wr_easia_9.html">Kiyose 2022</a></figcaption>
+    </figure>
+
     <ul class="directions">
       {#each DIRECTIONS as item (item.gloss)}
         <li><span class="gloss">{item.gloss}</span><span class="said">{item.form}</span></li>
@@ -126,6 +159,17 @@
 
 <style>
   .jurchen{gap:var(--ui-space-2xl)}
+  .plate{display:grid;gap:var(--ui-space-xs);margin:0;max-inline-size:100%}
+  .plate.narrow{max-inline-size:640px}
+  .paper{display:block;padding:var(--ui-space-sm);border:1px solid var(--ui-color-border);border-radius:var(--ui-radius-sm);background:#fff}
+  .paper img{display:block;inline-size:100%;block-size:auto}
+  .plate figcaption{font-size:var(--ui-text-xs);line-height:1.5;color:var(--ui-color-ink-muted)}
+  .plate figcaption a{color:inherit;text-underline-offset:2px}
+  .nine{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:var(--ui-space-xs);margin:0;padding:0;list-style:none}
+  .tile{display:grid;justify-items:center;gap:1px;padding:var(--ui-space-sm) var(--ui-space-3xs);border:1px solid var(--ui-color-border);border-radius:var(--ui-radius-sm);background:var(--ui-color-surface)}
+  .tile-link{padding:0 4px;border-radius:var(--ui-radius-sm);color:inherit;text-decoration:none;font-size:40px;line-height:1.15}
+  .tile-link:hover{background:var(--ui-color-surface-hover)}
+  .tile-reading{font-family:var(--ui-font-mono);font-size:10px;line-height:1.3;color:var(--ui-color-ink-muted);white-space:nowrap}
   .gloss{font-family:var(--ui-font-serif);font-size:var(--ui-text-sm);font-weight:normal}
   .pair-cell{display:flex;align-items:center;gap:var(--ui-space-xs)}
   .pair-meta{display:grid;gap:1px}
@@ -147,5 +191,8 @@
   .sources{display:grid;gap:var(--ui-space-xs);margin:0;padding:0;list-style:none;font-size:var(--ui-text-xs);line-height:1.5;color:var(--ui-color-ink-soft)}
   .sources a{color:inherit;text-underline-offset:2px}
   .ui-hint a{color:inherit;text-underline-offset:2px}
-  @media (max-width:900px){.directions{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (max-width:900px){
+    .nine{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .directions{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
 </style>
