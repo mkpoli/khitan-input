@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import { fill, ix, jurchenForLarge, jurchenLink, largeGlyphs, largeHanzi, largeUses, matchedReading, phoneticTable, searchWords, smallForHanzi, smallForLarge } from '../app/lib/data.js'
+import { cognatePreview, fill, ix, jurchenForLarge, jurchenLink, largeGlyphs, largeHanzi, largeUses, matchedReading, phoneticTable, reflexHead, searchWords, smallForHanzi, smallForLarge } from '../app/lib/data.js'
 import { readFileSync } from 'node:fs'
 import { indexShapes, parseShapes, rankShapes, rasterize, SIZE } from '../app/lib/shape.js'
 import { blockRows, fold, parseWord, FILLER } from '../app/lib/script.js'
@@ -265,5 +265,36 @@ describe('Khitan–Jurchen shared links', () => {
     const row130 = ix.large.find(r => r.n === 130)
     expect(jurchenForLarge(row130).map(p => p.j)).toEqual(['18F7A'])
     expect(jurchenLink('18E16')).toBe('https://jurchen.mkpo.li/?c=18E16')
+  })
+})
+
+describe('Mongolic and Oirat cognate comparisons', () => {
+  test('extracts clean headwords and prioritizes Mongolian and Oirat in row previews', () => {
+    expect(reflexHead('morin［抹舌鄰］《馬》〔HY 1:5a〕')).toBe('morin')
+    expect(reflexHead('mör/n ‘horse’')).toBe('mör/n')
+    const sample = [
+      ['MM', 'morin［抹舌鄰］《馬》〔HY 1:5a〕'],
+      ['WM', 'mori(n)'],
+      ['Mong', 'mör《馬》'],
+      ['WO', 'mori ‘horse’', 'birtalan2003', 226],
+      ['SO', 'mör/n ‘horse’', 'birtalan2003', 212],
+    ]
+    expect(cognatePreview(sample)).toEqual([
+      { lang: 'WM', head: 'mori(n)' },
+      { lang: 'Mong', head: 'mör' },
+      { lang: 'WO', head: 'mori' },
+    ])
+  })
+
+  test('indexes Mongolic and Oirat reflexes in word search and exports large-script cognates', () => {
+    fill(structuredClone(codeData))
+    expect(searchWords('toulai', 'cognate').some(w => w.f === 'tawľaa')).toBe(true)
+    expect(searchWords('yamaa', 'cognate').some(w => w.f?.startsWith('emaa'))).toBe(true)
+    expect(searchWords('keln', 'cognate').some(w => w.f === 'kəl')).toBe(true)
+    const horse = ix.large.find(r => r.n === 109)
+    expect(horse?.cg?.some((/** @type {any} */ c) => c.l === 'WM' && c.t === 'mori(n)')).toBe(true)
+    expect(horse?.cg?.some((/** @type {any} */ c) => c.l === 'SO' && c.s === 'birtalan2003')).toBe(true)
+    const name = ix.large.find(r => r.n === 81)
+    expect(name?.cg?.every((/** @type {any} */ c) => c.st === 'uncertain')).toBe(true)
   })
 })

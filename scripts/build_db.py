@@ -246,7 +246,9 @@ def main() -> None:
         db.execute("INSERT INTO cognate VALUES (?,?,?,?,?,?,?,?)", (r["n"], r["form"], r["spelling"], to_text(r["spelling"].split("~")[0]) if r["spelling"] else None, r["pos"] or None, r["gloss"] or None, r["cf"] or None, r["printed_page"]))
         attest("cognate", int(r["n"]), r["attestations"])
     for r in tsv(OTAKE / "cognate_reflexes.tsv"):
-        db.execute("INSERT INTO cognate_reflex VALUES (?,?,?)", (r["n"], r["language"], r["text"]))
+        db.execute("INSERT INTO cognate_reflex VALUES (?,?,?,?,?,?)", (r["n"], r["language"], r["text"], "otake2020", None, None))
+    for r in tsv(DATA / "cognates/oirat_reflexes.tsv"):
+        db.execute("INSERT INTO cognate_reflex VALUES (?,?,?,?,?,?)", (int(r["n"]), r["language"], r["text"], r["source"], int(r["page"]) if r["page"] else None, r["status"] or None))
     uses = defaultdict(list)
     for r in tsv(OTAKE / "loan_uses.tsv"):
         uses[int(r["spelling_id"])].append(r["use"])
@@ -279,11 +281,13 @@ def main() -> None:
             db.execute("INSERT INTO erratum VALUES (?,?,?)", (r["glyph"], r["printed_label"], r["printed_page"]))
     for r in tsv(DATA / "large/liu_wang2004.tsv"):
         db.execute("INSERT INTO large_reading VALUES (?,?,?,?,?,?)", (int(r["number"]), r["babelstone_pua"], r["reconstruction"], r["chinese_transcription"] or None, r["meaning"] or None, "liu_wang2004"))
+    for r in tsv(DATA / "large/mongolic_cognates.tsv"):
+        db.execute("INSERT INTO large_cognate VALUES (?,?,?,?,?,?,?)", (int(r["liu_wang_no"]), r["language"], r["text"], r["source"], int(r["page"]) if r["page"] else None, r["status"] or None, r["note"] or None))
     for r in tsv(DATA / "large/khitan_jurchen.tsv"):
         lw = int(r["liu_wang_no"]) if r["liu_wang_no"] else None
         db.execute("INSERT INTO jurchen_link VALUES (?,?,?,?,?,?,?,?)", (r["jurchen_unicode"], r["jurchen_reading"] or None, r["khitan_pua"] or None, r["khitan_reading"] or None, lw, r["relation"], r["gloss"], r["work"]))
     db.commit()
-    for name in ("character", "grapheme", "reading", "primary_reading", "catalogue_number", "relation", "document", "inscription", "inscription_reference", "rhyme", "cognate", "cognate_reflex", "loan_spelling", "loan_use", "form", "attestation", "bibliography", "erratum", "large_reading", "jurchen_link", "example", "example_line", "example_word"):
+    for name in ("character", "grapheme", "reading", "primary_reading", "catalogue_number", "relation", "document", "inscription", "inscription_reference", "rhyme", "cognate", "cognate_reflex", "loan_spelling", "loan_use", "form", "attestation", "bibliography", "erratum", "large_reading", "large_cognate", "jurchen_link", "example", "example_line", "example_word"):
         print(f"{name}: {db.execute(f'SELECT count(*) FROM {name}').fetchone()[0]}")
     db.close()
 

@@ -108,7 +108,8 @@ export function fill(data) {
       list.push(w)
     }
     const largeTerms = w.large.flatMap((/** @type {{ r: any }} */ item) => [item.r.char, item.r.r, item.r.r && fold(item.r.r)])
-    w.search = [w.f, w.f && fold(w.f), w.g, w.h, w.sg, ...largeTerms].filter(Boolean).join(' ').toLowerCase()
+    const reflexTerms = (w.rf ?? []).flatMap((/** @type {any[]} */ r) => [r[0], r[1], r[1] && fold(r[1])])
+    w.search = [w.f, w.f && fold(w.f), w.g, w.h, w.sg, ...largeTerms, ...reflexTerms].filter(Boolean).join(' ').toLowerCase()
   }
 }
 
@@ -245,6 +246,34 @@ export function smallForLarge(row) {
     if (words.length) groups.push({ word, role, words })
   }
   return groups
+}
+
+/** Extract a compact headword from a reflex string for inline previews. @param {string} text */
+export function reflexHead(text) {
+  return (text ?? '')
+    .split(/［|《|〔|‘|（|←|cf\./)[0]
+    .replace(/,\s*e\.g\..*$/, '')
+    .trim()
+}
+
+const PREVIEW_LANGS = ['WM', 'Mong', 'WO', 'SO', 'Kalm', 'MM', 'Dag']
+
+/** Pick up to three representative reflexes (Mongolian + Oirat first) for a collapsed word row. @param {any[][]} [rf] */
+export function cognatePreview(rf) {
+  if (!rf?.length) return []
+  /** @type {{ lang: string, head: string }[]} */
+  const out = []
+  const seen = new Set()
+  for (const lang of PREVIEW_LANGS) {
+    if (out.length >= 3) break
+    const hit = rf.find(r => r[0] === lang)
+    if (!hit) continue
+    const head = reflexHead(hit[1])
+    if (!head || seen.has(`${lang}:${head}`)) continue
+    seen.add(`${lang}:${head}`)
+    out.push({ lang, head })
+  }
+  return out
 }
 
 /** Deep link to a Jurchen character card on Jurchen Input. @param {string} unicodeHex */

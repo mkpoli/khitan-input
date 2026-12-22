@@ -50,13 +50,14 @@ CREATE INDEX attestation_ref ON attestation(kind, ref);
 CREATE TABLE form (id INTEGER PRIMARY KEY, source TEXT NOT NULL, spelling TEXT NOT NULL, text TEXT, segmentation TEXT, transcription TEXT, gloss TEXT, note TEXT, page INTEGER);
 CREATE TABLE rhyme (id INTEGER PRIMARY KEY, document TEXT, lines TEXT, stanza TEXT, verse TEXT, spelling TEXT, text TEXT, reading TEXT, note TEXT, page INTEGER);
 CREATE TABLE cognate (n INTEGER PRIMARY KEY, form TEXT, spelling TEXT, text TEXT, pos TEXT, gloss TEXT, cf TEXT, page INTEGER);
-CREATE TABLE cognate_reflex (n INTEGER NOT NULL REFERENCES cognate, language TEXT NOT NULL, text TEXT NOT NULL);
+CREATE TABLE cognate_reflex (n INTEGER NOT NULL REFERENCES cognate, language TEXT NOT NULL, text TEXT NOT NULL, source TEXT NOT NULL REFERENCES source, page INTEGER, status TEXT);
 CREATE TABLE loan_spelling (id INTEGER PRIMARY KEY, section TEXT, hanzi TEXT, spelling TEXT, text TEXT, transliteration TEXT, page INTEGER);
 CREATE TABLE loan_use (spelling_id INTEGER NOT NULL REFERENCES loan_spelling, use TEXT NOT NULL);
 CREATE TABLE bibliography (section TEXT, entry TEXT NOT NULL, page INTEGER);
 CREATE TABLE erratum (glyph TEXT NOT NULL, printed_label TEXT NOT NULL, page INTEGER);  -- glyph and printed number disagree in the source
 
 CREATE TABLE large_reading (number INTEGER PRIMARY KEY, babelstone_pua TEXT, reconstruction TEXT, chinese_transcription TEXT, meaning TEXT, source TEXT NOT NULL);
+CREATE TABLE large_cognate (liu_wang_no INTEGER NOT NULL REFERENCES large_reading(number), language TEXT NOT NULL, text TEXT NOT NULL, source TEXT NOT NULL REFERENCES source, page INTEGER, status TEXT, note TEXT);
 CREATE TABLE jurchen_link (jurchen_unicode TEXT NOT NULL, jurchen_reading TEXT, khitan_pua TEXT, khitan_reading TEXT, liu_wang_no INTEGER, relation TEXT NOT NULL, gloss TEXT NOT NULL, work TEXT NOT NULL);
 
 CREATE TABLE example (n INTEGER PRIMARY KEY, source TEXT NOT NULL, citation TEXT, translation TEXT, note TEXT, page INTEGER);

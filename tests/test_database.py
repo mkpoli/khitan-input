@@ -104,6 +104,20 @@ class Database(unittest.TestCase):
             self.assertIn(pua, row_pua.split(), f"#{lw}: {pua} not in {row_pua}")
             self.assertEqual(kr, row_rec, f"#{lw}: {kr} != {row_rec}")
 
+    def test_oirat_and_large_cognates_keep_sources_and_uncertainty(self):
+        known = {r[0] for r in self.db.execute("SELECT id FROM source")}
+        for (source,) in self.db.execute("SELECT DISTINCT source FROM cognate_reflex"):
+            self.assertIn(source, known)
+        for (source,) in self.db.execute("SELECT DISTINCT source FROM large_cognate"):
+            self.assertIn(source, known)
+        self.assertGreater(self.one("SELECT count(*) FROM cognate_reflex WHERE language='WO'"), 40)
+        self.assertGreater(self.one("SELECT count(*) FROM cognate_reflex WHERE language='SO'"), 30)
+        self.assertGreater(self.one("SELECT count(*) FROM cognate_reflex WHERE language='Kalm'"), 15)
+        self.assertGreaterEqual(self.one("SELECT count(DISTINCT liu_wang_no) FROM large_cognate"), 20)
+        self.assertGreater(self.one("SELECT count(*) FROM large_cognate WHERE status='uncertain'"), 0)
+        self.assertEqual(self.one("SELECT count(*) FROM large_cognate WHERE liu_wang_no=81 AND status='uncertain'"), 3)
+        self.assertEqual(self.one("SELECT count(*) FROM large_cognate WHERE liu_wang_no=109 AND language='SO'"), 1)
+
 
 if __name__ == "__main__":
     unittest.main()
