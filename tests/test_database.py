@@ -125,6 +125,8 @@ class Database(unittest.TestCase):
         self.assertGreater(self.one("SELECT count(*) FROM large_cognate WHERE status='uncertain'"), 0)
         self.assertEqual(self.one("SELECT count(*) FROM large_cognate WHERE liu_wang_no=81 AND status='uncertain'"), 9)
         self.assertEqual(self.one("SELECT count(*) FROM large_cognate WHERE liu_wang_no=81 AND status IS NULL"), 0)
+        self.assertEqual(self.one("SELECT count(*) FROM cognate_reflex WHERE text LIKE '--%'"), 0)
+        self.assertEqual(self.one("SELECT count(*) FROM large_cognate WHERE text LIKE '--%'"), 0)
         self.assertEqual(self.one("SELECT count(*) FROM large_cognate WHERE liu_wang_no=109 AND language='SO'"), 1)
 
 
