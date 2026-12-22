@@ -330,9 +330,19 @@ T = {
  "convert.kind.zhzkLarge": ("Zhonghua Ziku","中華字庫","中华字库","中華字庫","중화자고"),
  "convert.kind.unknownPua": ("Other PUA","その他のPUA","其他PUA","其他PUA","기타 PUA"),
 }
-SCHOLARS = {"otake2025":"大竹 2025","otake2024":"大竹 2024","otake2020":"大竹 2020","otake2018":"大竹 2018","otake2015":"大竹 2015","otake2016":"大竹 2016","otake2017":"大竹 2017","kane2009":"Kane 2009","liu2009":"Liu 2009","liu2014":"Liu 2014","chinggeltei2010":"Chinggeltei 2010","wu_janhunen2010":"Wu & Janhunen 2010","jishi2012":"Jishi 2012","takeuchi2012":"Takeuchi 2012","rona_tas2026":"Róna-Tas 2026"}
+SCHOLARS = {"otake2025":"大竹 2025","otake2024":"大竹 2024","otake2020":"大竹 2020","otake2018":"大竹 2018","otake2015":"大竹 2015","otake2016":"大竹 2016","otake2017":"大竹 2017","kane2009":"Kane 2009","liu2009":"Liu 2009","liu2014":"Liu 2014","chinggeltei2010":"Chinggeltei 2010","wu_janhunen2010":"Wu & Janhunen 2010","jishi2012":"Jishi 2012","takeuchi2012":"Takeuchi 2012","rona_tas2026":"Róna-Tas 2026","birtalan2003":"Birtalan 2003","blasing2003":"Bläsing 2003","nugteren2003":"Nugteren 2003","georg2003":"Georg 2003","kim2003":"Kim 2003"}
 for key, name in SCHOLARS.items():
     T[f"scholar.{key}"] = (name,) * 5
+T.update({
+ "scholar.liu_wang2004": ("Liu & Wang 2004","劉・王2004","刘凤翥、王云龙2004","劉鳳翥、王雲龍2004","Liu & Wang 2004"),
+ "scholar.yamakoshi2025": ("Yamakoshi 2017–2025","山越2017–2025","山越2017–2025","山越2017–2025","Yamakoshi 2017–2025"),
+ "scholar.tsumagari2003": ("Tsumagari 2003","津曲2003","津曲2003","津曲2003","Tsumagari 2003"),
+ "scholar.wu2003": ("Wu 2003","Wu 2003","乌胡格吉勒图2003","烏胡格吉勒圖2003","Wu 2003"),
+ "scholar.kuribayashi2011": ("Kuribayashi 2011","栗林2011","栗林2011","栗林2011","栗林 2011"),
+ "scholar.kuribayashi2012": ("Kuribayashi 2012","栗林2012","栗林2012","栗林2012","栗林 2012"),
+ "scholar.kuribayashi2013": ("Kuribayashi 2013","栗林2013","栗林2013","栗林2013","栗林 2013"),
+ "scholar.kuribayashi2017": ("Kuribayashi 2017","栗林2017","栗林2017","栗林2017","栗林 2017"),
+})
 
 out = Path(__file__).parent.parent / "messages"
 out.mkdir(exist_ok=True)
