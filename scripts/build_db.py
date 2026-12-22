@@ -91,6 +91,7 @@ def main() -> None:
     target.parent.mkdir(exist_ok=True)
     target.unlink(missing_ok=True)
     db = sqlite3.connect(target)
+    db.execute("PRAGMA foreign_keys = ON")
     db.executescript(SCHEMA)
 
     for s in tsv(DATA / "sources.tsv"):
@@ -247,8 +248,9 @@ def main() -> None:
         attest("cognate", int(r["n"]), r["attestations"])
     for r in tsv(OTAKE / "cognate_reflexes.tsv"):
         db.execute("INSERT INTO cognate_reflex VALUES (?,?,?,?,?,?)", (r["n"], r["language"], r["text"], "otake2020", None, None))
-    for r in tsv(DATA / "cognates/oirat_reflexes.tsv"):
-        db.execute("INSERT INTO cognate_reflex VALUES (?,?,?,?,?,?)", (int(r["n"]), r["language"], r["text"], r["source"], int(r["page"]) if r["page"] else None, r["status"] or None))
+    for path in (DATA / "cognates/oirat_reflexes.tsv", DATA / "cognates/mongolic_reflexes.tsv"):
+        for r in tsv(path):
+            db.execute("INSERT INTO cognate_reflex VALUES (?,?,?,?,?,?)", (int(r["n"]), r["language"], r["text"], r["source"], int(r["page"]) if r["page"] else None, r["status"] or None))
     uses = defaultdict(list)
     for r in tsv(OTAKE / "loan_uses.tsv"):
         uses[int(r["spelling_id"])].append(r["use"])
