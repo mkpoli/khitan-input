@@ -106,6 +106,7 @@ def main():
         "graphemes": graphemes, "words": words, "examples": examples, "documents": documents, "inscriptions": inscriptions,
         "sources": [compact({"id": s["id"], "c": s["citation"], "u": s["url"], "t": s["terms"], "n": s["note"]}) for s in rows(db, "SELECT * FROM source")],
         "large": [compact({"n": r["number"], "pua": r["babelstone_pua"], "r": r["reconstruction"], "c": r["chinese_transcription"], "m": r["meaning"]}) for r in rows(db, "SELECT * FROM large_reading")],
+        "jurchen": [compact({"j": r["jurchen_unicode"], "jr": r["jurchen_reading"], "pua": r["khitan_pua"], "lw": r["liu_wang_no"], "rel": r["relation"], "g": r["gloss"], "w": r["work"]}) for r in rows(db, "SELECT * FROM jurchen_link")],
     }
     out = ROOT / "app" / "public" / "data" / "khitan.json"
     out.parent.mkdir(parents=True, exist_ok=True)

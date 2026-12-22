@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import { fill, ix, largeGlyphs, largeHanzi, largeUses, matchedReading, phoneticTable, searchWords, smallForHanzi, smallForLarge } from '../app/lib/data.js'
+import { fill, ix, jurchenForLarge, jurchenLink, largeGlyphs, largeHanzi, largeUses, matchedReading, phoneticTable, searchWords, smallForHanzi, smallForLarge } from '../app/lib/data.js'
 import { readFileSync } from 'node:fs'
 import { indexShapes, parseShapes, rankShapes, rasterize, SIZE } from '../app/lib/shape.js'
 import { blockRows, fold, parseWord, FILLER } from '../app/lib/script.js'
@@ -251,5 +251,18 @@ describe('the reading a search matched', () => {
   test('falls back to the primary value when no reading matched', () => {
     expect(matchedReading(g, '339')).toBe('ard')
     expect(matchedReading(g, 'above')).toBe('ard')
+  })
+})
+
+describe('Khitan–Jurchen shared links', () => {
+  test('indexes every PUA-paired Jurchen counterpart and matches multi-PUA large-script rows', () => {
+    fill(structuredClone(codeData))
+    expect(ix.jurchenPairs).toHaveLength(11)
+    expect(ix.jurchenPairs.some(p => p.pua === 'E157' && p.j === '18FBD' && p.reading === 'ʃï')).toBe(true)
+    const row110 = ix.large.find(r => r.n === 110)
+    expect(jurchenForLarge(row110).map(p => p.j)).toEqual(['18EEC'])
+    const row130 = ix.large.find(r => r.n === 130)
+    expect(jurchenForLarge(row130).map(p => p.j)).toEqual(['18F7A'])
+    expect(jurchenLink('18E16')).toBe('https://jurchen.mkpo.li/?c=18E16')
   })
 })
