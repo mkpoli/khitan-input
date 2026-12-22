@@ -71,12 +71,15 @@
             </td>
             <td>
               {#if jurchen.length}
-                <div class="small-pairs">
+                <div class="jurchen-pairs">
                   {#each jurchen as pair (pair.j)}
-                    <a class="small-pair" href={jurchenLink(pair.j)} target="_blank" rel="noreferrer" title={`U+${pair.j} · ${pair.gloss} · ${t('app.sites.jurchen')}`}>
-                      <span class="j-glyph">{pair.jurchen}</span>
-                      <span class="said">{pair.reading}</span>
-                    </a>
+                    <div class="jurchen-pair">
+                      <a class="small-pair" href={jurchenLink(pair.j)} target="_blank" rel="noreferrer" title={`U+${pair.j} · ${pair.gloss} · ${t('app.sites.jurchen')}`}>
+                        <span class="j-glyph">{pair.jurchen}</span>
+                        <span class="said">{pair.reading}</span>
+                      </a>
+                      <span class="jurchen-rel">{pair.items.map(it => `${t(`jurchen.rel.${it.rel}`)} (${t(`jurchen.cite.${it.w}`)})`).join(' · ')}</span>
+                    </div>
                   {/each}
                 </div>
               {/if}
@@ -130,5 +133,8 @@
   .small-pair{display:inline-flex;align-items:center;gap:var(--ui-space-2xs);padding:2px var(--ui-space-xs);border-radius:var(--ui-radius-xs);color:inherit;text-decoration:none;white-space:nowrap}
   .small-pair:hover{background:var(--ui-color-surface-hover)}
   .pair-han{color:var(--ui-color-ink-muted);font-size:var(--ui-text-xs)}
+  .jurchen-pairs{display:grid;gap:var(--ui-space-2xs)}
+  .jurchen-pair{display:flex;flex-wrap:wrap;align-items:center;gap:var(--ui-space-2xs)}
+  .jurchen-rel{font-size:var(--ui-text-2xs);color:var(--ui-color-ink-muted)}
   .j-glyph{font-family:'Alari Xuwasun Jurchen',serif;font-size:24px;line-height:1.1}
 </style>

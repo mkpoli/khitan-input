@@ -255,10 +255,11 @@ describe('the reading a search matched', () => {
 })
 
 describe('Khitan–Jurchen shared links', () => {
-  test('indexes every PUA-paired Jurchen counterpart and matches multi-PUA large-script rows', () => {
+  test('indexes every Khitan–Jurchen correspondence and matches multi-PUA large-script rows', () => {
     fill(structuredClone(codeData))
-    expect(ix.jurchenPairs).toHaveLength(11)
-    expect(ix.jurchenPairs.some(p => p.pua === 'E157' && p.j === '18FBD' && p.reading === 'ʃï')).toBe(true)
+    expect(ix.jurchenPairs).toHaveLength(14)
+    expect(ix.jurchenPairs.filter(p => p.pua)).toHaveLength(11)
+    expect(ix.jurchenPairs.some(p => p.pua === 'E157' && p.khitanReading === 'ʃi' && p.j === '18FBD' && p.reading === 'ʃï')).toBe(true)
     const row110 = ix.large.find(r => r.n === 110)
     expect(jurchenForLarge(row110).map(p => p.j)).toEqual(['18EEC'])
     const row130 = ix.large.find(r => r.n === 130)

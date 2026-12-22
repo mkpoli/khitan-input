@@ -12,7 +12,7 @@ ROOT = Path(__file__).parent.parent
 DEST = ROOT / "data" / "large" / "khitan_jurchen.tsv"
 DEFAULT_LOCAL = ROOT.parent / "jurchen-input" / "data" / "etymology" / "khitan_jurchen.tsv"
 DEFAULT_URL = "https://raw.githubusercontent.com/mkpoli/jurchen-input/main/data/etymology/khitan_jurchen.tsv"
-EXPECTED_HEADER = "jurchen_unicode\tjurchen_reading\tkhitan_pua\tliu_wang_no\trelation\tgloss\twork"
+EXPECTED_HEADER = "jurchen_unicode\tjurchen_reading\tkhitan_pua\tkhitan_reading\tliu_wang_no\trelation\tgloss\twork"
 
 
 def main():

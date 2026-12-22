@@ -1,7 +1,6 @@
 <script>
-  // The Jurchen side of the comparison: cited characters set beside Khitan large-script forms,
-  // drawn from the shared Khitan–Jurchen table, and the four directions Kiyose leaves without a
-  // Khitan counterpart.
+  // The Jurchen side of the comparison: all cited Khitan–Jurchen correspondences from the shared
+  // table, the four directions Kiyose leaves without a Khitan counterpart, and what the sources show.
   import { db } from '../lib/db.svelte.js'
   import { ix, jurchenLink } from '../lib/data.js'
   import { go, link } from '../lib/route.svelte.js'
@@ -9,6 +8,12 @@
 
   const ready = $derived(db.status === 'ready')
   const pairs = $derived(ready ? ix.jurchenPairs : [])
+
+  const WORKS = /** @type {Record<string, { label: string, url: string }>} */ ({
+    kiyose: { label: 'jurchen.cite.kiyose', url: 'https://www.chikyukotobamura.org/muse/wr_easia_9.html' },
+    jinjin1980_p57: { label: 'jurchen.cite.jinjin1980_p57', url: 'https://archive.org/download/Khitan-et-Jurchen-languages/%E5%A5%B3%E7%9C%9F%E8%AF%AD%E8%A8%80%E6%96%87%E5%AD%97%E7%A0%94%E7%A9%B6.pdf#page=68' },
+    jinjin1980_p58: { label: 'jurchen.cite.jinjin1980_p58', url: 'https://archive.org/download/Khitan-et-Jurchen-languages/%E5%A5%B3%E7%9C%9F%E8%AF%AD%E8%A8%80%E6%96%87%E5%AD%97%E7%A0%94%E7%A9%B6.pdf#page=69' },
+  })
 
   /** The four directions as Kiyose writes them: a stem and a suffix, two characters in all. */
   const DIRECTIONS = [
@@ -26,7 +31,7 @@
   }
 </script>
 
-<article class="ui-page jurchen" data-width="narrow">
+<article class="ui-page jurchen" data-width="wide">
   <header class="ui-page-head">
     <h1 class="ui-page-title">{t('jurchen.title')}</h1>
     <p class="ui-page-intro">{t('jurchen.lead')}</p>
@@ -34,29 +39,52 @@
 
   <section class="ui-section">
     <h2 class="ui-label">{t('jurchen.pairsTitle')}</h2>
-    <div class="ui-table-wrap"><table class="ui-table">
-      <thead><tr><th>{t('jurchen.gloss')}</th><th>{t('jurchen.khitan')}</th><th>{t('jurchen.jurchen')}</th><th>{t('jurchen.reading')}</th></tr></thead>
+    <div class="ui-table-wrap"><table class="ui-table pairs-table">
+      <thead><tr><th>{t('jurchen.gloss')}</th><th>{t('jurchen.khitan')}</th><th>{t('jurchen.jurchen')}</th><th>{t('jurchen.relation')}</th></tr></thead>
       <tbody>
         {#each pairs as item (`${item.pua}:${item.j}`)}
-          <tr id={item.pua}>
+          <tr id={item.pua || `U-${item.j}`}>
             <th scope="row" class="gloss">{item.gloss}</th>
             <td>
-              {#if item.lw}
-                <a class="glyph-link" href={link('large', item.pua)} onclick={e => openLarge(e, item.pua)} title={`U+${item.pua} · #${item.lw}`}>
-                  <span class="k-glyph">{item.khitan}</span>
-                </a>
+              {#if item.khitan}
+                <div class="pair-cell">
+                  {#if item.lw}
+                    <a class="glyph-link" href={link('large', item.pua)} onclick={e => openLarge(e, item.pua)} title={`U+${item.pua} · #${item.lw}`}>
+                      <span class="k-glyph">{item.khitan}</span>
+                    </a>
+                  {:else}
+                    <span class="k-glyph" title={`U+${item.pua}`}>{item.khitan}</span>
+                  {/if}
+                  <span class="pair-meta">
+                    <span class="ui-mono cp">U+{item.pua}{#if item.lw} · #{item.lw}{/if}</span>
+                    {#if item.khitanReading}<span class="said reading-cell">{item.khitanReading}</span>{/if}
+                  </span>
+                </div>
               {:else}
-                <span class="k-glyph" title={`U+${item.pua}`}>{item.khitan}</span>
+                <span class="ui-hint">—</span>
               {/if}
-              <span class="ui-mono cp">U+{item.pua}</span>
             </td>
             <td>
-              <a class="glyph-link" href={jurchenLink(item.j)} target="_blank" rel="noreferrer" title={`U+${item.j} · ${t('app.sites.jurchen')}`}>
-                <span class="j-glyph">{item.jurchen}</span>
-              </a>
-              <span class="ui-mono cp">U+{item.j}</span>
+              <div class="pair-cell">
+                <a class="glyph-link" href={jurchenLink(item.j)} target="_blank" rel="noreferrer" title={`U+${item.j} · ${t('app.sites.jurchen')}`}>
+                  <span class="j-glyph">{item.jurchen}</span>
+                </a>
+                <span class="pair-meta">
+                  <span class="ui-mono cp">U+{item.j}</span>
+                  <span class="said reading-cell">{item.reading}</span>
+                </span>
+              </div>
             </td>
-            <td class="said">{item.reading}</td>
+            <td>
+              <ul class="rel-list">
+                {#each item.items as rel (`${rel.rel}:${rel.w}`)}
+                  <li>
+                    <span class="rel-kind">{t(`jurchen.rel.${rel.rel}`)}</span>
+                    <a href={WORKS[rel.w].url}>{t(WORKS[rel.w].label)}</a>
+                  </li>
+                {/each}
+              </ul>
+            </td>
           </tr>
         {/each}
       </tbody>
@@ -80,6 +108,12 @@
   </section>
 
   <section class="ui-section">
+    <h2 class="ui-label">{t('jurchen.showsTitle')}</h2>
+    <p class="ui-prose">{t('jurchen.showsKhitan')}</p>
+    <p class="ui-prose">{t('jurchen.showsDirections')}</p>
+  </section>
+
+  <section class="ui-section">
     <h2 class="ui-label">{t('jurchen.sources')}</h2>
     <ul class="sources">
       <li><a href="https://www.chikyukotobamura.org/muse/wr_easia_9.html">Kiyose Gizaburō Norifu, 「女真文字」, 地球ことば村, 2022</a></li>
@@ -93,19 +127,21 @@
 <style>
   .jurchen{gap:var(--ui-space-2xl)}
   .gloss{font-family:var(--ui-font-serif);font-size:var(--ui-text-sm);font-weight:normal}
+  .pair-cell{display:flex;align-items:center;gap:var(--ui-space-xs)}
+  .pair-meta{display:grid;gap:1px}
   .glyph-link{display:inline-flex;align-items:center;padding:2px 4px;border-radius:var(--ui-radius-xs);color:inherit;text-decoration:none}
   .glyph-link:hover{background:var(--ui-color-surface-hover)}
-  .k-glyph{display:inline-block;inline-size:1.4em;text-align:center;font-family:'BabelStone Khitan Large',serif;font-size:38px;line-height:1.15}
-  .j-glyph{font-family:'Alari Xuwasun Jurchen',serif;font-size:38px;line-height:1.15}
-  .cp{margin-inline-start:var(--ui-space-2xs);font-size:var(--ui-text-2xs);color:var(--ui-color-ink-muted)}
-  .ui-table{table-layout:fixed;inline-size:100%}
-  .ui-table th{white-space:normal}
-  .ui-table th:nth-child(1){inline-size:14%}
-  .ui-table th:nth-child(2){inline-size:32%}
-  .ui-table th:nth-child(3){inline-size:32%}
-  .ui-table th:nth-child(4){inline-size:22%}
-  .ui-table td,.ui-table th{padding-block:var(--ui-space-xs);vertical-align:middle}
-  .ui-table tr:target{background:var(--ui-color-accent-soft)}
+  .k-glyph{display:inline-block;inline-size:1.3em;text-align:center;font-family:'BabelStone Khitan Large',serif;font-size:34px;line-height:1.15}
+  .j-glyph{font-family:'Alari Xuwasun Jurchen',serif;font-size:34px;line-height:1.15}
+  .cp{font-size:var(--ui-text-2xs);color:var(--ui-color-ink-muted);white-space:nowrap}
+  .reading-cell{font-size:var(--ui-text-xs);color:var(--ui-color-ink-soft)}
+  .rel-list{display:grid;gap:2px;margin:0;padding:0;list-style:none;font-size:var(--ui-text-xs);line-height:1.45}
+  .rel-list li{display:flex;flex-wrap:wrap;gap:var(--ui-space-2xs)}
+  .rel-kind{color:var(--ui-color-ink-soft)}
+  .rel-list a{color:var(--ui-color-ink-muted);text-underline-offset:2px}
+  .pairs-table{inline-size:100%}
+  .pairs-table td,.pairs-table th{padding-block:var(--ui-space-xs);vertical-align:middle}
+  .pairs-table tr:target{background:var(--ui-color-accent-soft)}
   .directions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--ui-space-xs);margin:0;padding:0;list-style:none;max-inline-size:640px}
   .directions li{display:flex;align-items:baseline;gap:var(--ui-space-2xs);padding-block:var(--ui-space-2xs);border-block-start:1px solid var(--ui-color-border)}
   .sources{display:grid;gap:var(--ui-space-xs);margin:0;padding:0;list-style:none;font-size:var(--ui-text-xs);line-height:1.5;color:var(--ui-color-ink-soft)}

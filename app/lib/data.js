@@ -12,8 +12,8 @@ export const ix = {
   /** @type {any[]} */ sources: [],
   /** @type {any[]} */ large: [],
   /** @type {any[]} */ jurchenLinks: [],
-  /** @type {{ pua: string, khitan: string, j: string, jurchen: string, reading: string, gloss: string, lw: number | null, items: { rel: string, g: string, w: string }[] }[]} */ jurchenPairs: [],
-  /** @type {Map<string, { pua: string, khitan: string, j: string, jurchen: string, reading: string, gloss: string, lw: number | null, items: { rel: string, g: string, w: string }[] }[]>} */ jurchenByPua: new Map(),
+  /** @type {{ pua: string, khitan: string, khitanReading: string, j: string, jurchen: string, reading: string, gloss: string, lw: number | null, items: { rel: string, g: string, w: string }[] }[]} */ jurchenPairs: [],
+  /** @type {Map<string, { pua: string, khitan: string, khitanReading: string, j: string, jurchen: string, reading: string, gloss: string, lw: number | null, items: { rel: string, g: string, w: string }[] }[]>} */ jurchenByPua: new Map(),
   /** @type {Map<string, any>} */ largeByPua: new Map(),
   /** @type {Map<string, { r: any, role: string, context?: string }[]>} */ largeByHanzi: new Map(),
   /** @type {Map<string, any[]>} */ wordsByHanzi: new Map(),
@@ -52,16 +52,17 @@ export function fill(data) {
   ix.source.clear()
   ix.readings = []
   Object.assign(ix, { graphemes: data.graphemes, words: data.words, examples: data.examples, documents: data.documents, inscriptions: data.inscriptions, sources: data.sources, large: data.large, jurchenLinks: data.jurchen ?? [] })
-  /** @type {Map<string, { pua: string, khitan: string, j: string, jurchen: string, reading: string, gloss: string, lw: number | null, items: { rel: string, g: string, w: string }[] }>} */
+  /** @type {Map<string, { pua: string, khitan: string, khitanReading: string, j: string, jurchen: string, reading: string, gloss: string, lw: number | null, items: { rel: string, g: string, w: string }[] }>} */
   const jurchenMap = new Map()
   for (const row of ix.jurchenLinks) {
-    if (!row.pua) continue
-    const key = `${row.pua}:${row.j}`
+    const pua = row.pua ?? ''
+    const key = `${pua}:${row.j}`
     let pair = jurchenMap.get(key)
     if (!pair) {
       pair = {
-        pua: row.pua,
-        khitan: String.fromCodePoint(parseInt(row.pua, 16)),
+        pua,
+        khitan: pua ? String.fromCodePoint(parseInt(pua, 16)) : '',
+        khitanReading: row.kr ?? '',
         j: row.j,
         jurchen: String.fromCodePoint(parseInt(row.j, 16)),
         reading: row.jr ?? '',
@@ -70,9 +71,11 @@ export function fill(data) {
         items: [],
       }
       jurchenMap.set(key, pair)
-      let list = ix.jurchenByPua.get(row.pua)
-      if (!list) ix.jurchenByPua.set(row.pua, list = [])
-      list.push(pair)
+      if (pua) {
+        let list = ix.jurchenByPua.get(pua)
+        if (!list) ix.jurchenByPua.set(pua, list = [])
+        list.push(pair)
+      }
     }
     pair.items.push({ rel: row.rel, g: row.g, w: row.w })
   }
