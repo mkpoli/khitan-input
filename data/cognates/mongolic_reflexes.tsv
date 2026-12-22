@@ -51,6 +51,13 @@ n	language	text	source	page	status
 14	Bao	bajaŋ ‘rich’	yamakoshi2025		
 14	Bur	баян ‘rich’	yamakoshi2025		
 14	Kmg	bajan ‘rich’	yamakoshi2025		
+15	EYu	bai ‘exist; be’	yamakoshi2025		
+15	Dgx	uai- ‘exist; be’	yamakoshi2025		
+15	MgrH	vaii- ‘exist; be’	yamakoshi2025		
+15	Bao	wi-, wa ‘exist; be’	yamakoshi2025		
+15	Bur	байха ‘exist; be’	yamakoshi2025		
+15	Kmg	bai-ku ‘exist; be’	yamakoshi2025		
+18	Dgx	bayasu- ‘to be happy’	kim2003	358	
 19	SO	bas ‘also’	yamakoshi2025		
 19	Dag	bas ‘also’	yamakoshi2025		
 19	EYu	pəsa ‘also’	yamakoshi2025		
@@ -135,6 +142,9 @@ n	language	text	source	page	status
 40	Kgj	ʧisuŋ ‘blood’	yamakoshi2025		
 40	Bur	шуһан ‘blood’	yamakoshi2025		
 40	Kmg	cixon ‘blood’	yamakoshi2025		
+41	EYu	cimiin ‘thee (acc.)’	nugteren2003	274	
+41	Dgx	ch(im)a- ‘thee (obl.)’	kim2003	356	
+41	Bao	coda ‘thee (dat./acc.)’	wu2003	336	
 43	SO	nɜmɜx ‘add (Vt)’	yamakoshi2025		
 43	Dag	nəm- ‘add (Vt)’	yamakoshi2025		
 43	EYu	neme- ‘add (Vt)’	yamakoshi2025		
@@ -150,6 +160,13 @@ n	language	text	source	page	status
 44	Bao	dəu ‘younger brother’	yamakoshi2025		
 44	Bur	дүү ‘younger brother’	yamakoshi2025		
 44	Kmg	dee ‘younger brother’	yamakoshi2025		
+45	Kmg	dool-ku ‘hear (Vt)’	yamakoshi2025		
+46	SO	dɔːr ‘down’	yamakoshi2025		
+46	Dag	dwar ‘down’	yamakoshi2025		
+46	EYu	duura ‘down’	yamakoshi2025		
+46	Dgx	dəura ‘down’	yamakoshi2025		
+46	MgrH	dooro ‘down’	yamakoshi2025		
+46	Bur	доро ‘down’	yamakoshi2025		
 47	Dag	doloo ‘seven’	yamakoshi2025		
 47	EYu	doloon ‘seven’	yamakoshi2025		
 47	Dgx	dolon ‘seven’	yamakoshi2025		
@@ -194,6 +211,8 @@ n	language	text	source	page	status
 53	Bao	enə ‘this (one)’	yamakoshi2025		
 53	Bur	энэ ‘this (one)’	yamakoshi2025		
 53	Kmg	ene ‘this (one)’	yamakoshi2025		
+55	Dag	əməəɡw, əmɡuŋ ‘old woman’	yamakoshi2025		
+55	EYu	emɡen ‘old woman’	yamakoshi2025		
 55	Bur	эмгэн ‘grandmother; grandmama’	yamakoshi2025		
 56	Dag	əms- ‘wear; put on (Vt)’	yamakoshi2025		
 56	EYu	məs- ‘wear; put on (Vt)’	yamakoshi2025		
@@ -203,6 +222,7 @@ n	language	text	source	page	status
 56	Kgj	mus- ‘wear; put on (Vt)’	yamakoshi2025		
 56	Bur	үмдэхэ ‘wear; put on (Vt)’	yamakoshi2025		
 56	Kmg	emed-ku ‘wear; put on (Vt)’	yamakoshi2025		
+58	Dgx	ədə ‘now’	yamakoshi2025		
 59	SO	ʉːl ‘cloud’	yamakoshi2025		
 59	Dag	əulən ‘cloud’	yamakoshi2025		
 59	Dgx	oliən ‘cloud’	yamakoshi2025		
@@ -233,6 +253,10 @@ n	language	text	source	page	status
 65	Bao	χar ‘arm’	yamakoshi2025		
 65	Kgj	gar ‘arm’	yamakoshi2025		
 65	Bur	гар ‘arm’	yamakoshi2025		
+67	Dag	ɡol ‘river’	yamakoshi2025		
+67	MgrH	ɢol ‘river’	yamakoshi2025		
+67	Bur	гол ‘river’	yamakoshi2025		
+67	Kmg	ɡɔl ‘river’	yamakoshi2025		
 68	SO	goj ‘thigh’	yamakoshi2025		
 68	Dag	ɡwaj ‘thigh’	yamakoshi2025		
 68	EYu	ɢuja ‘thigh’	yamakoshi2025		
@@ -341,6 +365,11 @@ n	language	text	source	page	status
 96	MgrH	meŋxan ‘thousand’	yamakoshi2025		
 96	Bur	мянга ‘thousand’	yamakoshi2025		
 96	Kmg	miŋɡa ‘thousand’	yamakoshi2025		
+98	MgrH	murgen ‘clever’	georg2003	289	
+99	Dag	minii ‘my (1sg gen.)’	tsumagari2003	141	
+99	EYu	muni ‘my (1sg gen.)’	nugteren2003	275	
+99	Dgx	mini ‘my (1sg gen.)’	kim2003	356	
+99	Bao	mene ‘my (1sg gen.)’	wu2003	336	
 100	Dag	morj ‘horse’	yamakoshi2025		
 100	EYu	moorə ‘horse’	yamakoshi2025		
 100	Dgx	mori ‘horse’	yamakoshi2025		
@@ -364,7 +393,9 @@ n	language	text	source	page	status
 104	SO	mʉrʉŋ ‘big river’	yamakoshi2025		
 104	Dag	mur ‘big river’	yamakoshi2025		
 104	EYu	mereen ‘big river’	yamakoshi2025		
+104	Dgx	moron ‘river’	yamakoshi2025		
 104	MgrH	muroon ‘big river’	yamakoshi2025		
+104	Bao	moruŋ ‘river’	yamakoshi2025		
 104	Bur	мүрэн ‘big river’	yamakoshi2025		
 104	Kmg	muren ‘big river’	yamakoshi2025		
 105	SO	naxs ‘maternal relatives’	yamakoshi2025		
@@ -377,6 +408,18 @@ n	language	text	source	page	status
 106	EYu	naamər ‘autumn; fall’	yamakoshi2025		
 106	Bur	намар ‘autumn; fall’	yamakoshi2025		
 106	Kmg	namur ‘autumn; fall’	yamakoshi2025		
+107	SO	nʉxʉr ‘friend; mate’	yamakoshi2025		
+107	EYu	nøkør ‘friend; mate’	yamakoshi2025		
+107	Dgx	nokiə ‘friend; mate’	yamakoshi2025		
+107	MgrH	nokor ‘friend; mate’	yamakoshi2025		
+107	Bao	nokor ‘friend; mate’	yamakoshi2025		
+107	Bur	нүхэр ‘friend; mate’	yamakoshi2025		
+107	Kmg	nukur ‘friend; mate’	yamakoshi2025		
+109	SO	nom ‘bow’	yamakoshi2025		
+109	Dag	nəm ‘bow’	yamakoshi2025		
+109	EYu	nəmən ‘bow’	yamakoshi2025		
+109	MgrH	nəmu ‘bow’	yamakoshi2025		
+109	Kmg	nom ‘bow’	yamakoshi2025		
 110	SO	nʲɜlmos ‘tear’	yamakoshi2025		
 110	EYu	nuləsən ‘tear’	yamakoshi2025		
 110	Dgx	nubusun ‘tear’	yamakoshi2025		
@@ -419,6 +462,9 @@ n	language	text	source	page	status
 116	MgrH	nudu ‘eye’	yamakoshi2025		
 116	Bao	nəduŋ ‘eye’	yamakoshi2025		
 116	Kmg	nidun ‘eye’	yamakoshi2025		
+117	EYu	namiin ‘me (acc.)’	nugteren2003	276	
+117	Dgx	nami ‘me (acc.)’	kim2003	356	
+117	Bao	nada ‘me (dat./acc.)’	wu2003	336	
 118	SO	noːr ‘face’	yamakoshi2025		
 118	EYu	nyyr ‘face’	yamakoshi2025		
 118	Dgx	nu ‘face’	yamakoshi2025		
@@ -456,6 +502,22 @@ n	language	text	source	page	status
 127	Bao	hoŋ ‘year’	yamakoshi2025		
 127	Bur	он ‘year’	yamakoshi2025		
 127	Kmg	ɔn ‘year’	yamakoshi2025		
+128	SO	ɔd ‘star’	yamakoshi2025		
+128	Dag	χod ‘star’	yamakoshi2025		
+128	EYu	hodən ‘star’	yamakoshi2025		
+128	Dgx	xodun ‘star’	yamakoshi2025		
+128	MgrH	foodə ‘star’	yamakoshi2025		
+128	Bao	hotuŋ ‘star’	yamakoshi2025		
+128	Kgj	hoŋ ‘star’	yamakoshi2025		
+128	Bur	одон ‘star’	yamakoshi2025		
+128	Kmg	ɔdɔn ‘star’	yamakoshi2025		
+129	SO	ʉldɜːx ‘leave (Vt)’	yamakoshi2025		
+129	Dag	χulu- ‘leave (Vt)’	yamakoshi2025		
+129	EYu	hele- ‘leave (Vt)’	yamakoshi2025		
+129	Dgx	fəiliə- ‘leave (Vt)’	yamakoshi2025		
+129	MgrH	fulee- ‘leave (Vt)’	yamakoshi2025		
+129	Bur	үлөөхэ ‘leave (Vt)’	yamakoshi2025		
+129	Kmg	uilee-ku ‘leave (Vt)’	yamakoshi2025		
 130	SO	ʉr ‘seed’	yamakoshi2025		
 130	Dag	χur ‘seed’	yamakoshi2025		
 130	EYu	hure ‘seed’	yamakoshi2025		
@@ -503,6 +565,13 @@ n	language	text	source	page	status
 139	Bao	sonə ‘night’	yamakoshi2025		
 139	Bur	һүни ‘night’	yamakoshi2025		
 139	Kmg	xuni ‘night’	yamakoshi2025		
+140	SO	sɜːŋ ‘good’	yamakoshi2025		
+140	Dag	sain ‘good’	yamakoshi2025		
+140	EYu	sain ‘good’	yamakoshi2025		
+140	MgrH	saiin ‘good’	yamakoshi2025		
+140	Bao	saŋ ‘good’	yamakoshi2025		
+140	Bur	һайн ‘good’	yamakoshi2025		
+140	Kmg	xain ‘good’	yamakoshi2025		
 144	SO	tal ‘plain’	yamakoshi2025		
 144	Dag	tal ‘plain’	yamakoshi2025		
 144	EYu	tala ‘plain’	yamakoshi2025		
@@ -555,6 +624,7 @@ n	language	text	source	page	status
 151	Bao	tər ‘he (3rd per. sg.)’	yamakoshi2025		
 151	Bur	тэрэ ‘he (3rd per. sg.)’	yamakoshi2025		
 151	Kmg	tere ‘he (3rd per. sg.)’	yamakoshi2025		
+152	EYu	tün- ‘that (obl.)’	nugteren2003	274	
 153	Dag	təməə ‘camel’	yamakoshi2025		
 153	EYu	temen ‘camel’	yamakoshi2025		
 153	MgrH	təmeen ‘camel’	yamakoshi2025		
@@ -580,6 +650,11 @@ n	language	text	source	page	status
 156	MgrH	təmeen ‘ten thousand’	yamakoshi2025		
 156	Bur	түмэн ‘ten thousand’	yamakoshi2025		
 156	Kmg	tumen ‘ten thousand’	yamakoshi2025		
+158	Dag	uku- ‘give (Vt)’	yamakoshi2025		
+158	EYu	oɡ- ‘give (Vt)’	yamakoshi2025		
+158	Dgx	oɡi- ‘give (Vt)’	yamakoshi2025		
+158	MgrH	oɢo- ‘give (Vt)’	yamakoshi2025		
+158	Bao	okə- ‘give (Vt)’	yamakoshi2025		
 158	Bur	үгэхэ ‘lend (Vt)’	yamakoshi2025		
 158	Kmg	ek-ku ‘lend (Vt)’	yamakoshi2025		
 159	SO	ʉnʲɜː ‘cow’	yamakoshi2025		
@@ -620,6 +695,9 @@ n	language	text	source	page	status
 164	Bao	χărə- ‘come out (Vi)’	yamakoshi2025		
 164	Bur	гараха ‘come out (Vi)’	yamakoshi2025		
 164	Kmg	ɡar-ku ‘come out (Vi)’	yamakoshi2025		
+166	Dag	xaang ‘emperor’	tsumagari2003	133	
+166	EYu	xaan ‘emperor’	nugteren2003	270	
+167	Kmg	kara-ku ‘look; see (Vt)’	yamakoshi2025		
 171	SO	xabɔr ‘spring time; spring’	yamakoshi2025		
 171	Dag	χaur ‘spring time; spring’	yamakoshi2025		
 171	EYu	χawər ‘spring time; spring’	yamakoshi2025		
