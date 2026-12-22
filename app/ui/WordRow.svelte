@@ -1,18 +1,18 @@
 <script>
   // A word in a list: its block, form and meaning, opening onto its evidence.
   import { copy, put } from '../lib/ui.svelte.js'
-  import { cognatePreview } from '../lib/data.js'
+  import { cognatePreview, inBranch } from '../lib/data.js'
   import { go, link } from '../lib/route.svelte.js'
   import { t } from '../lib/i18n.svelte.js'
   import Block from './Block.svelte'
 
-  /** @type {{ w: any }} */
-  let { w } = $props()
+  /** @type {{ w: any, branch?: string }} */
+  let { w, branch = '' } = $props()
   let open = $state(false)
   const spellings = $derived((w.sp ?? '').split('~').map((/** @type {string} */ s) => s.trim()))
   const scholar = $derived(t(`scholar.${w.src}`))
   const large = $derived(w.large ?? [])
-  const preview = $derived(cognatePreview(w.rf))
+  const preview = $derived(cognatePreview(w.rf, branch))
 
   /** First variant glyph of a large-script entry, for compact inline display. @param {any} r */
   const leadGlyph = r => (r.char ? [...r.char][0] : '')
@@ -52,7 +52,7 @@
       {#if preview.length}
         <span class="cog-preview">
           {#each preview as item (`${item.lang}:${item.head}`)}
-            <span class="cog-pill" title={langLabel(item.lang)}>
+            <span class="cog-pill" data-active={inBranch(item.lang, branch) || undefined} title={langLabel(item.lang)}>
               <span class="cog-lang">{langLabel(item.lang, true)}</span>
               <span class="said">{item.head}</span>
             </span>
@@ -112,6 +112,8 @@
   .gloss{font-size:var(--ui-text-sm);color:var(--ui-color-ink-soft)}
   .cog-preview{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:var(--ui-space-2xs)}
   .cog-pill{display:inline-flex;align-items:baseline;gap:3px;padding:0 var(--ui-space-2xs);border:1px solid var(--ui-color-border);border-radius:var(--ui-radius-xs);background:var(--ui-color-surface-sunken);font-size:var(--ui-text-xs);line-height:1.35}
+  .cog-pill[data-active='true']{background:var(--ui-color-accent-soft);border-color:var(--ui-color-accent);color:var(--ui-color-accent-ink)}
+  .cog-pill[data-active='true'] .cog-lang{color:var(--ui-color-accent-ink)}
   .cog-lang{font-size:var(--ui-text-2xs);color:var(--ui-color-ink-muted)}
   .kind{margin-inline-start:auto;font-size:var(--ui-text-2xs)}
   .more{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:2px var(--ui-space-md);margin:var(--ui-space-xs) 0 var(--ui-space-sm) 64px;font-size:var(--ui-text-xs)}

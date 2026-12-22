@@ -1,7 +1,7 @@
 <script>
   // The large script has no Unicode encoding yet, so its characters stand on Private Use code points.
   import { db } from '../lib/db.svelte.js'
-  import { ix, jurchenForLarge, jurchenLink, largeGlyphs, phoneticTable, reflexHead, smallForHanzi, smallForLarge } from '../lib/data.js'
+  import { COGNATE_BRANCH_KEYS, hasBranch, inBranch, ix, jurchenForLarge, jurchenLink, largeGlyphs, phoneticTable, reflexHead, smallForHanzi, smallForLarge } from '../lib/data.js'
   import { fold } from '../lib/script.js'
   import { go, link, route } from '../lib/route.svelte.js'
   import { copy } from '../lib/ui.svelte.js'
@@ -12,9 +12,11 @@
   $effect(() => { query = route.q })
   let view = $state('list')
   let onlyCognates = $state(false)
+  let branch = $state('')
   const ready = $derived(db.status === 'ready')
   const rows = $derived(!ready ? [] : ix.large.filter(r => {
     if (onlyCognates && !r.cg?.length) return false
+    if (onlyCognates && branch && !hasBranch((r.cg ?? []).map((/** @type {any} */ c) => c.l), branch)) return false
     const q = query.trim().toLowerCase()
     if (!q) return true
     const folded = fold(q)
@@ -59,11 +61,18 @@
       {/each}
     </div>
     {#if view === 'list'}
-      <button type="button" class="ui-chip" aria-pressed={onlyCognates} onclick={() => { onlyCognates = !onlyCognates }}>{t('large.cognatesOnly')}</button>
+      <button type="button" class="ui-chip" aria-pressed={onlyCognates} onclick={() => { onlyCognates = !onlyCognates; if (!onlyCognates) branch = '' }}>{t('large.cognatesOnly')}</button>
       <input class="ui-input" data-size="lg" data-primary bind:value={query} spellcheck="false" autocomplete="off" aria-label={t('large.label')} placeholder={t('large.placeholder')} />
       <span class="ui-count">{rows.length}</span>
     {/if}
   </div>
+  {#if view === 'list' && onlyCognates}
+    <div class="branches" role="group" aria-label={t('cog.branch.label')}>
+      {#each ['', ...COGNATE_BRANCH_KEYS] as key (key)}
+        <button type="button" class="ui-chip" aria-pressed={branch === key} onclick={() => { branch = key }}>{t(key ? `cog.branch.${key}` : 'graphemes.all')}</button>
+      {/each}
+    </div>
+  {/if}
   {#if view === 'list'}
     <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
     <div class="ui-table-wrap" tabindex="0" role="region" aria-label={t('nav.large')}><table class="ui-table">
@@ -96,7 +105,7 @@
               {#if cognates.length}
                 <div class="cog-list">
                   {#each cognates as c, i (`${c.l}:${i}`)}
-                    <span class="cog-item" title={cogTitle(c)}>
+                    <span class="cog-item" data-active={inBranch(c.l, onlyCognates ? branch : '') || undefined} title={cogTitle(c)}>
                       <span class="cog-lang">{langLabel(c.l, true)}</span>
                       <span class="said">{reflexHead(c.t)}</span>
                       {#if c.st === 'uncertain'}<span class="cog-uncertain" aria-label={t('cog.uncertain')}>?</span>{/if}
@@ -162,6 +171,7 @@
 <style>
   .tools{display:flex;flex-wrap:wrap;align-items:center;gap:var(--ui-space-sm) var(--ui-space-md)}
   .tools .ui-input{flex:1;min-inline-size:220px}
+  .branches{display:flex;flex-wrap:wrap;align-items:center;gap:var(--ui-space-2xs)}
   .ui-segmented{display:flex;gap:var(--ui-space-2xs)}
   .ui-chip[aria-pressed='true']{background:var(--ui-color-accent-soft);color:var(--ui-color-accent-ink);border-color:var(--ui-color-accent)}
   .glyph{padding:0 var(--ui-space-xs);border:0;border-radius:var(--ui-radius-xs);background:none;color:inherit;font-size:30px;line-height:1.2}
@@ -173,6 +183,8 @@
   .pair-han{color:var(--ui-color-ink-muted);font-size:var(--ui-text-xs)}
   .cog-list{display:flex;flex-wrap:wrap;gap:3px;min-inline-size:130px;max-inline-size:220px}
   .cog-item{display:inline-flex;align-items:baseline;gap:3px;padding:1px 5px;border:1px solid var(--ui-color-border);border-radius:var(--ui-radius-xs);background:var(--ui-color-surface-sunken);font-size:var(--ui-text-xs);line-height:1.35}
+  .cog-item[data-active='true']{background:var(--ui-color-accent-soft);border-color:var(--ui-color-accent);color:var(--ui-color-accent-ink)}
+  .cog-item[data-active='true'] .cog-lang{color:var(--ui-color-accent-ink)}
   .cog-lang{font-size:var(--ui-text-2xs);color:var(--ui-color-ink-muted)}
   .cog-uncertain{font-size:var(--ui-text-2xs);color:var(--ui-color-ink-muted)}
   .jurchen-pairs{display:grid;gap:var(--ui-space-2xs)}

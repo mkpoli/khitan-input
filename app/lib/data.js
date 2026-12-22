@@ -136,8 +136,8 @@ export function matchedReading(g, query) {
   return hit?.v ?? g.v
 }
 
-/** Words whose form, gloss, Chinese or segmentation holds the query. @param {string} query @param {string} [kind] */
-export function searchWords(query, kind = '') {
+/** Words whose form, gloss, Chinese or segmentation holds the query. @param {string} query @param {string} [kind] @param {string} [branch] */
+export function searchWords(query, kind = '', branch = '') {
   const q = query.trim().toLowerCase()
   const folded = fold(q)
   return ix.words.filter(w => {
@@ -146,6 +146,7 @@ export function searchWords(query, kind = '') {
     } else if (kind && w.k !== kind) {
       return false
     }
+    if (branch && !hasBranch((w.rf ?? []).map((/** @type {any[]} */ r) => r[0]), branch)) return false
     return !q || w.search.includes(q) || w.search.includes(folded)
   })
 }
@@ -256,6 +257,32 @@ export function reflexHead(text) {
     .trim()
 }
 
+/** Mongolic family branch groupings for filtering cognates. @type {Record<string, string[]>} */
+export const COGNATE_BRANCHES = {
+  oirat: ['WO', 'SO', 'Kalm'],
+  dagur: ['Dag'],
+  dongxiang: ['Dgx'],
+  mongghul: ['MgrH'],
+  bonan: ['Bao'],
+  yugur: ['EYu'],
+  buryat: ['Bur'],
+  khamnigan: ['Kmg'],
+}
+
+export const COGNATE_BRANCH_KEYS = Object.keys(COGNATE_BRANCHES)
+
+/** Whether a reflex language code belongs to a branch filter. @param {string} lang @param {string} [branch] */
+export function inBranch(lang, branch = '') {
+  return Boolean(branch && COGNATE_BRANCHES[branch]?.includes(lang))
+}
+
+/** Whether a list of reflex language codes includes any code in the selected branch. @param {string[]} langs @param {string} [branch] */
+export function hasBranch(langs, branch = '') {
+  if (!branch) return true
+  const codes = COGNATE_BRANCHES[branch]
+  return Boolean(codes && langs.some(l => codes.includes(l)))
+}
+
 const PREVIEW_GROUPS = [
   ['WM', 'Mong', 'MM'],
   ['WO', 'SO', 'Kalm'],
@@ -263,8 +290,8 @@ const PREVIEW_GROUPS = [
 ]
 const PREVIEW_FALLBACK = ['Mong', 'MM', 'WO', 'SO', 'Kalm', 'Dag', 'MgrH', 'Dgx', 'Bao', 'EYu', 'Bur', 'Kmg', 'Kgj']
 
-/** Pick up to three representative reflexes (Mongolian, Oirat, and Dagur/Qinghai-Gansu) for a collapsed word row. @param {any[][]} [rf] */
-export function cognatePreview(rf) {
+/** Pick up to three representative reflexes (prioritizing the active branch filter when set) for a collapsed word row. @param {any[][]} [rf] @param {string} [branch] */
+export function cognatePreview(rf, branch = '') {
   if (!rf?.length) return []
   /** @type {{ lang: string, head: string }[]} */
   const out = []
@@ -279,7 +306,12 @@ export function cognatePreview(rf) {
     out.push({ lang, head })
     return true
   }
+  if (branch && COGNATE_BRANCHES[branch]) {
+    for (const lang of COGNATE_BRANCHES[branch]) if (add(lang)) break
+  }
   for (const group of PREVIEW_GROUPS) {
+    if (out.length >= 3) break
+    if (branch && group.some(l => inBranch(l, branch))) continue
     for (const lang of group) if (add(lang)) break
   }
   for (const lang of PREVIEW_FALLBACK) {

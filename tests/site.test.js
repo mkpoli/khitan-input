@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import { cognatePreview, fill, ix, jurchenForLarge, jurchenLink, largeGlyphs, largeHanzi, largeUses, matchedReading, phoneticTable, reflexHead, searchWords, smallForHanzi, smallForLarge } from '../app/lib/data.js'
+import { COGNATE_BRANCH_KEYS, cognatePreview, fill, hasBranch, inBranch, ix, jurchenForLarge, jurchenLink, largeGlyphs, largeHanzi, largeUses, matchedReading, phoneticTable, reflexHead, searchWords, smallForHanzi, smallForLarge } from '../app/lib/data.js'
 import { readFileSync } from 'node:fs'
 import { indexShapes, parseShapes, rankShapes, rasterize, SIZE } from '../app/lib/shape.js'
 import { blockRows, fold, parseWord, FILLER } from '../app/lib/script.js'
@@ -304,5 +304,22 @@ describe('Mongolic and Oirat cognate comparisons', () => {
     expect(horse?.cg?.some((/** @type {any} */ c) => c.l === 'Bao' && c.s === 'yamakoshi2025')).toBe(true)
     const name = ix.large.find(r => r.n === 81)
     expect(name?.cg?.every((/** @type {any} */ c) => c.st === 'uncertain')).toBe(true)
+  })
+
+  test('filters words and large-script entries by Mongolic branch and prioritizes the active branch in previews', () => {
+    fill(structuredClone(codeData))
+    expect(COGNATE_BRANCH_KEYS).toContain('dongxiang')
+    expect(inBranch('WO', 'oirat')).toBe(true)
+    expect(inBranch('Dgx', 'dongxiang')).toBe(true)
+    expect(hasBranch(['WM', 'Dgx'], 'dongxiang')).toBe(true)
+    expect(hasBranch(['WM', 'Dgx'], 'bonan')).toBe(false)
+    const dgxWords = searchWords('', 'cognate', 'dongxiang')
+    expect(dgxWords.length).toBeGreaterThan(60)
+    expect(dgxWords.every(w => (w.rf ?? []).some((/** @type {any[]} */ r) => r[0] === 'Dgx'))).toBe(true)
+    const oiratWords = searchWords('', 'cognate', 'oirat')
+    expect(oiratWords.length).toBeGreaterThan(100)
+    const horse = ix.words.find(w => w.k === 'cognate' && w.f === 'mir')
+    const preview = cognatePreview(horse?.rf, 'dongxiang')
+    expect(preview[0]?.lang).toBe('Dgx')
   })
 })
