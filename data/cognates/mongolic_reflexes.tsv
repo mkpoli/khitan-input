@@ -1,4 +1,5 @@
 n	language	text	source	page	status
+2	Dag	ɑldər ~ ɑllər ‘news, fame’	kuribayashi2011	9	
 3	Dag	al- ‘kill (Vt)’	yamakoshi2025		
 3	EYu	ala- ‘kill (Vt)’	yamakoshi2025		
 3	Dgx	ala- ‘kill (Vt)’	yamakoshi2025		
@@ -6,6 +7,10 @@ n	language	text	source	page	status
 3	Bao	ala- ‘kill (Vt)’	yamakoshi2025		
 3	Bur	алаха ‘kill (Vt)’	yamakoshi2025		
 3	Kmg	ala-ku ‘kill (Vt)’	yamakoshi2025		
+4	Dag	ɑlbə ‘duty, tax’	kuribayashi2011	8	
+4	MgrH	alʋan ‘corvée, tax’	kuribayashi2013	5	
+5	Dgx	ɑni ‘give me!’	kuribayashi2017	1	
+5	Bao	ɑn ‘give me!’	kuribayashi2012	2	
 6	SO	am ‘mouth’	yamakoshi2025		
 6	Dag	am ‘mouth’	yamakoshi2025		
 6	EYu	aman ‘mouth’	yamakoshi2025		
@@ -57,7 +62,10 @@ n	language	text	source	page	status
 15	Bao	wi-, wa ‘exist; be’	yamakoshi2025		
 15	Bur	байха ‘exist; be’	yamakoshi2025		
 15	Kmg	bai-ku ‘exist; be’	yamakoshi2025		
+16	EYu	bəjɑr ‘joy’	kuribayashi2017	12	
 18	Dgx	bayasu- ‘to be happy’	kim2003	358	
+18	Dag	bɑis- ‘rejoice’	kuribayashi2011	67	
+18	MgrH	beːsɘ- ~ bejsɘ- ‘rejoice’	kuribayashi2013	46	
 19	SO	bas ‘also’	yamakoshi2025		
 19	Dag	bas ‘also’	yamakoshi2025		
 19	EYu	pəsa ‘also’	yamakoshi2025		
@@ -107,6 +115,9 @@ n	language	text	source	page	status
 26	Bao	osi- ‘stand (Vi)’	yamakoshi2025		
 26	Bur	бодохо ‘stand (Vi)’	yamakoshi2025		
 26	Kmg	bɔza-ku ‘stand (Vi)’	yamakoshi2025		
+27	MgrH	ɕyreː- ~ ɕʥyreː- ‘believe’	kuribayashi2013	158	
+27	Dgx	piɕiərə- ‘believe’	kuribayashi2017	47	
+28	Dag	bul ‘maternal cousin’	kuribayashi2011	85	
 29	Dag	bol- ‘become; be (Vi)’	yamakoshi2025		
 29	EYu	bol- ‘become; be (Vi)’	yamakoshi2025		
 29	Dgx	olu- ‘become; be (Vi)’	yamakoshi2025		
@@ -120,10 +131,14 @@ n	language	text	source	page	status
 32	Kmg	butu-ku ‘complete (V)’	yamakoshi2025		
 34	Bur	бэшэ ‘failure’	yamakoshi2025		
 34	Kmg	bisi ‘failure’	yamakoshi2025		
+34	MgrH	pɘɕa ~ puɕa ‘not, other’	kuribayashi2013	55	
+35	Dag	burʲ- ‘cover’	kuribayashi2011	88	
+35	MgrH	burɘ- ‘cover, net’	kuribayashi2013	52	
 36	Dag	ʧoloo ‘stone’	yamakoshi2025		
 36	EYu	ʧəluu ‘stone’	yamakoshi2025		
 36	Bur	шулуун ‘stone’	yamakoshi2025		
 36	Kmg	ciloon ‘stone’	yamakoshi2025		
+37	MgrH	ʨireː ‘face, complexion’	kuribayashi2013	209	
 39	SO	ʧiː ‘you (2nd per. sg)’	yamakoshi2025		
 39	Dag	ʃii ‘you (2nd per. sg)’	yamakoshi2025		
 39	EYu	ʧə ‘you (2nd per. sg)’	yamakoshi2025		
@@ -145,6 +160,8 @@ n	language	text	source	page	status
 41	EYu	cimiin ‘thee (acc.)’	nugteren2003	274	
 41	Dgx	ch(im)a- ‘thee (obl.)’	kim2003	356	
 41	Bao	coda ‘thee (dat./acc.)’	wu2003	336	
+42	Dag	dɑjin ‘war’	kuribayashi2011	276	
+42	EYu	dɑin ‘war, enemy’	kuribayashi2017	21	
 43	SO	nɜmɜx ‘add (Vt)’	yamakoshi2025		
 43	Dag	nəm- ‘add (Vt)’	yamakoshi2025		
 43	EYu	neme- ‘add (Vt)’	yamakoshi2025		
@@ -181,6 +198,8 @@ n	language	text	source	page	status
 48	Bao	deeren ‘four’	yamakoshi2025		
 48	Bur	дүрбэн ‘four’	yamakoshi2025		
 48	Kmg	durbun ‘four’	yamakoshi2025		
+49	Dag	dʷɑt- ‘lack, be short of’	kuribayashi2011	290	
+49	EYu	htɑ- ‘lack, be short of’	kuribayashi2017	71	
 50	SO	ɛlj ‘which one’	yamakoshi2025		
 50	Dag	alj ‘which one’	yamakoshi2025		
 50	EYu	aalə ‘which one’	yamakoshi2025		
@@ -222,6 +241,7 @@ n	language	text	source	page	status
 56	Kgj	mus- ‘wear; put on (Vt)’	yamakoshi2025		
 56	Bur	үмдэхэ ‘wear; put on (Vt)’	yamakoshi2025		
 56	Kmg	emed-ku ‘wear; put on (Vt)’	yamakoshi2025		
+57	Dag	ənd- ‘miscalculate; die in a mishap’	kuribayashi2011	21	
 58	Dgx	ədə ‘now’	yamakoshi2025		
 59	SO	ʉːl ‘cloud’	yamakoshi2025		
 59	Dag	əulən ‘cloud’	yamakoshi2025		
@@ -239,6 +259,7 @@ n	language	text	source	page	status
 60	Kgj	wisuŋ ‘grass’	yamakoshi2025		
 60	Bur	үбһэн ‘grass’	yamakoshi2025		
 60	Kmg	ebexen ‘grass’	yamakoshi2025		
+61	EYu	əlgə- ‘send (aux.)’	kuribayashi2017	46	
 64	Dag	ɡərj ‘house; home’	yamakoshi2025		
 64	EYu	ɡer ‘house; home’	yamakoshi2025		
 64	Dgx	ɡiə ‘house; home’	yamakoshi2025		
@@ -264,6 +285,10 @@ n	language	text	source	page	status
 68	Bao	ɢuja ‘thigh’	yamakoshi2025		
 68	Bur	гуя ‘thigh’	yamakoshi2025		
 68	Kmg	ɡoja ‘thigh’	yamakoshi2025		
+69	Dag	ɡɵi- ‘ask, request’	kuribayashi2011	174	
+69	EYu	ɢɔi- ‘ask, beg’	kuribayashi2017	54	
+69	Dgx	ɢoji- ‘borrow, ask’	kuribayashi2017	83	
+69	Bao	ɢui- ‘ask, request’	kuribayashi2012	89	
 70	Dag	ɡwarəb ‘three’	yamakoshi2025		
 70	EYu	ɢurwan ‘three’	yamakoshi2025		
 70	Dgx	ɢuran ‘three’	yamakoshi2025		
@@ -271,6 +296,8 @@ n	language	text	source	page	status
 70	Bao	ɢuraŋ ‘three’	yamakoshi2025		
 70	Bur	гурбан ‘three’	yamakoshi2025		
 70	Kmg	ɡorban ‘three’	yamakoshi2025		
+71	Dag	itəɣ- ‘trust, believe’	kuribayashi2011	35	
+71	EYu	hətege- ‘believe’	kuribayashi2017	65	
 72	Dag	id- ‘eat (Vt)’	yamakoshi2025		
 72	EYu	ede- ‘eat (Vt)’	yamakoshi2025		
 72	Dgx	iʥiə- ‘eat (Vt)’	yamakoshi2025		
@@ -291,6 +318,11 @@ n	language	text	source	page	status
 74	Bur	зааха ‘show (Vt)’	yamakoshi2025		
 74	Kmg	zaa-ku ‘show (Vt)’	yamakoshi2025		
 75	SO	ʣarax ‘sell (Vt)’	yamakoshi2025		
+75	Dag	zɑr- ‘use, dispatch’	kuribayashi2011	312	
+75	EYu	ʤɑr- ‘use, employ’	kuribayashi2017	32	
+75	Dgx	dʐɑru- ‘use, spend’	kuribayashi2017	178	
+75	MgrH	ʥærɘ- ‘use’	kuribayashi2013	218	
+75	Bao	ʥɑr- ~ jɑr- ‘use’	kuribayashi2012	198	
 76	Dag	ʤau ‘hundred’	yamakoshi2025		
 76	EYu	ʤuun ‘hundred’	yamakoshi2025		
 76	MgrH	nʥoŋ ‘hundred’	yamakoshi2025		
@@ -307,6 +339,8 @@ n	language	text	source	page	status
 78	EYu	ʤyyn ‘left’	yamakoshi2025		
 78	Bur	зүүн ‘left’	yamakoshi2025		
 78	Kmg	zeen ‘left’	yamakoshi2025		
+80	EYu	ʤurɑ- ‘draw, paint’	kuribayashi2017	38	
+80	MgrH	ʥuːrɘ- ‘write, draw’	kuribayashi2013	225	
 81	SO	ʣol ‘candle’	yamakoshi2025		
 81	EYu	ʤula ‘candle’	yamakoshi2025		
 81	Dgx	dʐula ‘candle’	yamakoshi2025		
@@ -333,6 +367,7 @@ n	language	text	source	page	status
 89	Bao	ki ‘air’	yamakoshi2025		
 89	Bur	хии ‘air’	yamakoshi2025		
 89	Kmg	kei ‘air’	yamakoshi2025		
+90	Dag	kiʧəː- ‘be diligent, pay attention’	kuribayashi2011	149	
 91	EYu	kuun ‘person; man; one’	yamakoshi2025		
 91	Dgx	kun ‘person; man; one’	yamakoshi2025		
 91	MgrH	kun ‘person; man; one’	yamakoshi2025		
@@ -354,6 +389,8 @@ n	language	text	source	page	status
 93	Bao	kurə- ‘touch (Vt)’	yamakoshi2025		
 93	Bur	хүрэхэ ‘touch (Vt)’	yamakoshi2025		
 93	Kmg	kur-ku ‘touch (Vt)’	yamakoshi2025		
+94	EYu	ʉ̥lə ‘dragon’	kuribayashi2017	159	
+94	MgrH	liu ‘dragon’	kuribayashi2013	113	
 95	SO	manaŋ ‘fog’	yamakoshi2025		
 95	Dag	manəŋ ‘fog’	yamakoshi2025		
 95	EYu	manaŋ ‘fog’	yamakoshi2025		
@@ -365,7 +402,11 @@ n	language	text	source	page	status
 96	MgrH	meŋxan ‘thousand’	yamakoshi2025		
 96	Bur	мянга ‘thousand’	yamakoshi2025		
 96	Kmg	miŋɡa ‘thousand’	yamakoshi2025		
+97	EYu	mɔŋɢul ‘Mongol’	kuribayashi2017	92	
+97	MgrH	mɔŋɢʊl ‘Mongghul (Tu)’	kuribayashi2013	124	
 98	MgrH	murgen ‘clever’	georg2003	289	
+98	Dag	mərɣən ‘wise, marksman’	kuribayashi2011	198	
+98	EYu	mergen ‘wise, clever’	kuribayashi2017	91	
 99	Dag	minii ‘my (1sg gen.)’	tsumagari2003	141	
 99	EYu	muni ‘my (1sg gen.)’	nugteren2003	275	
 99	Dgx	mini ‘my (1sg gen.)’	kim2003	356	
@@ -477,6 +518,7 @@ n	language	text	source	page	status
 119	Bao	na- ‘fall (Vi)’	yamakoshi2025		
 119	Bur	унаха ‘fall (Vi)’	yamakoshi2025		
 119	Kmg	ona-ku ‘fall (Vi)’	yamakoshi2025		
+122	EYu	βəiβər ‘Uyghur’	kuribayashi2017	18	
 123	SO	ɔlɔŋ ‘many’	yamakoshi2025		
 123	EYu	olon ‘many’	yamakoshi2025		
 123	Dgx	olon ‘many’	yamakoshi2025		
@@ -526,6 +568,7 @@ n	language	text	source	page	status
 130	Bao	furə ‘seed’	yamakoshi2025		
 130	Bur	үри ‘seed’	yamakoshi2025		
 130	Kmg	ure ‘seed’	yamakoshi2025		
+132	Dgx	xudu- ‘mend, sew’	kuribayashi2017	64	
 133	SO	sar ‘moon’	yamakoshi2025		
 133	Dag	sarool ‘moon’	yamakoshi2025		
 133	EYu	sara ‘moon’	yamakoshi2025		
@@ -544,6 +587,8 @@ n	language	text	source	page	status
 135	Dag	səudər ‘shadow’	yamakoshi2025		
 135	Bur	һүүдэр ‘shadow’	yamakoshi2025		
 135	Kmg	xeeder ‘shadow’	yamakoshi2025		
+135	Dgx	ɕiɑuʥiə ‘shadow’	kuribayashi2017	121	
+135	Bao	siːtər ‘shadow’	kuribayashi2012	133	
 136	EYu	surɢa- ‘instruct; teach (Vt)’	yamakoshi2025		
 136	Dgx	suruɣa- ‘instruct; teach (Vt)’	yamakoshi2025		
 136	MgrH	surɢuaa- ‘instruct; teach (Vt)’	yamakoshi2025		
@@ -572,6 +617,9 @@ n	language	text	source	page	status
 140	Bao	saŋ ‘good’	yamakoshi2025		
 140	Bur	һайн ‘good’	yamakoshi2025		
 140	Kmg	xain ‘good’	yamakoshi2025		
+141	Dag	ʃɵɣɵː ~ ʃɵwɵː ‘hunting falcon’	kuribayashi2011	238	
+141	EYu	ʃuːn ‘bird’	kuribayashi2017	132	
+141	MgrH	ɕau ~ ɕuː ‘bird’	kuribayashi2013	147	
 144	SO	tal ‘plain’	yamakoshi2025		
 144	Dag	tal ‘plain’	yamakoshi2025		
 144	EYu	tala ‘plain’	yamakoshi2025		
@@ -650,6 +698,9 @@ n	language	text	source	page	status
 156	MgrH	təmeen ‘ten thousand’	yamakoshi2025		
 156	Bur	түмэн ‘ten thousand’	yamakoshi2025		
 156	Kmg	tumen ‘ten thousand’	yamakoshi2025		
+157	Dag	utul- ‘grow tough/old’	kuribayashi2011	47	
+157	Dgx	oʨiɑulu- ‘grow old’	kuribayashi2017	15	
+157	MgrH	ʂdoːlɘ- ‘age, grow old’	kuribayashi2013	168	
 158	Dag	uku- ‘give (Vt)’	yamakoshi2025		
 158	EYu	oɡ- ‘give (Vt)’	yamakoshi2025		
 158	Dgx	oɡi- ‘give (Vt)’	yamakoshi2025		
@@ -698,6 +749,12 @@ n	language	text	source	page	status
 166	Dag	xaang ‘emperor’	tsumagari2003	133	
 166	EYu	xaan ‘emperor’	nugteren2003	270	
 167	Kmg	kara-ku ‘look; see (Vt)’	yamakoshi2025		
+169	Dgx	qɑilɑ- ‘cry out, call’	kuribayashi2017	67	
+169	MgrH	xaila- ‘cry, neigh, call’	kuribayashi2013	65	
+169	Bao	χilɑ- ‘cry, roar, call’	kuribayashi2012	61	
+170	Dag	xɑirən ‘regrettable’	kuribayashi2011	97	
+170	EYu	xɑirɑn ‘regrettable’	kuribayashi2017	161	
+170	MgrH	xairan ‘dear, regrettable’	kuribayashi2013	65	
 171	SO	xabɔr ‘spring time; spring’	yamakoshi2025		
 171	Dag	χaur ‘spring time; spring’	yamakoshi2025		
 171	EYu	χawər ‘spring time; spring’	yamakoshi2025		
@@ -706,6 +763,7 @@ n	language	text	source	page	status
 172	SO	xaʃaː ‘stockade; pailing’	yamakoshi2025		
 172	EYu	qəʃaa ‘stockade; pailing’	yamakoshi2025		
 172	Bur	хашаа ‘stockade; pailing’	yamakoshi2025		
+173	Dag	xɵtur ~ kɵtur ‘blessing’	kuribayashi2011	119	
 174	SO	xologoŋ ‘rat’	yamakoshi2025		
 174	EYu	χunaɢla ‘rat’	yamakoshi2025		
 174	Dgx	sɯdʐɯɣan ‘rat’	yamakoshi2025		
