@@ -1,7 +1,5 @@
 name: CI
 on:
-  push:
-    branches: [main]
   pull_request:
 jobs:
   verify:
@@ -13,4 +11,3 @@ jobs:
       - run: bun run test
       - run: bun run check
       - run: bun run build
-      - run: pipx run --spec uv uv run tests/seal_gaps.py

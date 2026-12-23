@@ -51,7 +51,7 @@ The tables are described in [`docs/database.md`](docs/database.md) and the sourc
 
 ## Deployment
 
-A push to `main` runs the tests, type check and build, then deploys to <https://khitan.mkpo.li/>. It needs the repository secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
+A pull request runs the tests, type check and build. A push to `main` builds and deploys to <https://khitan.mkpo.li/>. It needs the repository secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
 
 ## Sponsoring
 
