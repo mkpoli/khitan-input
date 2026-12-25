@@ -331,6 +331,13 @@ describe('Mongolic and Oirat cognate comparisons', () => {
   })
 })
 
+test('a cognate carries its corpus lemmas, most frequent first', () => {
+  const { words } = JSON.parse(readFileSync('app/public/data/khitan.json', 'utf8'))
+  const horse = words.find((/** @type {any} */ w) => w.k === 'cognate' && w.f === 'mir')
+  expect(horse.hc[0].slice(0, 2)).toEqual(['mori(n)', 'noun'])
+  for (const w of words) for (let i = 1; i < (w.hc?.length ?? 0); i++) expect(w.hc[i - 1][2]).toBeGreaterThanOrEqual(w.hc[i][2])
+})
+
 test('a spelling names its graphemes without a code point once each', () => {
   fill(JSON.parse(readFileSync('app/public/data/khitan.json', 'utf8')))
   expect(uncoded('C09 235 246 ~ C09 235 169').map(g => g.id)).toEqual(['C09'])

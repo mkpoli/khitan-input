@@ -251,6 +251,8 @@ def main() -> None:
     for path in (DATA / "cognates/oirat_reflexes.tsv", DATA / "cognates/mongolic_reflexes.tsv", DATA / "cognates/jurchen_comparisons.tsv"):
         for r in tsv(path):
             db.execute("INSERT INTO cognate_reflex VALUES (?,?,?,?,?,?)", (int(r["n"]), r["language"], r["text"], r["source"], int(r["page"]) if r["page"] else None, r["status"] or None))
+    for r in tsv(DATA / "cognates/corpus_lemmas.tsv"):
+        db.execute("INSERT INTO corpus_lemma VALUES (?,?,?,?,?,?,?)", (int(r["n"]), r["lemma"], r["pos"] or None, int(r["occurrences"]), int(r["texts"]), r["url"], r["source"]))
     uses = defaultdict(list)
     for r in tsv(OTAKE / "loan_uses.tsv"):
         uses[int(r["spelling_id"])].append(r["use"])
@@ -289,7 +291,7 @@ def main() -> None:
         lw = int(r["liu_wang_no"]) if r["liu_wang_no"] else None
         db.execute("INSERT INTO jurchen_link VALUES (?,?,?,?,?,?,?,?)", (r["jurchen_unicode"], r["jurchen_reading"] or None, r["khitan_pua"] or None, r["khitan_reading"] or None, lw, r["relation"], r["gloss"], r["work"]))
     db.commit()
-    for name in ("character", "grapheme", "reading", "primary_reading", "catalogue_number", "relation", "document", "inscription", "inscription_reference", "rhyme", "cognate", "cognate_reflex", "loan_spelling", "loan_use", "form", "attestation", "bibliography", "erratum", "large_reading", "large_cognate", "jurchen_link", "example", "example_line", "example_word"):
+    for name in ("character", "grapheme", "reading", "primary_reading", "catalogue_number", "relation", "document", "inscription", "inscription_reference", "rhyme", "cognate", "cognate_reflex", "corpus_lemma", "loan_spelling", "loan_use", "form", "attestation", "bibliography", "erratum", "large_reading", "large_cognate", "jurchen_link", "example", "example_line", "example_word"):
         print(f"{name}: {db.execute(f'SELECT count(*) FROM {name}').fetchone()[0]}")
     db.close()
 

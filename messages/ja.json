@@ -112,6 +112,10 @@
  "word.uses": "用例",
  "word.attested": "在証",
  "word.source": "出典",
+ "word.corpus": "歴史コーパス",
+ "word.corpusCount": "{texts}文献に{occurrences}例",
+ "word.corpusAbout": "件数について",
+ "word.corpusNote": "見出し語の付与は大部分が自動処理です。件数は2026-12-25時点。",
  "cog.lang.MM": "中期モンゴル語",
  "cog.lang.WM": "モンゴル文語",
  "cog.lang.Mong": "現代モンゴル語",
@@ -413,6 +417,7 @@
  "scholar.kuribayashi2012": "栗林2012",
  "scholar.kuribayashi2013": "栗林2013",
  "scholar.kuribayashi2017": "栗林2017",
+ "scholar.gruntov2024": "Gruntov 2024–",
  "scholar.janhunen2003": "Janhunen 2003",
  "scholar.kane_miyake2024": "Kane & Miyake 2024"
 }

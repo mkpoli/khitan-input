@@ -104,6 +104,15 @@ class Database(unittest.TestCase):
             self.assertIn(pua, row_pua.split(), f"#{lw}: {pua} not in {row_pua}")
             self.assertEqual(kr, row_rec, f"#{lw}: {kr} != {row_rec}")
 
+    def test_corpus_lemmas_link_to_the_corpus_and_count_plausibly(self):
+        rows = self.db.execute("SELECT n, pos, occurrences, texts, url, source FROM corpus_lemma").fetchall()
+        self.assertEqual((len(rows), len({r[0] for r in rows})), (139, 133))
+        for _, pos, occurrences, texts, url, source in rows:
+            self.assertNotIn(pos, ("proper name", "foreign word"))
+            self.assertTrue(occurrences >= texts > 0)
+            self.assertTrue(url.startswith("https://mongoliancorpus.org/lemma/"))
+            self.assertEqual(source, "gruntov2024")
+
     def test_jurchen_comparisons_cite_a_page_and_keep_reservations(self):
         rows = self.db.execute("SELECT n, source, page, status FROM cognate_reflex WHERE language='Jur'").fetchall()
         self.assertEqual(len(rows), 20)

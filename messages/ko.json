@@ -112,6 +112,10 @@
  "word.uses": "용례",
  "word.attested": "문증",
  "word.source": "출처",
+ "word.corpus": "역사 말뭉치",
+ "word.corpusCount": "문헌 {texts}종, 용례 {occurrences}건",
+ "word.corpusAbout": "건수 안내",
+ "word.corpusNote": "표제어는 대부분 자동으로 부여되었습니다. 건수는 2026-12-25 기준입니다.",
  "cog.lang.MM": "중세 몽골어",
  "cog.lang.WM": "문어 몽골어",
  "cog.lang.Mong": "현대 몽골어",
@@ -413,6 +417,7 @@
  "scholar.kuribayashi2012": "栗林 2012",
  "scholar.kuribayashi2013": "栗林 2013",
  "scholar.kuribayashi2017": "栗林 2017",
+ "scholar.gruntov2024": "Gruntov 2024–",
  "scholar.janhunen2003": "Janhunen 2003",
  "scholar.kane_miyake2024": "Kane & Miyake 2024"
 }
