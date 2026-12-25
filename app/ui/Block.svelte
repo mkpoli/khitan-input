@@ -3,7 +3,7 @@
   // same way; laying the rows out here lets a grapheme with no code point stand in the block by its number.
   import { blockRows } from '../lib/script.js'
   import { ix } from '../lib/data.js'
-  import { t } from '../lib/i18n.svelte.js'
+  import { i18n, t } from '../lib/i18n.svelte.js'
 
   /** @type {{ spelling?: string, chars?: string[], single?: boolean, size?: number }} */
   let { spelling = '', chars, single = false, size = 26 } = $props()
@@ -19,7 +19,7 @@
   {#each rows as row, r (r)}
     <span class="row" class:lone={row.length === 1}>
       {#each row as item, i (i)}
-        {#if item.ch}<span class="ui-script">{item.ch}</span>{:else}<span class="missing" role="img" aria-label={noCodePoint(item.label)} title={noCodePoint(item.label)}>{item.label.startsWith('x') ? '?' : item.label}</span>{/if}
+        {#if item.ch}<span class="ui-script">{item.ch}</span>{:else}<span class="missing" role="img" lang={i18n.locale} aria-label={noCodePoint(item.label)} title={noCodePoint(item.label)}>{item.label.startsWith('x') ? '?' : item.label}</span>{/if}
       {/each}
     </span>
   {/each}

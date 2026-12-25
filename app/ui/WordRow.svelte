@@ -70,7 +70,7 @@
         <dt>{t('card.noCodePoint')}</dt>
         <dd class="missing">
           {#each missing as g (g.id)}
-            <button class="ui-button" data-size="sm" type="button" onclick={() => choose(g.id)}>{g.id.startsWith('x') ? '?' : t('card.number', { id: g.id })}{#if g.v}<span class="said">{g.v}</span>{/if}</button>
+            <button class="ui-button" data-size="sm" type="button" aria-label={[g.id.startsWith('x') ? t('card.noCodePoint') : t('card.number', { id: g.id }), g.v].filter(Boolean).join(' · ')} onclick={() => choose(g.id)}>{g.id.startsWith('x') ? '?' : t('card.number', { id: g.id })}{#if g.v}<span class="said">{g.v}</span>{/if}</button>
           {/each}
         </dd>
       {/if}
