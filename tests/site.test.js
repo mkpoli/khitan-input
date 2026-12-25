@@ -322,6 +322,7 @@ describe('Mongolic and Oirat cognate comparisons', () => {
     expect(searchWords('', 'cognate', 'jurchen').map(w => w.f)).toContain('meŋγ')
     const horse = ix.words.find(w => w.k === 'cognate' && w.f === 'mir')
     expect(cognatePreview(horse?.rf, 'jurchen')[0]).toMatchObject({ lang: 'Jur', head: 'morin', uncertain: false })
+    expect(cognatePreview(horse?.rf, 'jurchen').map(r => r.lang)).toEqual(['Jur', 'WM', 'WO', 'Dag'])
     const three = ix.words.find(w => w.k === 'cognate' && w.f === 'γʊʊr')
     expect(cognatePreview(three?.rf, 'jurchen')[0]).toMatchObject({ lang: 'Jur', head: 'gurxon', uncertain: true })
     expect(cognatePreview(three?.rf).at(-1)).toMatchObject({ lang: 'Jur', uncertain: true })

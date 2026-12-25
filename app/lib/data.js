@@ -310,16 +310,17 @@ export function cognatePreview(rf, branch = '') {
     out.push({ lang, head, text: hit[1], uncertain: hit[4] === 'uncertain' })
     return true
   }
+  const full = () => out.filter(r => r.lang !== 'Jur').length >= 3
   if (branch && COGNATE_BRANCHES[branch]) {
     for (const lang of COGNATE_BRANCHES[branch]) if (add(lang)) break
   }
   for (const group of PREVIEW_GROUPS) {
-    if (out.length >= 3) break
+    if (full()) break
     if (branch && group.some(l => inBranch(l, branch))) continue
     for (const lang of group) if (add(lang)) break
   }
   for (const lang of PREVIEW_FALLBACK) {
-    if (out.length >= 3) break
+    if (full()) break
     add(lang)
   }
   add('Jur')
