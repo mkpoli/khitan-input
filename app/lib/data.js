@@ -298,6 +298,9 @@ const PREVIEW_GROUPS = [
 ]
 const PREVIEW_FALLBACK = ['Mong', 'MM', 'WO', 'SO', 'Kalm', 'Dag', 'MgrH', 'Dgx', 'Bao', 'EYu', 'Bur', 'Kmg', 'Kgj']
 
+/** Sources that define the dagger they print; the definition is `cog.dagger.<source>`. */
+export const DAGGER_SOURCES = new Set(['janhunen2003', 'kane_miyake2024'])
+
 /** Pick up to three representative Mongolic reflexes (prioritizing the active branch filter when set), and the Jurchen comparison if there is one, for a collapsed word row. @param {any[][]} [rf] @param {string} [branch] */
 export function cognatePreview(rf, branch = '') {
   if (!rf?.length) return []

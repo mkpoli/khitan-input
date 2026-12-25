@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import { COGNATE_BRANCH_KEYS, cognatePreview, fill, hasBranch, inBranch, ix, jurchenForLarge, jurchenLink, largeGlyphs, largeHanzi, largeUses, matchedReading, phoneticTable, reflexHead, searchWords, smallForHanzi, smallForLarge, uncoded } from '../app/lib/data.js'
+import { COGNATE_BRANCH_KEYS, cognatePreview, DAGGER_SOURCES, fill, hasBranch, inBranch, ix, jurchenForLarge, jurchenLink, largeGlyphs, largeHanzi, largeUses, matchedReading, phoneticTable, reflexHead, searchWords, smallForHanzi, smallForLarge, uncoded } from '../app/lib/data.js'
 import { readFileSync } from 'node:fs'
 import { indexShapes, parseShapes, rankShapes, rasterize, SIZE } from '../app/lib/shape.js'
 import { blockRows, fold, parseWord, FILLER } from '../app/lib/script.js'
@@ -329,6 +329,13 @@ describe('Mongolic and Oirat cognate comparisons', () => {
     const preview = cognatePreview(horse?.rf, 'dongxiang')
     expect(preview[0]?.lang).toBe('Dgx')
   })
+})
+
+test('every Jurchen form printed with a dagger has the definition its source gives', () => {
+  const { words } = JSON.parse(readFileSync('app/public/data/khitan.json', 'utf8'))
+  const cited = new Set(words.flatMap((/** @type {any} */ w) => w.rf ?? []).filter((/** @type {any[]} */ r) => r[0] === 'Jur' && r[1].includes('†')).map((/** @type {any[]} */ r) => r[2]))
+  expect(cited).toEqual(DAGGER_SOURCES)
+  for (const source of DAGGER_SOURCES) for (const messages of [en, ja, zhHans, zhHant]) expect(messages[`cog.dagger.${source}`]).toBeTruthy()
 })
 
 test('a cognate carries its corpus lemmas, most frequent first', () => {
