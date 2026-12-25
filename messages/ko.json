@@ -131,6 +131,7 @@
  "cog.lang.Bur": "부랴트어",
  "cog.lang.Kmg": "함니간 몽골어",
  "cog.lang.OT": "고대 튀르크어",
+ "cog.lang.Jur": "여진어",
  "cog.short.MM": "중몽",
  "cog.short.WM": "몽문",
  "cog.short.Mong": "몽",
@@ -146,8 +147,10 @@
  "cog.short.Bur": "부",
  "cog.short.Kmg": "함",
  "cog.short.OT": "튀",
+ "cog.short.Jur": "여진",
  "cog.uncertain": "불확실",
  "cog.branch.label": "몽골어족 갈래별 필터",
+ "cog.branch.wordsLabel": "관련 언어로 거르기",
  "cog.branch.oirat": "오이라트어",
  "cog.branch.dagur": "다우르어",
  "cog.branch.dongxiang": "둥샹어",
@@ -156,6 +159,7 @@
  "cog.branch.yugur": "동부 위구르어",
  "cog.branch.buryat": "부랴트어",
  "cog.branch.khamnigan": "함니간어",
+ "cog.branch.jurchen": "여진어",
  "sentences.intro": "비문의 예문에 전사, 주석, 번역을 붙였습니다.",
  "sentences.source": "大竹昌巳 (2018) 「契丹語を俯瞰する」 예문집.",
  "blocks.intro": "스페이스로 단어를 나누고 줄바꿈으로 다음 행으로 갑니다. 자소는 왼쪽에서 오른쪽, 위에서 아래로 둘씩 묶입니다.",
@@ -413,5 +417,7 @@
  "scholar.kuribayashi2012": "栗林 2012",
  "scholar.kuribayashi2013": "栗林 2013",
  "scholar.kuribayashi2017": "栗林 2017",
- "scholar.gruntov2024": "Gruntov 2024–"
+ "scholar.gruntov2024": "Gruntov 2024–",
+ "scholar.janhunen2003": "Janhunen 2003",
+ "scholar.kane_miyake2024": "Kane & Miyake 2024"
 }

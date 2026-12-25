@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import { COGNATE_BRANCH_KEYS, cognatePreview, fill, hasBranch, inBranch, ix, jurchenForLarge, jurchenLink, largeGlyphs, largeHanzi, largeUses, matchedReading, phoneticTable, reflexHead, searchWords, smallForHanzi, smallForLarge } from '../app/lib/data.js'
+import { COGNATE_BRANCH_KEYS, cognatePreview, fill, hasBranch, inBranch, ix, jurchenForLarge, jurchenLink, largeGlyphs, largeHanzi, largeUses, matchedReading, phoneticTable, reflexHead, searchWords, smallForHanzi, smallForLarge, uncoded } from '../app/lib/data.js'
 import { readFileSync } from 'node:fs'
 import { indexShapes, parseShapes, rankShapes, rasterize, SIZE } from '../app/lib/shape.js'
 import { blockRows, fold, parseWord, FILLER } from '../app/lib/script.js'
@@ -280,7 +280,7 @@ describe('Mongolic and Oirat cognate comparisons', () => {
       ['SO', 'mör/n ‘horse’', 'birtalan2003', 212],
       ['Dag', 'morj ‘horse’', 'yamakoshi2025'],
     ]
-    expect(cognatePreview(sample)).toEqual([
+    expect(cognatePreview(sample)).toMatchObject([
       { lang: 'WM', head: 'mori(n)' },
       { lang: 'WO', head: 'mori' },
       { lang: 'Dag', head: 'morj' },
@@ -318,7 +318,14 @@ describe('Mongolic and Oirat cognate comparisons', () => {
     expect(dgxWords.every(w => (w.rf ?? []).some((/** @type {any[]} */ r) => r[0] === 'Dgx'))).toBe(true)
     const oiratWords = searchWords('', 'cognate', 'oirat')
     expect(oiratWords.length).toBeGreaterThan(100)
+    expect(COGNATE_BRANCH_KEYS).not.toContain('jurchen')
+    expect(searchWords('', 'cognate', 'jurchen').map(w => w.f)).toContain('meŋγ')
     const horse = ix.words.find(w => w.k === 'cognate' && w.f === 'mir')
+    expect(cognatePreview(horse?.rf, 'jurchen')[0]).toMatchObject({ lang: 'Jur', head: 'morin', uncertain: false })
+    expect(cognatePreview(horse?.rf, 'jurchen').map(r => r.lang)).toEqual(['Jur', 'WM', 'WO', 'Dag'])
+    const three = ix.words.find(w => w.k === 'cognate' && w.f === 'γʊʊr')
+    expect(cognatePreview(three?.rf, 'jurchen')[0]).toMatchObject({ lang: 'Jur', head: 'gurxon', uncertain: true })
+    expect(cognatePreview(three?.rf).at(-1)).toMatchObject({ lang: 'Jur', uncertain: true })
     const preview = cognatePreview(horse?.rf, 'dongxiang')
     expect(preview[0]?.lang).toBe('Dgx')
   })
@@ -329,4 +336,11 @@ test('a cognate carries its corpus lemmas, most frequent first', () => {
   const horse = words.find((/** @type {any} */ w) => w.k === 'cognate' && w.f === 'mir')
   expect(horse.hc[0].slice(0, 2)).toEqual(['mori(n)', 'noun'])
   for (const w of words) for (let i = 1; i < (w.hc?.length ?? 0); i++) expect(w.hc[i - 1][2]).toBeGreaterThanOrEqual(w.hc[i][2])
+})
+
+test('a spelling names its graphemes without a code point once each', () => {
+  fill(JSON.parse(readFileSync('app/public/data/khitan.json', 'utf8')))
+  expect(uncoded('C09 235 246 ~ C09 235 169').map(g => g.id)).toEqual(['C09'])
+  expect(uncoded('235 246')).toEqual([])
+  expect(uncoded(undefined)).toEqual([])
 })

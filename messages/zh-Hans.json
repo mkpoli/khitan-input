@@ -131,6 +131,7 @@
  "cog.lang.Bur": "布里亚特语",
  "cog.lang.Kmg": "哈姆尼干蒙古语",
  "cog.lang.OT": "古突厥语",
+ "cog.lang.Jur": "女真语",
  "cog.short.MM": "中蒙",
  "cog.short.WM": "蒙文",
  "cog.short.Mong": "蒙",
@@ -146,8 +147,10 @@
  "cog.short.Bur": "布",
  "cog.short.Kmg": "哈",
  "cog.short.OT": "突",
+ "cog.short.Jur": "女真",
  "cog.uncertain": "不确定",
  "cog.branch.label": "按蒙古语族分支筛选",
+ "cog.branch.wordsLabel": "按关联语言筛选",
  "cog.branch.oirat": "卫拉特语",
  "cog.branch.dagur": "达斡尔语",
  "cog.branch.dongxiang": "东乡语",
@@ -156,6 +159,7 @@
  "cog.branch.yugur": "东部裕固语",
  "cog.branch.buryat": "布里亚特语",
  "cog.branch.khamnigan": "哈姆尼干语",
+ "cog.branch.jurchen": "女真语",
  "sentences.intro": "出自碑铭的例句，附转写、逐词注释和翻译。",
  "sentences.source": "大竹昌巳（2018）「契丹語を俯瞰する」例文集。",
  "blocks.intro": "空格分词，换行换列。原字从左到右、从上到下两两组合。",
@@ -413,5 +417,7 @@
  "scholar.kuribayashi2012": "栗林2012",
  "scholar.kuribayashi2013": "栗林2013",
  "scholar.kuribayashi2017": "栗林2017",
- "scholar.gruntov2024": "Gruntov 2024–"
+ "scholar.gruntov2024": "Gruntov 2024–",
+ "scholar.janhunen2003": "Janhunen 2003",
+ "scholar.kane_miyake2024": "Kane & Miyake 2024"
 }

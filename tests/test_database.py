@@ -113,6 +113,18 @@ class Database(unittest.TestCase):
             self.assertTrue(url.startswith("https://mongoliancorpus.org/lemma/"))
             self.assertEqual(source, "gruntov2024")
 
+    def test_jurchen_comparisons_cite_a_page_and_keep_reservations(self):
+        rows = self.db.execute("SELECT n, source, page, status FROM cognate_reflex WHERE language='Jur'").fetchall()
+        self.assertEqual(len(rows), 20)
+        self.assertTrue(all(page for _, _, page, _ in rows))
+        numerals = {48, 70, 79, 145}
+        self.assertEqual(
+            {(n, source) for n, source, _, status in rows if status == "uncertain"},
+            {(n, source) for n in numerals for source in ("kane2009", "janhunen2003")} | {(127, "kane_miyake2024")},
+        )
+        for n, gloss in ((100, "馬"), (114, "犬"), (142, "露"), (173, "福")):
+            self.assertIn(gloss, self.one(f"SELECT gloss FROM cognate WHERE n={n}"))
+
     def test_oirat_and_large_cognates_keep_sources_and_uncertainty(self):
         known = {r[0] for r in self.db.execute("SELECT id FROM source")}
         for (source,) in self.db.execute("SELECT DISTINCT source FROM cognate_reflex"):

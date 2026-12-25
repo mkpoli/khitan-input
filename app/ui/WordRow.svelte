@@ -1,7 +1,7 @@
 <script>
   // A word in a list: its block, form and meaning, opening onto its evidence.
-  import { copy, put } from '../lib/ui.svelte.js'
-  import { cognatePreview, inBranch } from '../lib/data.js'
+  import { choose, copy, put } from '../lib/ui.svelte.js'
+  import { cognatePreview, inBranch, uncoded } from '../lib/data.js'
   import { go, link } from '../lib/route.svelte.js'
   import { t } from '../lib/i18n.svelte.js'
   import Block from './Block.svelte'
@@ -12,6 +12,7 @@
   let noteOpen = $state(false)
   const spellings = $derived((w.sp ?? '').split('~').map((/** @type {string} */ s) => s.trim()))
   const scholar = $derived(t(`scholar.${w.src}`))
+  const missing = $derived(uncoded(w.sp))
   const large = $derived(w.large ?? [])
   const preview = $derived(cognatePreview(w.rf, branch))
 
@@ -56,9 +57,10 @@
       {#if preview.length}
         <span class="cog-preview">
           {#each preview as item (`${item.lang}:${item.head}`)}
-            <span class="cog-pill" data-active={inBranch(item.lang, branch) || undefined} title={langLabel(item.lang)}>
+            <span class="cog-pill" data-active={inBranch(item.lang, branch) || undefined} title={[langLabel(item.lang), item.text, item.uncertain ? t('cog.uncertain') : ''].filter(Boolean).join(' · ')}>
               <span class="cog-lang">{langLabel(item.lang, true)}</span>
               <span class="said">{item.head}</span>
+              {#if item.uncertain}<span class="cog-lang" role="img" aria-label={t('cog.uncertain')}>?</span>{/if}
             </span>
           {/each}
         </span>
@@ -69,6 +71,14 @@
   </div>
   {#if open}
     <dl class="more">
+      {#if missing.length}
+        <dt>{t('card.noCodePoint')}</dt>
+        <dd class="missing">
+          {#each missing as g (g.id)}
+            <button class="ui-button" data-size="sm" type="button" aria-label={[g.id.startsWith('x') ? t('card.noCodePoint') : t('card.number', { id: g.id }), g.v].filter(Boolean).join(' · ')} onclick={() => choose(g.id)}>{g.id.startsWith('x') ? '?' : t('card.number', { id: g.id })}{#if g.v}<span class="said">{g.v}</span>{/if}</button>
+          {/each}
+        </dd>
+      {/if}
       {#if large.length}
         <dt>{t('word.large')}</dt>
         <dd class="large-detail">
@@ -138,6 +148,7 @@
   .more{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:2px var(--ui-space-md);margin:var(--ui-space-xs) 0 var(--ui-space-sm) 64px;font-size:var(--ui-text-xs)}
   .more dt{color:var(--ui-color-ink-muted)}
   .more dd{margin:0;overflow-wrap:anywhere}
+  .missing{display:flex;flex-wrap:wrap;gap:var(--ui-space-2xs)}
   .reflex{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--ui-space-2xs)}
   .note-toggle{display:inline-grid;place-items:center;inline-size:24px;block-size:24px;margin-block:-4px;padding:0;border:1px solid var(--ui-color-border);border-radius:50%;background:none;color:var(--ui-color-ink-muted);font:inherit;font-size:var(--ui-text-2xs)}
   .note-toggle:hover,.note-toggle[aria-expanded='true']{background:var(--ui-color-surface-hover);color:inherit}

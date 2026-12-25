@@ -248,7 +248,7 @@ def main() -> None:
         attest("cognate", int(r["n"]), r["attestations"])
     for r in tsv(OTAKE / "cognate_reflexes.tsv"):
         db.execute("INSERT INTO cognate_reflex VALUES (?,?,?,?,?,?)", (r["n"], r["language"], r["text"], "otake2020", None, None))
-    for path in (DATA / "cognates/oirat_reflexes.tsv", DATA / "cognates/mongolic_reflexes.tsv"):
+    for path in (DATA / "cognates/oirat_reflexes.tsv", DATA / "cognates/mongolic_reflexes.tsv", DATA / "cognates/jurchen_comparisons.tsv"):
         for r in tsv(path):
             db.execute("INSERT INTO cognate_reflex VALUES (?,?,?,?,?,?)", (int(r["n"]), r["language"], r["text"], r["source"], int(r["page"]) if r["page"] else None, r["status"] or None))
     for r in tsv(DATA / "cognates/corpus_lemmas.tsv"):
