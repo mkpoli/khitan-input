@@ -353,3 +353,9 @@ test('a spelling names its graphemes without a code point once each', () => {
   expect(uncoded('235 246')).toEqual([])
   expect(uncoded(undefined)).toEqual([])
 })
+
+test('an unclosed or empty quotation in a note stays text', () => {
+  expect(quotedSpellings('⟦123')).toEqual([{ text: '⟦123' }])
+  expect(quotedSpellings('a ⟦⟧ b')).toEqual([{ text: 'a ⟦⟧ b' }])
+  expect(quotedSpellings('a ⟦001⟧⟦002⟧ b')).toEqual([{ text: 'a ' }, { spelling: '001 002' }, { text: ' b' }])
+})
