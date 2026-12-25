@@ -13,6 +13,8 @@ import sys
 
 import pymupdf
 
+from chart_order import to_chart
+
 COLUMNS = {
     "n4725r": 160, "n3820": 250, "n3918": 299, "chinggeltei1985": 351, "chinggeltei2002": 400,
     "chinggeltei2010": 449, "jishi1996": 498, "jishi2012": 547, "kane2009": 596, "liu2009": 645,
@@ -45,7 +47,7 @@ def main() -> None:
                 name = min(COLUMNS, key=lambda k: abs(COLUMNS[k] - ((w[0] + w[2]) / 2 - 8)))
                 if abs(COLUMNS[name] - ((w[0] + w[2]) / 2 - 8)) < 24 and re.search(r"[\dA-Za-z]", w[4]):
                     cells[name].append(w[4])
-            out.writerow([code[4], *(" ".join(cells[k]) for k in COLUMNS)])
+            out.writerow([to_chart(code[4]), *(" ".join(cells[k]) for k in COLUMNS)])
 
 
 if __name__ == "__main__":

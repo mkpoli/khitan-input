@@ -102,6 +102,17 @@ class Database(unittest.TestCase):
         self.assertEqual(self.one("SELECT codepoint FROM grapheme WHERE id='C04'"), "18B66")
         self.assertEqual(self.one("SELECT value FROM reading WHERE grapheme='C04' AND source='n4725r:takeuchi2012'"), "adʒ")
 
+    def test_174_and_175_follow_the_unicode_chart(self):
+        """The chart has 冬 (as) at 18BE1 and 各 (eng) at 18BE2; West's tables print them the other way round."""
+        for grapheme, codepoint, kane, rona_tas in (("174", "18BE1", "as", "as"), ("175", "18BE2", "êŋ", "eng")):
+            self.assertEqual(self.one("SELECT codepoint FROM grapheme WHERE id=?", grapheme), codepoint)
+            self.assertEqual(self.one("SELECT value FROM reading WHERE grapheme=? AND source='kane2009'", grapheme), kane)
+            self.assertEqual(self.one("SELECT value FROM reading WHERE grapheme=? AND source='rona_tas2026'", grapheme), rona_tas)
+
+    def test_later_papers_share_the_thesis_spelling_of_a_word(self):
+        for source, spelling, form in (("otake2017", "068 334", "bideg"), ("otake2016", "311 084 144", "bärer"), ("otake2016", "244 161 246", "sawγʷ")):
+            self.assertEqual(self.one("SELECT count(*) FROM form WHERE source=? AND spelling=? AND transcription=?", source, spelling, form), 1, form)
+
     def test_jurchen_links_match_large_readings(self):
         self.assertEqual(self.one("SELECT count(*) FROM jurchen_link"), 18)
         for pua, kr, lw in self.db.execute("SELECT khitan_pua, khitan_reading, liu_wang_no FROM jurchen_link WHERE liu_wang_no IS NOT NULL"):
