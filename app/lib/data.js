@@ -292,9 +292,9 @@ const PREVIEW_GROUPS = [
   ['WO', 'SO', 'Kalm'],
   ['Dag', 'MgrH', 'Dgx', 'Bao', 'EYu', 'Bur', 'Kmg'],
 ]
-const PREVIEW_FALLBACK = ['Mong', 'MM', 'WO', 'SO', 'Kalm', 'Dag', 'MgrH', 'Dgx', 'Bao', 'EYu', 'Bur', 'Kmg', 'Kgj', 'Jur']
+const PREVIEW_FALLBACK = ['Mong', 'MM', 'WO', 'SO', 'Kalm', 'Dag', 'MgrH', 'Dgx', 'Bao', 'EYu', 'Bur', 'Kmg', 'Kgj']
 
-/** Pick up to three representative reflexes (prioritizing the active branch filter when set) for a collapsed word row. @param {any[][]} [rf] @param {string} [branch] */
+/** Pick up to three representative Mongolic reflexes (prioritizing the active branch filter when set), and the Jurchen comparison if there is one, for a collapsed word row. @param {any[][]} [rf] @param {string} [branch] */
 export function cognatePreview(rf, branch = '') {
   if (!rf?.length) return []
   /** @type {{ lang: string, head: string, text: string, uncertain: boolean }[]} */
@@ -322,6 +322,7 @@ export function cognatePreview(rf, branch = '') {
     if (out.length >= 3) break
     add(lang)
   }
+  add('Jur')
   return out
 }
 
