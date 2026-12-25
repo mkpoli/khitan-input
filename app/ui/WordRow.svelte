@@ -53,9 +53,10 @@
       {#if preview.length}
         <span class="cog-preview">
           {#each preview as item (`${item.lang}:${item.head}`)}
-            <span class="cog-pill" data-active={inBranch(item.lang, branch) || undefined} title={langLabel(item.lang)}>
+            <span class="cog-pill" data-active={inBranch(item.lang, branch) || undefined} title={[langLabel(item.lang), item.text, item.uncertain ? t('cog.uncertain') : ''].filter(Boolean).join(' · ')}>
               <span class="cog-lang">{langLabel(item.lang, true)}</span>
               <span class="said">{item.head}</span>
+              {#if item.uncertain}<span class="cog-lang" role="img" aria-label={t('cog.uncertain')}>?</span>{/if}
             </span>
           {/each}
         </span>

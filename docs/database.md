@@ -65,7 +65,7 @@ His values keep their printed marks: a lowered digit separates homophones (`jurâ
 | `document` | 146 | 43 small-script, 13 large-script and 90 Chinese inscriptions |
 | `inscription`, `inscription_reference` | 102, 355 | the corpus as Wikipedia's two lists give it: 58 monuments, 24 other objects and 20 seals, with the works each list cites for a row (`list` is `en` or `zh`) |
 | `rhyme` | 795 | rhyme words by document, line, stanza and verse |
-| `cognate`, `cognate_reflex` | 178, 799 | Khitan words with Mongolic and other comparanda |
+| `cognate`, `cognate_reflex` | 178, 1496 | Khitan words with Mongolic, Jurchen and other comparanda |
 | `loan_spelling`, `loan_use` | 702, 1490 | Chinese words in the small script, by rhyme group |
 | `form` | 1178 | spellings with transcription, harvested from running text, by `source` |
 | `example`, `example_line`, `example_word` | 13, 36, 249 | interlinear sentences from Otake (2018), with citation; glosses by line because one gloss can cover two written words |

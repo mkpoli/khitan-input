@@ -127,6 +127,7 @@
  "cog.lang.Bur": "ブリヤート語",
  "cog.lang.Kmg": "ハムニガン・モンゴル語",
  "cog.lang.OT": "古テュルク語",
+ "cog.lang.Jur": "女真語",
  "cog.short.MM": "中蒙",
  "cog.short.WM": "蒙文",
  "cog.short.Mong": "蒙",
@@ -142,8 +143,10 @@
  "cog.short.Bur": "ブ",
  "cog.short.Kmg": "ハ",
  "cog.short.OT": "テ",
+ "cog.short.Jur": "女真",
  "cog.uncertain": "不確実",
  "cog.branch.label": "モンゴル諸語で絞り込み",
+ "cog.branch.wordsLabel": "関連言語で絞り込む",
  "cog.branch.oirat": "オイラト語",
  "cog.branch.dagur": "ダウール語",
  "cog.branch.dongxiang": "ドンシャン語",
@@ -152,6 +155,7 @@
  "cog.branch.yugur": "東部ユグル語",
  "cog.branch.buryat": "ブリヤート語",
  "cog.branch.khamnigan": "ハムニガン語",
+ "cog.branch.jurchen": "女真語",
  "sentences.intro": "墓誌銘などの例文に，転写・グロス・訳を付けたものです。",
  "sentences.source": "大竹昌巳（2018）「契丹語を俯瞰する」例文集。",
  "blocks.intro": "スペースで語を区切り，改行で次の行に移ります。字素は左から右，上から下へ2つずつ組みます。",
@@ -408,5 +412,7 @@
  "scholar.kuribayashi2011": "栗林2011",
  "scholar.kuribayashi2012": "栗林2012",
  "scholar.kuribayashi2013": "栗林2013",
- "scholar.kuribayashi2017": "栗林2017"
+ "scholar.kuribayashi2017": "栗林2017",
+ "scholar.janhunen2003": "Janhunen 2003",
+ "scholar.kane_miyake2024": "Kane & Miyake 2024"
 }
