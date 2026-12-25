@@ -97,6 +97,11 @@ class Database(unittest.TestCase):
                 for gid in re.findall(r"\S+", spelling.replace("~", " ")):
                     self.assertIn(gid, known, f"{table}: {spelling}")
 
+    def test_c04_is_the_character_read_adzh(self):
+        """The thesis (p. 77) quotes aʤi/aʤu for C04; that reading belongs to 18B66, not the similar 18CC5."""
+        self.assertEqual(self.one("SELECT codepoint FROM grapheme WHERE id='C04'"), "18B66")
+        self.assertEqual(self.one("SELECT value FROM reading WHERE grapheme='C04' AND source='n4725r:takeuchi2012'"), "adʒ")
+
     def test_jurchen_links_match_large_readings(self):
         self.assertEqual(self.one("SELECT count(*) FROM jurchen_link"), 18)
         for pua, kr, lw in self.db.execute("SELECT khitan_pua, khitan_reading, liu_wang_no FROM jurchen_link WHERE liu_wang_no IS NOT NULL"):

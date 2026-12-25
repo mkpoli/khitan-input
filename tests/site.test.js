@@ -172,13 +172,13 @@ test('marks the code points the bundled face does not draw', () => {
 })
 
 test('the code chart counts the inventory and its statuses', () => {
-  expect(chart.graphemes).toBe(491)
+  expect(chart.graphemes).toBe(494)
   expect(chart.codePoints).toBe(477)
-  expect(chart.withoutCodePoint).toBe(14)
+  expect(chart.withoutCodePoint).toBe(17)
   expect(chart.block).toBe(476)
   expect(chart.filler).toBe(1)
-  expect(chart.status).toEqual({ current: 368, variant: 12, unicode: 109, uncatalogued: 2 })
-  expect(chart.confidence).toEqual({ high: 362, medium: 6, none: 109 })
+  expect(chart.status).toEqual({ current: 368, variant: 12, unicode: 112, uncatalogued: 2 })
+  expect(chart.confidence).toEqual({ high: 358, medium: 7, none: 112 })
 })
 
 describe('drawing search', () => {

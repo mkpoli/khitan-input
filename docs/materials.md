@@ -100,7 +100,7 @@ Jurchen Small Script; `character.jurchen_tentative` carries that. Noto Serif Khi
 - [BabelStone Khitan Small](https://www.babelstone.co.uk/Fonts/KhitanSmall.html) v16.000, 2024: covers U+18CFF. Free for use, with no explicit redistribution grant. Not downloaded.
 - [N4631](https://www.unicode.org/L2/L2014/14234-n4631-khitan.pdf), China, 2014: 2,218 large-script characters with a document survey. PDF only; its tables are not parsed.
 - [N5319](https://www.unicode.org/wg2/docs/n5319-KhitanLargeScriptEncoding.pdf), 2025: replaces N4631. [N5323](https://www.unicode.org/L2/L2025/25166-wg2-n5323.pdf) (West, Zaytsev) criticises it as a glyph encoding without source references. Repertoire not checked.
-- [吉本智慧子 (Aisin Gioro) 2012](http://www.ritsumei.ac.jp/acd/cg/lt/rb/627/627PDF/yosimoto.pdf), 立命館文學 627: reading notes, and who first proposed each value. Cited by N4725R; not opened. The largest missing layer.
+- [吉本智慧子 (Aisin Gioro) 2012](http://www.ritsumei.ac.jp/acd/cg/lt/rb/627/627PDF/yosimoto.pdf), 立命館文學 627: reading notes, and who first proposed each value. Cited by N4725R; opened only for its no. 379, which settles the code point of C04. The largest missing layer.
 - 大竹昌巳 (2025) TABLE IV–XIII: about 100 cognates with glyphs, in a scan. Not yet transcribed.
 - [ja.wiktionary per-character pages](https://ja.wiktionary.org/wiki/%F0%98%AC%AD): copies of N4725R Table 6. [en.wiktionary Module:zkt-translit/data](https://en.wiktionary.org/wiki/Module:zkt-translit/data): source not stated. Neither adds evidence.
 - [Xebec33 Rime schemas](https://github.com/Xebec33/khitan_small_script_wubi), GPL-3.0: one author's Wubi codes, in the Private Use Area and built around CCAMC fonts. A design reference at most.
