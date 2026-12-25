@@ -22,17 +22,17 @@ numbers, with Unicode text alongside when every grapheme has a code point.
 
 `unicode_method` says how each link was made:
 
-- `west_1985_number`: the 1985 number in West, Zaytsev and Everson's mapping table.
+- `west_1985_number`: the 1985 number in the BabelStone table *Source Mappings for Khitan Small Script in Unicode* (2020-03-24).
 - `west_1985_renumbered`: the same, through an old number (005 → 004D).
 - `visual`: judged by eye against Noto Serif Khitan Small Script, with `unicode_confidence`.
 
-`scripts/chart_order.py` corrects the two code points that West's tables give in another order than the
+`scripts/chart_order.py` corrects the two code points that the BabelStone tables give in another order than the
 Unicode chart (冬 18BE1, 各 18BE2).
 
 Seventeen graphemes have no code point: 002D, 211D, C03, C05, C09, C13, C14, C15, C16, C19,
 C20, C21, C29, C31, C32, xea39eb, xf4aa50.
 Seven have a weak match in `unicode_candidate`, which is not used for text. The glyphs of 275, 276 and
-277 in the dissertation have a left-hand element that Noto's forms at West's code points lack.
+277 in the dissertation have a left-hand element that Noto's forms at the BabelStone table's code points lack.
 
 ## Readings
 

@@ -3,7 +3,7 @@
 # requires-python = ">=3.11"
 # dependencies = ["pymupdf"]
 # ///
-"""Code point to catalogue numbers, from West's KSS_Mappings.pdf.
+"""Code point to catalogue numbers, from KSS_Mappings.pdf on BabelStone.
 
 usage: scripts/extract_kss_mappings.py cache/web/KSS_Mappings.pdf > data/unicode/kss_mappings.tsv
 """

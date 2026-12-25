@@ -8,7 +8,7 @@
 usage: scripts/extract_rona_tas2026.py <volume two PDF>
 
 The list numbers graphemes by the CWJ (2017) index and sets each glyph in the Menksoft Khitan font,
-whose Private Use code points follow that index. A whole number is the 1985 number, so West's mapping
+whose Private Use code points follow that index. A whole number is the 1985 number, so the BabelStone table
 gives its code point. Additions with a decimal number were matched by eye and are kept in data/unicode/rona_tas2026_visual.tsv.
 """
 import csv

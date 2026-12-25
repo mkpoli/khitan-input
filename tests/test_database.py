@@ -103,7 +103,7 @@ class Database(unittest.TestCase):
         self.assertEqual(self.one("SELECT value FROM reading WHERE grapheme='C04' AND source='n4725r:takeuchi2012'"), "adʒ")
 
     def test_174_and_175_follow_the_unicode_chart(self):
-        """The chart has 冬 (as) at 18BE1 and 各 (eng) at 18BE2; West's tables print them the other way round."""
+        """The chart has 冬 (as) at 18BE1 and 各 (eng) at 18BE2; the BabelStone tables print them the other way round."""
         for grapheme, codepoint, kane, rona_tas in (("174", "18BE1", "as", "as"), ("175", "18BE2", "êŋ", "eng")):
             self.assertEqual(self.one("SELECT codepoint FROM grapheme WHERE id=?", grapheme), codepoint)
             self.assertEqual(self.one("SELECT value FROM reading WHERE grapheme=? AND source='kane2009'", grapheme), kane)
