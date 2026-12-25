@@ -1,7 +1,7 @@
 <script>
   // A word in a list: its block, form and meaning, opening onto its evidence.
-  import { copy, put } from '../lib/ui.svelte.js'
-  import { cognatePreview, inBranch } from '../lib/data.js'
+  import { choose, copy, put } from '../lib/ui.svelte.js'
+  import { cognatePreview, inBranch, uncoded } from '../lib/data.js'
   import { go, link } from '../lib/route.svelte.js'
   import { t } from '../lib/i18n.svelte.js'
   import Block from './Block.svelte'
@@ -11,6 +11,7 @@
   let open = $state(false)
   const spellings = $derived((w.sp ?? '').split('~').map((/** @type {string} */ s) => s.trim()))
   const scholar = $derived(t(`scholar.${w.src}`))
+  const missing = $derived(uncoded(w.sp))
   const large = $derived(w.large ?? [])
   const preview = $derived(cognatePreview(w.rf, branch))
 
@@ -65,6 +66,14 @@
   </div>
   {#if open}
     <dl class="more">
+      {#if missing.length}
+        <dt>{t('card.noCodePoint')}</dt>
+        <dd class="missing">
+          {#each missing as g (g.id)}
+            <button class="ui-button" data-size="sm" type="button" aria-label={[g.id.startsWith('x') ? t('card.noCodePoint') : t('card.number', { id: g.id }), g.v].filter(Boolean).join(' · ')} onclick={() => choose(g.id)}>{g.id.startsWith('x') ? '?' : t('card.number', { id: g.id })}{#if g.v}<span class="said">{g.v}</span>{/if}</button>
+          {/each}
+        </dd>
+      {/if}
       {#if large.length}
         <dt>{t('word.large')}</dt>
         <dd class="large-detail">
@@ -119,6 +128,7 @@
   .more{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:2px var(--ui-space-md);margin:var(--ui-space-xs) 0 var(--ui-space-sm) 64px;font-size:var(--ui-text-xs)}
   .more dt{color:var(--ui-color-ink-muted)}
   .more dd{margin:0;overflow-wrap:anywhere}
+  .missing{display:flex;flex-wrap:wrap;gap:var(--ui-space-2xs)}
   .reflex{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--ui-space-2xs)}
   .cog-uncertain{padding:0 4px;border:1px solid var(--ui-color-border);border-radius:var(--ui-radius-xs);font-size:var(--ui-text-2xs);color:var(--ui-color-ink-muted)}
   .large-detail{display:flex;flex-wrap:wrap;align-items:center;gap:var(--ui-space-xs) var(--ui-space-sm)}
