@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import { COGNATE_BRANCH_KEYS, cognatePreview, fill, hasBranch, inBranch, ix, jurchenForLarge, jurchenLink, largeGlyphs, largeHanzi, largeUses, matchedReading, phoneticTable, reflexHead, searchWords, smallForHanzi, smallForLarge, uncoded } from '../app/lib/data.js'
+import { COGNATE_BRANCH_KEYS, cognatePreview, fill, hasBranch, inBranch, ix, jurchenForLarge, jurchenLink, largeGlyphs, largeHanzi, largeUses, matchedReading, phoneticTable, quotedSpellings, reflexHead, searchWords, smallForHanzi, smallForLarge, uncoded } from '../app/lib/data.js'
 import { readFileSync } from 'node:fs'
 import { indexShapes, parseShapes, rankShapes, rasterize, SIZE } from '../app/lib/shape.js'
 import { blockRows, fold, parseWord, FILLER } from '../app/lib/script.js'
@@ -338,9 +338,24 @@ test('a cognate carries its corpus lemmas, most frequent first', () => {
   for (const w of words) for (let i = 1; i < (w.hc?.length ?? 0); i++) expect(w.hc[i - 1][2]).toBeGreaterThanOrEqual(w.hc[i][2])
 })
 
+test('prose quoting written words gives their spellings, each grapheme on record', () => {
+  fill(JSON.parse(readFileSync('app/public/data/khitan.json', 'utf8')))
+  expect(quotedSpellings('mirǰ［⟦133⟧⟦235⟧⟦162⟧］《馬飼い》')).toEqual([{ text: 'mirǰ［' }, { spelling: '133 235 162' }, { text: '］《馬飼い》' }])
+  expect(quotedSpellings('mori(n)')).toEqual([{ text: 'mori(n)' }])
+  const quoted = ix.words.flatMap((/** @type {any} */ w) => [w.cf ?? '', ...(w.rf ?? []).map((/** @type {any[]} */ r) => r[1])]).flatMap(quotedSpellings).flatMap(p => p.spelling?.split(' ') ?? [])
+  expect(quoted.length).toBeGreaterThan(50)
+  expect(quoted.filter(id => !ix.byId.has(id))).toEqual([])
+})
+
 test('a spelling names its graphemes without a code point once each', () => {
   fill(JSON.parse(readFileSync('app/public/data/khitan.json', 'utf8')))
   expect(uncoded('C09 235 246 ~ C09 235 169').map(g => g.id)).toEqual(['C09'])
   expect(uncoded('235 246')).toEqual([])
   expect(uncoded(undefined)).toEqual([])
+})
+
+test('an unclosed or empty quotation in a note stays text', () => {
+  expect(quotedSpellings('⟦123')).toEqual([{ text: '⟦123' }])
+  expect(quotedSpellings('a ⟦⟧ b')).toEqual([{ text: 'a ⟦⟧ b' }])
+  expect(quotedSpellings('a ⟦001⟧⟦002⟧ b')).toEqual([{ text: 'a ' }, { spelling: '001 002' }, { text: ' b' }])
 })
