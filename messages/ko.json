@@ -114,6 +114,7 @@
  "word.source": "출처",
  "word.corpus": "역사 말뭉치",
  "word.corpusCount": "문헌 {texts}종, 용례 {occurrences}건",
+ "word.corpusAbout": "건수 안내",
  "word.corpusNote": "표제어는 대부분 자동으로 부여되었습니다. 건수는 2026-12-25 기준입니다.",
  "cog.lang.MM": "중세 몽골어",
  "cog.lang.WM": "문어 몽골어",

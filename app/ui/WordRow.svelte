@@ -9,6 +9,7 @@
   /** @type {{ w: any, branch?: string }} */
   let { w, branch = '' } = $props()
   let open = $state(false)
+  let noteOpen = $state(false)
   const spellings = $derived((w.sp ?? '').split('~').map((/** @type {string} */ s) => s.trim()))
   const scholar = $derived(t(`scholar.${w.src}`))
   const large = $derived(w.large ?? [])
@@ -16,6 +17,9 @@
 
   /** First variant glyph of a large-script entry, for compact inline display. @param {any} r */
   const leadGlyph = r => (r.char ? [...r.char][0] : '')
+
+  /** How many corpus entries share a lemma; only those need their part of speech shown. @param {string} lemma */
+  const sameLemma = lemma => w.hc.filter((/** @type {any[]} */ r) => r[0] === lemma).length
 
   /** @param {MouseEvent} e @param {string} q */
   function openLarge(e, q) {
@@ -91,16 +95,18 @@
         </dd>
       {/each}
       {#if w.hc?.length}
-        <dt title={t('word.corpusNote')}>{t('word.corpus')}</dt>
+        <dt>{t('word.corpus')}</dt>
         <dd>
           {#each w.hc as [lemma, pos, occurrences, texts, url], i (i)}
-            <span class="reflex" title={t('word.corpusNote')}>
+            <span class="reflex">
               <a class="said" href={url} target="_blank" rel="noreferrer">{lemma}</a>
-              <span class="ui-hint" lang="en">{pos}</span>
+              {#if sameLemma(lemma) > 1}<span class="ui-hint" lang="en">{pos}</span>{/if}
               <span>{t('word.corpusCount', { occurrences: occurrences.toLocaleString('en'), texts: texts.toLocaleString('en') })}</span>
               <span class="ui-hint">({t('scholar.gruntov2024')})</span>
+              {#if !i}<button class="note-toggle" type="button" aria-expanded={noteOpen} aria-label={t('word.corpusAbout')} title={t('word.corpusAbout')} onclick={() => { noteOpen = !noteOpen }}>?</button>{/if}
             </span>
           {/each}
+          {#if noteOpen}<p class="ui-hint">{t('word.corpusNote')}</p>{/if}
         </dd>
       {/if}
       {#each w.uses ?? [] as use, i (i)}<dt>{i ? '' : t('word.uses')}</dt><dd>{use}</dd>{/each}
@@ -133,6 +139,8 @@
   .more dt{color:var(--ui-color-ink-muted)}
   .more dd{margin:0;overflow-wrap:anywhere}
   .reflex{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--ui-space-2xs)}
+  .note-toggle{display:inline-grid;place-items:center;inline-size:24px;block-size:24px;margin-block:-4px;padding:0;border:1px solid var(--ui-color-border);border-radius:50%;background:none;color:var(--ui-color-ink-muted);font:inherit;font-size:var(--ui-text-2xs)}
+  .note-toggle:hover,.note-toggle[aria-expanded='true']{background:var(--ui-color-surface-hover);color:inherit}
   .cog-uncertain{padding:0 4px;border:1px solid var(--ui-color-border);border-radius:var(--ui-radius-xs);font-size:var(--ui-text-2xs);color:var(--ui-color-ink-muted)}
   .large-detail{display:flex;flex-wrap:wrap;align-items:center;gap:var(--ui-space-xs) var(--ui-space-sm)}
   .large-item{display:inline-flex;align-items:center;gap:var(--ui-space-2xs)}

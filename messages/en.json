@@ -114,6 +114,7 @@
  "word.source": "Source",
  "word.corpus": "Historical corpus",
  "word.corpusCount": "{occurrences} occurrences in {texts} texts",
+ "word.corpusAbout": "About these counts",
  "word.corpusNote": "Lemmas were assigned largely automatically. Counts retrieved 2026-12-25.",
  "cog.lang.MM": "Middle Mongolian",
  "cog.lang.WM": "Written Mongolian",

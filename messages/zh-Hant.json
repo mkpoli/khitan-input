@@ -114,6 +114,7 @@
  "word.source": "來源",
  "word.corpus": "歷史語料庫",
  "word.corpusCount": "{texts}種文獻，{occurrences}例",
+ "word.corpusAbout": "關於這些數量",
  "word.corpusNote": "詞目大多由程式自動標注。數量截至2026-12-25。",
  "cog.lang.MM": "中期蒙古語",
  "cog.lang.WM": "書面蒙古語",
