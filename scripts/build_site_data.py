@@ -70,8 +70,11 @@ def main():
             while len(item) > 2 and item[-1] is None:
                 item.pop()
             reflex[r["n"]].append(item)
+    corpus = defaultdict(list)
+    for r in rows(db, "SELECT * FROM corpus_lemma ORDER BY n, occurrences DESC"):
+        corpus[r["n"]].append([r["lemma"], r["pos"], r["occurrences"], r["texts"], r["url"]])
     for r in rows(db, "SELECT * FROM cognate"):
-        words.append(compact({"k": "cognate", "sp": r["spelling"], "x": r["text"], "f": r["form"], "g": r["gloss"], "pos": r["pos"], "src": "otake2020", "p": r["page"], "at": atts[("cognate", r["n"])], "cf": r["cf"], "rf": reflex[r["n"]]}))
+        words.append(compact({"k": "cognate", "sp": r["spelling"], "x": r["text"], "f": r["form"], "g": r["gloss"], "pos": r["pos"], "src": "otake2020", "p": r["page"], "at": atts[("cognate", r["n"])], "cf": r["cf"], "rf": reflex[r["n"]], "hc": corpus[r["n"]]}))
     uses = defaultdict(list)
     for r in rows(db, "SELECT * FROM loan_use"):
         uses[r["spelling_id"]].append(r["use"])

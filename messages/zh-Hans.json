@@ -112,6 +112,9 @@
  "word.uses": "用例",
  "word.attested": "见于",
  "word.source": "来源",
+ "word.corpus": "历史语料库",
+ "word.corpusCount": "{texts}种文献，{occurrences}例",
+ "word.corpusNote": "词目大多由程序自动标注。数量截至2026-12-25。",
  "cog.lang.MM": "中期蒙古语",
  "cog.lang.WM": "书面蒙古语",
  "cog.lang.Mong": "现代蒙古语",
@@ -408,5 +411,6 @@
  "scholar.kuribayashi2011": "栗林2011",
  "scholar.kuribayashi2012": "栗林2012",
  "scholar.kuribayashi2013": "栗林2013",
- "scholar.kuribayashi2017": "栗林2017"
+ "scholar.kuribayashi2017": "栗林2017",
+ "scholar.gruntov2024": "Gruntov 2024–"
 }

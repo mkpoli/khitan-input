@@ -112,6 +112,9 @@
  "word.uses": "Uses",
  "word.attested": "Attested",
  "word.source": "Source",
+ "word.corpus": "Historical corpus",
+ "word.corpusCount": "{occurrences} occurrences in {texts} texts",
+ "word.corpusNote": "Lemmas were assigned largely automatically. Counts retrieved 2026-12-25.",
  "cog.lang.MM": "Middle Mongolian",
  "cog.lang.WM": "Written Mongolian",
  "cog.lang.Mong": "Khalkha Mongolian",
@@ -408,5 +411,6 @@
  "scholar.kuribayashi2011": "Kuribayashi 2011",
  "scholar.kuribayashi2012": "Kuribayashi 2012",
  "scholar.kuribayashi2013": "Kuribayashi 2013",
- "scholar.kuribayashi2017": "Kuribayashi 2017"
+ "scholar.kuribayashi2017": "Kuribayashi 2017",
+ "scholar.gruntov2024": "Gruntov 2024–"
 }

@@ -51,6 +51,8 @@ CREATE TABLE form (id INTEGER PRIMARY KEY, source TEXT NOT NULL, spelling TEXT N
 CREATE TABLE rhyme (id INTEGER PRIMARY KEY, document TEXT, lines TEXT, stanza TEXT, verse TEXT, spelling TEXT, text TEXT, reading TEXT, note TEXT, page INTEGER);
 CREATE TABLE cognate (n INTEGER PRIMARY KEY, form TEXT, spelling TEXT, text TEXT, pos TEXT, gloss TEXT, cf TEXT, page INTEGER);
 CREATE TABLE cognate_reflex (n INTEGER NOT NULL REFERENCES cognate, language TEXT NOT NULL, text TEXT NOT NULL, source TEXT NOT NULL REFERENCES source, page INTEGER, status TEXT);
+-- A lemma of the Historical Corpus of the Mongolic Languages that matches a comparandum. Counts are those shown on source.retrieved.
+CREATE TABLE corpus_lemma (n INTEGER NOT NULL REFERENCES cognate, lemma TEXT NOT NULL, pos TEXT, occurrences INTEGER NOT NULL, texts INTEGER NOT NULL, url TEXT NOT NULL, source TEXT NOT NULL REFERENCES source, PRIMARY KEY (n, lemma, pos));
 CREATE TABLE loan_spelling (id INTEGER PRIMARY KEY, section TEXT, hanzi TEXT, spelling TEXT, text TEXT, transliteration TEXT, page INTEGER);
 CREATE TABLE loan_use (spelling_id INTEGER NOT NULL REFERENCES loan_spelling, use TEXT NOT NULL);
 CREATE TABLE bibliography (section TEXT, entry TEXT NOT NULL, page INTEGER);

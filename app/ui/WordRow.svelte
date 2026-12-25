@@ -90,6 +90,19 @@
           {#if src}<span class="ui-hint">({t(`scholar.${src}`)}{page ? `, p.${page}` : ''})</span>{/if}
         </dd>
       {/each}
+      {#if w.hc?.length}
+        <dt title={t('word.corpusNote')}>{t('word.corpus')}</dt>
+        <dd>
+          {#each w.hc as [lemma, pos, occurrences, texts, url], i (i)}
+            <span class="reflex" title={t('word.corpusNote')}>
+              <a class="said" href={url} target="_blank" rel="noreferrer">{lemma}</a>
+              <span class="ui-hint" lang="en">{pos}</span>
+              <span>{t('word.corpusCount', { occurrences: occurrences.toLocaleString('en'), texts: texts.toLocaleString('en') })}</span>
+              <span class="ui-hint">({t('scholar.gruntov2024')})</span>
+            </span>
+          {/each}
+        </dd>
+      {/if}
       {#each w.uses ?? [] as use, i (i)}<dt>{i ? '' : t('word.uses')}</dt><dd>{use}</dd>{/each}
       {#if w.at?.length}<dt>{t('word.attested')}</dt><dd>{w.at.join(', ')}</dd>{/if}
       {#if w.cf}<dt>Cf.</dt><dd>{w.cf.replace(/⟦[^⟧]*⟧/g, '□')}</dd>{/if}
