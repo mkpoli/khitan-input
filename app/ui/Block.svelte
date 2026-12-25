@@ -19,7 +19,7 @@
   {#each rows as row, r (r)}
     <span class="row" class:lone={row.length === 1}>
       {#each row as item, i (i)}
-        {#if item.ch}<span class="ui-script">{item.ch}</span>{:else}<span class="missing" lang="en" role="img" aria-label={noCodePoint(item.label)} title={noCodePoint(item.label)}>{item.label.startsWith('x') ? '?' : item.label}</span>{/if}
+        {#if item.ch}<span class="ui-script">{item.ch}</span>{:else}<span class="missing" role="img" aria-label={noCodePoint(item.label)} title={noCodePoint(item.label)}>{item.label.startsWith('x') ? '?' : item.label}</span>{/if}
       {/each}
     </span>
   {/each}
