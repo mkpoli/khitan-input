@@ -166,6 +166,10 @@ export function lookup(query) {
 /** Words whose spelling holds a grapheme. @param {string} id */
 export const wordsWith = id => ix.words.filter(w => w.sp && w.sp.replace(/~/g, ' ').split(/\s+/).includes(id))
 
+/** The graphemes of a spelling that have no code point, each once. @param {string} [sp] @returns {any[]} */
+export const uncoded = sp => [...new Set((sp ?? '').replace(/~/g, ' ').split(/\s+/).filter(Boolean))]
+  .map(id => ix.byId.get(id)).filter(g => g && !g.char)
+
 /** The primary reading of a character, for transcription. @param {string} ch */
 export const readingOf = ch => ix.byChar.get(ch)?.v ?? ''
 
