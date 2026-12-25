@@ -170,6 +170,10 @@ export const wordsWith = id => ix.words.filter(w => w.sp && w.sp.replace(/~/g, '
 export const uncoded = sp => [...new Set((sp ?? '').replace(/~/g, ' ').split(/\s+/).filter(Boolean))]
   .map(id => ix.byId.get(id)).filter(g => g && !g.char)
 
+/** Prose with written words quoted as ⟦id⟧ runs, cut into text and spellings. @param {string} text @returns {{ text?: string, spelling?: string }[]} */
+export const quotedSpellings = text => text.split(/((?:⟦[^⟧]*⟧)+)/).filter(Boolean)
+  .map(part => part.startsWith('⟦') ? { spelling: part.slice(1, -1).split('⟧⟦').join(' ') } : { text: part })
+
 /** The primary reading of a character, for transcription. @param {string} ch */
 export const readingOf = ch => ix.byChar.get(ch)?.v ?? ''
 

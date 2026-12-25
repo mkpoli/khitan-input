@@ -1,7 +1,7 @@
 <script>
   // A word in a list: its block, form and meaning, opening onto its evidence.
   import { choose, copy, put } from '../lib/ui.svelte.js'
-  import { cognatePreview, inBranch, uncoded } from '../lib/data.js'
+  import { cognatePreview, inBranch, quotedSpellings, uncoded } from '../lib/data.js'
   import { go, link } from '../lib/route.svelte.js'
   import { t } from '../lib/i18n.svelte.js'
   import Block from './Block.svelte'
@@ -36,6 +36,10 @@
     return val === key ? code : val
   }
 </script>
+
+{#snippet prose(/** @type {string} */ text)}
+  {#each quotedSpellings(text) as part, i (i)}{#if part.spelling}<Block spelling={part.spelling} size={18} />{:else}{part.text}{/if}{/each}
+{/snippet}
 
 <li class="word">
   <div class="line">
@@ -99,7 +103,7 @@
       {#each w.rf ?? [] as [language, text, src, page, status], i (i)}
         <dt title={language}>{langLabel(language)}</dt>
         <dd class="reflex">
-          <span class="said">{text}</span>
+          <span class="said">{@render prose(text)}</span>
           {#if status === 'uncertain'}<span class="cog-uncertain">{t('cog.uncertain')}</span>{/if}
           {#if src}<span class="ui-hint">({t(`scholar.${src}`)}{page ? `, p.${page}` : ''})</span>{/if}
         </dd>
@@ -121,7 +125,7 @@
       {/if}
       {#each w.uses ?? [] as use, i (i)}<dt>{i ? '' : t('word.uses')}</dt><dd>{use}</dd>{/each}
       {#if w.at?.length}<dt>{t('word.attested')}</dt><dd>{w.at.join(', ')}</dd>{/if}
-      {#if w.cf}<dt>Cf.</dt><dd>{w.cf.replace(/⟦[^⟧]*⟧/g, '□')}</dd>{/if}
+      {#if w.cf}<dt>Cf.</dt><dd>{@render prose(w.cf)}</dd>{/if}
       <dt>{t('word.source')}</dt><dd>{scholar}{w.p ? `, p.${w.p}` : ''}</dd>
     </dl>
   {/if}
