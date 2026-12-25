@@ -1,7 +1,7 @@
 <script>
   // Attested words: cognates, Chinese loans, rhyme words and forms cited in the running text.
   import { db } from '../lib/db.svelte.js'
-  import { COGNATE_BRANCH_KEYS, searchWords } from '../lib/data.js'
+  import { WORD_BRANCH_KEYS, searchWords } from '../lib/data.js'
   import { route, setQuery } from '../lib/route.svelte.js'
   import { autofocus } from '../lib/ui.svelte.js'
   import { t } from '../lib/i18n.svelte.js'
@@ -31,8 +31,8 @@
     <span class="ui-count">{hits.length}</span>
   </div>
   {#if kind === 'cognate'}
-    <div class="tools branches" role="group" aria-label={t('cog.branch.label')}>
-      {#each ['', ...COGNATE_BRANCH_KEYS] as key (key)}
+    <div class="tools branches" role="group" aria-label={t('cog.branch.wordsLabel')}>
+      {#each ['', ...WORD_BRANCH_KEYS] as key (key)}
         <button type="button" class="ui-chip" aria-pressed={branch === key} onclick={() => { branch = key }}>{t(key ? `cog.branch.${key}` : 'graphemes.all')}</button>
       {/each}
     </div>

@@ -127,6 +127,7 @@
  "cog.lang.Bur": "Buryat",
  "cog.lang.Kmg": "Khamnigan Mongol",
  "cog.lang.OT": "Old Turkic",
+ "cog.lang.Jur": "Jurchen",
  "cog.short.MM": "MM",
  "cog.short.WM": "WM",
  "cog.short.Mong": "Mong",
@@ -142,8 +143,10 @@
  "cog.short.Bur": "Bur",
  "cog.short.Kmg": "Kmg",
  "cog.short.OT": "OT",
+ "cog.short.Jur": "Jur",
  "cog.uncertain": "Uncertain",
  "cog.branch.label": "Filter by Mongolic branch",
+ "cog.branch.wordsLabel": "Filter by related language",
  "cog.branch.oirat": "Oirat / Kalmyk",
  "cog.branch.dagur": "Dagur",
  "cog.branch.dongxiang": "Dongxiang",
@@ -152,6 +155,7 @@
  "cog.branch.yugur": "Eastern Yugur",
  "cog.branch.buryat": "Buryat",
  "cog.branch.khamnigan": "Khamnigan",
+ "cog.branch.jurchen": "Jurchen",
  "sentences.intro": "Sentences from the inscriptions, with transcription, gloss and translation.",
  "sentences.source": "大竹昌巳 (2018) 「契丹語を俯瞰する」例文集.",
  "blocks.intro": "A space ends a word; a new line starts a column. Graphemes pair left to right and top to bottom.",
@@ -408,5 +412,7 @@
  "scholar.kuribayashi2011": "Kuribayashi 2011",
  "scholar.kuribayashi2012": "Kuribayashi 2012",
  "scholar.kuribayashi2013": "Kuribayashi 2013",
- "scholar.kuribayashi2017": "Kuribayashi 2017"
+ "scholar.kuribayashi2017": "Kuribayashi 2017",
+ "scholar.janhunen2003": "Janhunen 2003",
+ "scholar.kane_miyake2024": "Kane & Miyake 2024"
 }

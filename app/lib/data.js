@@ -267,9 +267,13 @@ export const COGNATE_BRANCHES = {
   yugur: ['EYu'],
   buryat: ['Bur'],
   khamnigan: ['Kmg'],
+  jurchen: ['Jur'],
 }
 
-export const COGNATE_BRANCH_KEYS = Object.keys(COGNATE_BRANCHES)
+export const WORD_BRANCH_KEYS = Object.keys(COGNATE_BRANCHES)
+
+/** The Mongolic branches. Large-script rows show Jurchen in a column of its own. */
+export const COGNATE_BRANCH_KEYS = WORD_BRANCH_KEYS.filter(key => key !== 'jurchen')
 
 /** Whether a reflex language code belongs to a branch filter. @param {string} lang @param {string} [branch] */
 export function inBranch(lang, branch = '') {
@@ -288,12 +292,12 @@ const PREVIEW_GROUPS = [
   ['WO', 'SO', 'Kalm'],
   ['Dag', 'MgrH', 'Dgx', 'Bao', 'EYu', 'Bur', 'Kmg'],
 ]
-const PREVIEW_FALLBACK = ['Mong', 'MM', 'WO', 'SO', 'Kalm', 'Dag', 'MgrH', 'Dgx', 'Bao', 'EYu', 'Bur', 'Kmg', 'Kgj']
+const PREVIEW_FALLBACK = ['Mong', 'MM', 'WO', 'SO', 'Kalm', 'Dag', 'MgrH', 'Dgx', 'Bao', 'EYu', 'Bur', 'Kmg', 'Kgj', 'Jur']
 
 /** Pick up to three representative reflexes (prioritizing the active branch filter when set) for a collapsed word row. @param {any[][]} [rf] @param {string} [branch] */
 export function cognatePreview(rf, branch = '') {
   if (!rf?.length) return []
-  /** @type {{ lang: string, head: string }[]} */
+  /** @type {{ lang: string, head: string, text: string, uncertain: boolean }[]} */
   const out = []
   const seen = new Set()
   /** @param {string} lang */
@@ -303,7 +307,7 @@ export function cognatePreview(rf, branch = '') {
     const head = reflexHead(hit[1])
     if (!head || seen.has(`${lang}:${head}`)) return false
     seen.add(`${lang}:${head}`)
-    out.push({ lang, head })
+    out.push({ lang, head, text: hit[1], uncertain: hit[4] === 'uncertain' })
     return true
   }
   if (branch && COGNATE_BRANCHES[branch]) {

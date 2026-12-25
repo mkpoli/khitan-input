@@ -104,6 +104,14 @@ class Database(unittest.TestCase):
             self.assertIn(pua, row_pua.split(), f"#{lw}: {pua} not in {row_pua}")
             self.assertEqual(kr, row_rec, f"#{lw}: {kr} != {row_rec}")
 
+    def test_jurchen_comparisons_cite_a_page_and_keep_reservations(self):
+        rows = self.db.execute("SELECT n, source, page, status FROM cognate_reflex WHERE language='Jur'").fetchall()
+        self.assertEqual(len(rows), 20)
+        self.assertTrue(all(page for _, _, page, _ in rows))
+        self.assertEqual({n for n, _, _, status in rows if status == "uncertain"}, {48, 70, 79, 127, 145})
+        for n, gloss in ((100, "馬"), (114, "犬"), (142, "露"), (173, "福")):
+            self.assertIn(gloss, self.one(f"SELECT gloss FROM cognate WHERE n={n}"))
+
     def test_oirat_and_large_cognates_keep_sources_and_uncertainty(self):
         known = {r[0] for r in self.db.execute("SELECT id FROM source")}
         for (source,) in self.db.execute("SELECT DISTINCT source FROM cognate_reflex"):
