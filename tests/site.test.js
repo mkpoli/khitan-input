@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import { COGNATE_BRANCH_KEYS, cognatePreview, fill, hasBranch, inBranch, ix, jurchenForLarge, jurchenLink, largeGlyphs, largeHanzi, largeUses, matchedReading, phoneticTable, reflexHead, searchWords, smallForHanzi, smallForLarge, uncoded } from '../app/lib/data.js'
+import { COGNATE_BRANCH_KEYS, cognatePreview, fill, graphemeAt, hasBranch, inBranch, ix, jurchenForLarge, jurchenLink, largeGlyphs, largeHanzi, largeUses, matchedReading, phoneticTable, reflexHead, searchWords, smallForHanzi, smallForLarge, uncoded } from '../app/lib/data.js'
 import { readFileSync } from 'node:fs'
 import { indexShapes, parseShapes, rankShapes, rasterize, SIZE } from '../app/lib/shape.js'
 import { blockRows, fold, parseWord, FILLER } from '../app/lib/script.js'
@@ -343,4 +343,13 @@ test('a spelling names its graphemes without a code point once each', () => {
   expect(uncoded('C09 235 246 ~ C09 235 169').map(g => g.id)).toEqual(['C09'])
   expect(uncoded('235 246')).toEqual([])
   expect(uncoded(undefined)).toEqual([])
+})
+
+test('a link by code point opens the grapheme filed under a catalogue number', () => {
+  fill(JSON.parse(readFileSync('app/public/data/khitan.json', 'utf8')))
+  expect(graphemeAt('U+18B66')?.id).toBe('C04')
+  expect(graphemeAt('U+18BD4')?.id).toBe('C17')
+  expect(graphemeAt('C04')?.id).toBe('C04')
+  expect(graphemeAt('')).toBeUndefined()
+  expect(graphemeAt('U+0041')).toBeUndefined()
 })

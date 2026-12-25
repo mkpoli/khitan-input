@@ -2,14 +2,14 @@
   // Everything recorded about the open grapheme: how to use it, Otake's value, every other scholar's
   // value under their name, where the Unicode link came from, and the words it spells.
   import { db } from '../lib/db.svelte.js'
-  import { ix, wordsWith } from '../lib/data.js'
+  import { graphemeAt, ix, wordsWith } from '../lib/data.js'
   import { MARK, fromHex } from '../lib/script.js'
   import { link, route } from '../lib/route.svelte.js'
   import { ui, put, copy, choose } from '../lib/ui.svelte.js'
   import { t } from '../lib/i18n.svelte.js'
   import Block from './Block.svelte'
 
-  const g = $derived(db.status === 'ready' ? ix.byId.get(route.g) : undefined)
+  const g = $derived(db.status === 'ready' ? graphemeAt(route.g) : undefined)
   const otake = $derived((g?.rs ?? []).filter((/** @type {any} */ r) => r.s.startsWith('otake')))
   const others = $derived((g?.rs ?? []).filter((/** @type {any} */ r) => !r.s.startsWith('otake')))
   const words = $derived(g ? wordsWith(g.id) : [])

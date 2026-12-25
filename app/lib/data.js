@@ -163,6 +163,9 @@ export function lookup(query) {
   return hit ? [hit] : []
 }
 
+/** The grapheme a link names. A `U+` link follows its code point to a grapheme now filed under a catalogue number. @param {string} id */
+export const graphemeAt = id => ix.byId.get(id) ?? (/^U\+[0-9A-F]{4,5}$/.test(id) ? ix.byChar.get(fromHex(id.slice(2))) : undefined)
+
 /** Words whose spelling holds a grapheme. @param {string} id */
 export const wordsWith = id => ix.words.filter(w => w.sp && w.sp.replace(/~/g, ' ').split(/\s+/).includes(id))
 
