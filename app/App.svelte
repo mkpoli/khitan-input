@@ -1,11 +1,13 @@
 <script>
   // The frame: the bar with the finders, the text being written, the finder of the page, and the card
   // of the open grapheme beside it (a sheet over it on a phone).
+  import { MediaQuery } from 'svelte/reactivity'
   import { db, load } from './lib/db.svelte.js'
+  import { graphemeAt } from './lib/data.js'
   import { route, go } from './lib/route.svelte.js'
   import { PAGES } from './lib/pages.js'
   import { applySeo } from './lib/seo.js'
-  import { ui, toast, applyTheme } from './lib/ui.svelte.js'
+  import { ui, toast, applyTheme, closeCard, showCard } from './lib/ui.svelte.js'
   import { MARK } from './lib/script.js'
   import { i18n, t } from './lib/i18n.svelte.js'
   import { COMMUNITY_LABEL, communityUrl } from './lib/community.js'
@@ -31,12 +33,18 @@
   import About from './pages/About.svelte'
   import NotFound from './pages/NotFound.svelte'
 
-  load()
-  applyTheme()
-
   let settingsOpen = $state(false)
   let sponsorOpen = $state(false)
   const FULL = new Set(['about', 'documents', 'large', 'jurchen', 'seal', 'codes', 'convert'])
+  const hasCard = $derived(route.page !== null && !FULL.has(route.page))
+  const phone = new MediaQuery('max-width: 900px')
+
+  applyTheme()
+  // A shared link to a grapheme shows its card at once.
+  load().then(() => { if (hasCard && graphemeAt(route.g)) showCard() })
+
+  // The sheet ends when the window widens or the page has no card, so Escape never closes a card beside the page.
+  $effect(() => { if (!hasCard || !phone.current) ui.sheet = false })
 
   $effect(() => {
     applySeo(route.page, t)
@@ -64,7 +72,7 @@
     }
     if (event.key === 'Escape' && (ui.sheet || settingsOpen)) {
       event.preventDefault()
-      ui.sheet = false
+      if (ui.sheet) closeCard()
       settingsOpen = false
     }
   }
@@ -112,7 +120,7 @@
   {#if db.status === 'failed'}
     <p class="fault">{t('app.failed')}</p>
   {:else}
-    <div class="body" class:full={route.page === null || FULL.has(route.page)}>
+    <div class="body" class:full={!hasCard}>
       <main class="finder">
         {#if route.page === ''}<Find />
         {:else if route.page === 'syllabary'}<Syllabary />
@@ -137,7 +145,7 @@
           <a href="#feedback" data-feedback-open data-feedback-label>Feedback</a>
         </footer>
       </main>
-      {#if route.page !== null && !FULL.has(route.page)}
+      {#if hasCard}
         <aside class="card" class:open={ui.sheet} aria-label={t('card.label')}><Card /></aside>
       {/if}
     </div>

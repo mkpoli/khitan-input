@@ -28,10 +28,21 @@ export async function copy(value, label = value) {
   }
 }
 
+/** On a phone, slide the card of the open grapheme over the page. */
+export function showCard() {
+  if (matchMedia('(max-width: 900px)').matches) ui.sheet = true
+}
+
+/** Close the phone's card and take its grapheme out of the address, so a reload keeps it closed. */
+export function closeCard() {
+  ui.sheet = false
+  open('')
+}
+
 /** @param {string} id */
 export function choose(id) {
   open(id)
-  if (matchMedia('(max-width: 900px)').matches) ui.sheet = true
+  showCard()
 }
 
 /** @param {string} chars */
