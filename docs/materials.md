@@ -18,7 +18,7 @@ Citations and terms are in `data/sources.tsv`.
 | 大竹昌巳 (2016), 「契丹語形容詞の性・数標示体系について」『京都大学言語学研究』35: 59–89, [KURENAI](https://hdl.handle.net/2433/219016) | spellings with transcriptions | free on KURENAI |
 | Ōtake (2017), [AOASH 70(2): 189–206](https://doi.org/10.1556/062.2017.70.2.3) | spellings with transcriptions | free on [REAL](https://real.mtak.hu/56021/) |
 | [Unicode 18.0 UCD](https://www.unicode.org/Public/18.0.0/ucd/) | code points, names, radical groups | Unicode License V3 |
-| [KSS_Mappings](https://babelstone.co.uk/Khitan/KSS_Mappings.pdf), West, Zaytsev and Everson, 2020 | code point to 16 catalogue numberings | none stated |
+| Andrew West, Viacheslav Zaytsev and Michael Everson (named in the file properties), [Source Mappings for Khitan Small Script in Unicode](https://babelstone.co.uk/Khitan/KSS_Mappings.pdf), BabelStone, 2020-03-24 | code point to 16 catalogue numberings | none stated |
 | [KSS_PUA_Mappings.txt](https://www.babelstone.co.uk/Fonts/KSS_PUA_Mappings.txt), Andrew West | pre-Unicode BabelStone Khitan Small PUA (`U+E000–U+E1C4`, 453 codes; `U+E1C3` unmapped) to Unicode | none stated |
 | [N4725R](https://www.unicode.org/L2/L2016/16113r-n4725r-khitan-small-script.pdf) Table 6, 2016 | values by six scholars, relations between characters | none stated |
 | [Kane 2009 index](https://babelstone.co.uk/Khitan/Kane2009List.html), transcribed by West | values and glosses | Brill's book; page states none |
@@ -100,7 +100,7 @@ Jurchen Small Script; `character.jurchen_tentative` carries that. Noto Serif Khi
 - [BabelStone Khitan Small](https://www.babelstone.co.uk/Fonts/KhitanSmall.html) v16.000, 2024: covers U+18CFF. Free for use, with no explicit redistribution grant. Not downloaded.
 - [N4631](https://www.unicode.org/L2/L2014/14234-n4631-khitan.pdf), China, 2014: 2,218 large-script characters with a document survey. PDF only; its tables are not parsed.
 - [N5319](https://www.unicode.org/wg2/docs/n5319-KhitanLargeScriptEncoding.pdf), 2025: replaces N4631. [N5323](https://www.unicode.org/L2/L2025/25166-wg2-n5323.pdf) (West, Zaytsev) criticises it as a glyph encoding without source references. Repertoire not checked.
-- [吉本智慧子 (Aisin Gioro) 2012](http://www.ritsumei.ac.jp/acd/cg/lt/rb/627/627PDF/yosimoto.pdf), 立命館文學 627: reading notes, and who first proposed each value. Cited by N4725R; not opened. The largest missing layer.
+- [吉本智慧子 (Aisin Gioro) 2012](http://www.ritsumei.ac.jp/acd/cg/lt/rb/627/627PDF/yosimoto.pdf), 立命館文學 627: reading notes, and who first proposed each value. Cited by N4725R; opened only for its no. 379, which settles the code point of C04. The largest missing layer.
 - 大竹昌巳 (2025) TABLE IV–XIII: about 100 cognates with glyphs, in a scan. Not yet transcribed.
 - [ja.wiktionary per-character pages](https://ja.wiktionary.org/wiki/%F0%98%AC%AD): copies of N4725R Table 6. [en.wiktionary Module:zkt-translit/data](https://en.wiktionary.org/wiki/Module:zkt-translit/data): source not stated. Neither adds evidence.
 - [Xebec33 Rime schemas](https://github.com/Xebec33/khitan_small_script_wubi), GPL-3.0: one author's Wubi codes, in the Private Use Area and built around CCAMC fonts. A design reference at most.
