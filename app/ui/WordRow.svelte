@@ -1,7 +1,7 @@
 <script>
   // A word in a list: its block, form and meaning, opening onto its evidence.
   import { choose, copy, put } from '../lib/ui.svelte.js'
-  import { cognatePreview, inBranch, uncoded } from '../lib/data.js'
+  import { cognatePreview, DAGGER_SOURCES, inBranch, uncoded } from '../lib/data.js'
   import { go, link } from '../lib/route.svelte.js'
   import { t } from '../lib/i18n.svelte.js'
   import Block from './Block.svelte'
@@ -9,7 +9,7 @@
   /** @type {{ w: any, branch?: string }} */
   let { w, branch = '' } = $props()
   let open = $state(false)
-  let noteOpen = $state(false)
+  let note = $state('')
   const spellings = $derived((w.sp ?? '').split('~').map((/** @type {string} */ s) => s.trim()))
   const scholar = $derived(t(`scholar.${w.src}`))
   const missing = $derived(uncoded(w.sp))
@@ -36,6 +36,10 @@
     return val === key ? code : val
   }
 </script>
+
+{#snippet noteToggle(/** @type {string} */ id, /** @type {string} */ mark, /** @type {string} */ label)}
+  <button class="note-toggle" type="button" aria-expanded={note === id} aria-label={label} title={label} onclick={() => { note = note === id ? '' : id }}>{mark}</button>
+{/snippet}
 
 <li class="word">
   <div class="line">
@@ -102,6 +106,10 @@
           <span class="said">{text}</span>
           {#if status === 'uncertain'}<span class="cog-uncertain">{t('cog.uncertain')}</span>{/if}
           {#if src}<span class="ui-hint">({t(`scholar.${src}`)}{page ? `, p.${page}` : ''})</span>{/if}
+          {#if DAGGER_SOURCES.has(src) && text.includes('†')}
+            {@render noteToggle(`dagger-${i}`, '†', t('cog.daggerAbout'))}
+            {#if note === `dagger-${i}`}<p class="note ui-hint">{t(`cog.dagger.${src}`)}</p>{/if}
+          {/if}
         </dd>
       {/each}
       {#if w.hc?.length}
@@ -113,10 +121,10 @@
               {#if sameLemma(lemma) > 1}<span class="ui-hint" lang="en">{pos}</span>{/if}
               <span>{t('word.corpusCount', { occurrences: occurrences.toLocaleString('en'), texts: texts.toLocaleString('en') })}</span>
               <span class="ui-hint">({t('scholar.gruntov2024')})</span>
-              {#if !i}<button class="note-toggle" type="button" aria-expanded={noteOpen} aria-label={t('word.corpusAbout')} title={t('word.corpusAbout')} onclick={() => { noteOpen = !noteOpen }}>?</button>{/if}
+              {#if !i}{@render noteToggle('corpus', '?', t('word.corpusAbout'))}{/if}
             </span>
           {/each}
-          {#if noteOpen}<p class="ui-hint">{t('word.corpusNote')}</p>{/if}
+          {#if note === 'corpus'}<p class="note ui-hint">{t('word.corpusNote')}</p>{/if}
         </dd>
       {/if}
       {#each w.uses ?? [] as use, i (i)}<dt>{i ? '' : t('word.uses')}</dt><dd>{use}</dd>{/each}
@@ -152,6 +160,7 @@
   .reflex{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--ui-space-2xs)}
   .note-toggle{display:inline-grid;place-items:center;inline-size:24px;block-size:24px;margin-block:-4px;padding:0;border:1px solid var(--ui-color-border);border-radius:50%;background:none;color:var(--ui-color-ink-muted);font:inherit;font-size:var(--ui-text-2xs)}
   .note-toggle:hover,.note-toggle[aria-expanded='true']{background:var(--ui-color-surface-hover);color:inherit}
+  .note{flex-basis:100%;margin:0}
   .cog-uncertain{padding:0 4px;border:1px solid var(--ui-color-border);border-radius:var(--ui-radius-xs);font-size:var(--ui-text-2xs);color:var(--ui-color-ink-muted)}
   .large-detail{display:flex;flex-wrap:wrap;align-items:center;gap:var(--ui-space-xs) var(--ui-space-sm)}
   .large-item{display:inline-flex;align-items:center;gap:var(--ui-space-2xs)}
