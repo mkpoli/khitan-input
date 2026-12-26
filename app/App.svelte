@@ -1,6 +1,7 @@
 <script>
   // The frame: the bar with the finders, the text being written, the finder of the page, and the card
   // of the open grapheme beside it (a sheet over it on a phone).
+  import { MediaQuery } from 'svelte/reactivity'
   import { db, load } from './lib/db.svelte.js'
   import { graphemeAt } from './lib/data.js'
   import { route, go } from './lib/route.svelte.js'
@@ -36,10 +37,14 @@
   let sponsorOpen = $state(false)
   const FULL = new Set(['about', 'documents', 'large', 'jurchen', 'seal', 'codes', 'convert'])
   const hasCard = $derived(route.page !== null && !FULL.has(route.page))
+  const phone = new MediaQuery('max-width: 900px')
 
   applyTheme()
   // A shared link to a grapheme shows its card at once.
   load().then(() => { if (hasCard && graphemeAt(route.g)) showCard() })
+
+  // The sheet ends when the window widens or the page has no card, so Escape never closes a card beside the page.
+  $effect(() => { if (!hasCard || !phone.current) ui.sheet = false })
 
   $effect(() => {
     applySeo(route.page, t)
