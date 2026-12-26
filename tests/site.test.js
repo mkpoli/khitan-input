@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import { COGNATE_BRANCH_KEYS, cognatePreview, DAGGER_SOURCES, fill, graphemeAt, hasBranch, inBranch, ix, jurchenForLarge, jurchenLink, largeGlyphs, largeHanzi, largeUses, matchedReading, phoneticTable, reflexHead, searchWords, smallForHanzi, smallForLarge, uncoded } from '../app/lib/data.js'
+import { COGNATE_BRANCH_KEYS, cognatePreview, DAGGER_SOURCES, fill, graphemeAt, hasBranch, inBranch, ix, jurchenForLarge, jurchenLink, largeGlyphs, largeHanzi, largeUses, matchedReading, phoneticTable, reflexHead, searchLiaoshi, searchWords, smallForHanzi, smallForLarge, uncoded } from '../app/lib/data.js'
 import { readFileSync } from 'node:fs'
 import { indexShapes, parseShapes, rankShapes, rasterize, SIZE } from '../app/lib/shape.js'
 import { blockRows, fold, parseWord, FILLER } from '../app/lib/script.js'
@@ -359,4 +359,14 @@ test('a link by code point opens the grapheme filed under a catalogue number', (
   expect(graphemeAt('C04')?.id).toBe('C04')
   expect(graphemeAt('')).toBeUndefined()
   expect(graphemeAt('U+0041')).toBeUndefined()
+})
+
+test('the 遼史 glossary is searched by its text, a variant or a scholar’s reading', () => {
+  expect(ix.liaoshi).toHaveLength(198)
+  expect(searchLiaoshi('', true)).toHaveLength(39)
+  const heads = (/** @type {string} */ q) => searchLiaoshi(q).map(e => e.h)
+  expect(heads('陶里')).toEqual(['陶里樺'])
+  expect(heads('敝穩')).toEqual(['敞穩'])
+  expect(heads('tawľaa')).toEqual(['陶里樺'])
+  expect(searchLiaoshi('敞穩')[0].id).toEqual([{ w: '敞穩', sp: '162 175 273', r: 'ci-eng-un', s: 'rona_tas2026v1', p: 138 }])
 })
