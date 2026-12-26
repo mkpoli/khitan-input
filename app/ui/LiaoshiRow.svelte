@@ -8,13 +8,14 @@
   let open = $state(false)
 
   const identifications = $derived(e.id ?? [])
-  const split = (/** @type {string | undefined} */ sp) => (sp ?? '').split('~').map(s => s.trim()).filter(Boolean)
+  /** The spellings given, `~` between alternatives, each as its written words, `/` between words. @param {string} [sp] */
+  const split = sp => (sp ?? '').split('~').map(s => s.split('/').map(w => w.trim()).filter(Boolean)).filter(s => s.length)
 
-  /** One pill per word of the entry, with the first spelling given for it and whether every scholar doubts it. */
+  /** One pill per word of the entry, with the first spelling given for it and whether the scholar shown doubts it. */
   const pills = $derived([...new Set(identifications.map((/** @type {any} */ i) => i.w))].map(word => {
     const of = identifications.filter((/** @type {any} */ i) => i.w === word)
     const best = of.find((/** @type {any} */ i) => i.sp && !i.st) ?? of.find((/** @type {any} */ i) => i.sp) ?? of[0]
-    return { word, spelling: split(best.sp)[0] ?? '', reading: best.r ?? '', uncertain: of.every((/** @type {any} */ i) => i.st === 'uncertain') }
+    return { word, spelling: split(best.sp)[0] ?? [], reading: best.r ?? '', uncertain: best.st === 'uncertain' }
   }))
 
   /** Scholars who give the same spelling for a word share one line. @type {{ word: string, sp: string, by: any[] }[]} */
@@ -34,7 +35,7 @@
     {#each pills as p (p.word)}
       <span class="pill" title={[t('liaoshi.identification'), p.word, p.reading, p.uncertain ? t('cog.uncertain') : ''].filter(Boolean).join(' · ')}>
         {#if p.word !== e.h}<span class="part" lang="zh-Hant">{p.word}</span>{/if}
-        {#if p.spelling}<Block spelling={p.spelling} size={18} />{:else}<span class="said">{p.reading || t('liaoshi.identified')}</span>{/if}
+        {#each p.spelling as sp, i (i)}<Block spelling={sp} size={18} />{:else}<span class="said">{p.reading || t('liaoshi.identified')}</span>{/each}
         {#if p.uncertain}<span class="part" role="img" aria-label={t('cog.uncertain')}>?</span>{/if}
       </span>
     {/each}
@@ -56,7 +57,7 @@
         <dt>{n ? '' : t('liaoshi.identification')}</dt>
         <dd class="identified">
           <span lang="zh-Hant">{g.word}</span>
-          {#each split(g.sp) as sp (sp)}<Block spelling={sp} size={22} />{/each}
+          {#each split(g.sp) as words, k (k)}{#if k}<span class="part">~</span>{/if}{#each words as sp, j (j)}<Block spelling={sp} size={22} />{/each}{/each}
           <span class="by">
             {#each g.by as i, k (k)}
               <span>{#if i.r}<span class="said">{i.r}</span> {/if}{#if i.st}<span class="uncertain">{t('cog.uncertain')}</span> {/if}<span class="ui-hint">({t(`scholar.${i.s}`)}, p.{i.p})</span></span>

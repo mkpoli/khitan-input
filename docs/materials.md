@@ -127,6 +127,6 @@ Jurchen Small Script; `character.jurchen_tentative` carries that. Noto Serif Khi
 
 - `entries.tsv`: the text of the early Ming print as it stands, with its section and leaf. Misprints stay (王獄官 for 主獄官, 士他協切 for 上他協切).
 - `variants.tsv`: readings of the 1606 print that differ. Differences of graphic form only (离/離, 盖/蓋) are left out. Two readings that are hard to make out are marked `uncertain`.
-- `identifications.tsv`: a scholar's identification of a word in the entry (`part`) with a small-script word. `reading` is as printed in the source. `spelling` is empty where the source prints graphs without numbers and its values allow more than one graph. A title that occurs in several entries is recorded once, at the entry that explains it.
+- `identifications.tsv`: a scholar's identification of a word in the entry (`part`) with a small-script word. `reading` is as printed in the source. In `spelling`, `~` stands between alternatives and `/` between the words of a phrase; it is empty where the source prints graphs without numbers and its values allow more than one graph, and for 清格爾泰 et al. (1985), whose graphs were available only as images. A title that occurs in several entries is recorded once, at the entry that explains it.
 
 An entry without an identification has none in the works read so far: Kane (2009), Otake (2015c, 2020), Róna-Tas (2026) and 清格爾泰 et al. (1985).

@@ -69,7 +69,7 @@ class Database(unittest.TestCase):
         graphemes = {r[0] for r in self.db.execute("SELECT id FROM grapheme")}
         for n, part, spelling in self.db.execute("SELECT n, part, spelling FROM liaoshi_identification"):
             self.assertIn(part, entries[n]["head"] + entries[n]["gloss"])
-            for grapheme in (spelling or "").replace("~", " ").split():
+            for grapheme in (spelling or "").replace("~", " ").replace("/", " ").split():
                 self.assertIn(grapheme, graphemes, part)
 
     def test_loan_spelling_keeps_its_hanzi(self):

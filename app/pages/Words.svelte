@@ -51,7 +51,7 @@
   {:else if !hits.length && !entries.length}<p class="ui-empty">{t('find.none')}</p>
   {:else}
     {#if entries.length}<ul class="list">{#each entries.slice(0, limit) as e (e.n)}<LiaoshiRow {e} label={!kind} />{/each}</ul>{/if}
-    <ul class="list">{#each hits.slice(0, limit) as w, i (`${w.k}${w.f}${i}`)}<WordRow {w} branch={kind === 'cognate' ? branch : ''} />{/each}</ul>
+    {#if hits.length}<ul class="list">{#each hits.slice(0, limit) as w, i (`${w.k}${w.f}${i}`)}<WordRow {w} branch={kind === 'cognate' ? branch : ''} />{/each}</ul>{/if}
     {#if Math.max(hits.length, entries.length) > limit}<button class="ui-button" type="button" onclick={() => { limit += 200 }}>{t('common.more')}</button>{/if}
   {/if}
 </div>
