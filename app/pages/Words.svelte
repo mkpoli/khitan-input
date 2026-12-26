@@ -1,19 +1,22 @@
 <script>
-  // Attested words: cognates, Chinese loans, rhyme words and forms cited in the running text.
+  // Attested words: cognates, Chinese loans, rhyme words and forms cited in the running text, and the glossary of the 遼史.
   import { db } from '../lib/db.svelte.js'
-  import { WORD_BRANCH_KEYS, searchWords } from '../lib/data.js'
+  import { WORD_BRANCH_KEYS, searchLiaoshi, searchWords } from '../lib/data.js'
   import { route, setQuery } from '../lib/route.svelte.js'
   import { autofocus } from '../lib/ui.svelte.js'
   import { t } from '../lib/i18n.svelte.js'
+  import LiaoshiRow from '../ui/LiaoshiRow.svelte'
   import WordRow from '../ui/WordRow.svelte'
 
   let query = $state(route.q)
   let kind = $state('')
   let branch = $state('')
+  let identified = $state(false)
   let limit = $state(100)
   const ready = $derived(db.status === 'ready')
   const hits = $derived(ready ? searchWords(query, kind, kind === 'cognate' ? branch : '') : [])
-  $effect(() => { void query; void kind; void branch; limit = 100 })
+  const entries = $derived(ready && (kind === 'liaoshi' || (!kind && query.trim())) ? searchLiaoshi(query, kind === 'liaoshi' && identified) : [])
+  $effect(() => { void query; void kind; void branch; void identified; limit = 100 })
 </script>
 
 <div class="ui-page" data-width="wide">
@@ -25,10 +28,10 @@
     aria-label={t('words.label')} placeholder={t('words.placeholder')}
     oninput={(/** @type {Event & { currentTarget: HTMLInputElement }} */ event) => { query = event.currentTarget.value; setQuery(query) }} use:autofocus />
   <div class="tools">
-    {#each ['', 'paired', 'cognate', 'loan', 'rhyme', 'form'] as key (key)}
+    {#each ['', 'paired', 'cognate', 'loan', 'rhyme', 'form', 'liaoshi'] as key (key)}
       <button type="button" class="ui-chip" aria-pressed={kind === key} onclick={() => { kind = key; if (key !== 'cognate') branch = '' }}>{t(key === 'paired' ? 'words.paired' : key ? `kind.${key}` : 'graphemes.all')}</button>
     {/each}
-    <span class="ui-count">{hits.length}</span>
+    <span class="ui-count">{hits.length + entries.length}</span>
   </div>
   {#if kind === 'cognate'}
     <div class="tools branches" role="group" aria-label={t('cog.branch.wordsLabel')}>
@@ -37,11 +40,19 @@
       {/each}
     </div>
   {/if}
+  {#if kind === 'liaoshi'}
+    <div class="tools branches" role="group" aria-label={t('liaoshi.identification')}>
+      {#each [false, true] as only (only)}
+        <button type="button" class="ui-chip" aria-pressed={identified === only} onclick={() => { identified = only }}>{t(only ? 'liaoshi.identified' : 'graphemes.all')}</button>
+      {/each}
+    </div>
+  {/if}
   {#if !ready}<p class="ui-empty">{t('common.loading')}</p>
-  {:else if !hits.length}<p class="ui-empty">{t('find.none')}</p>
+  {:else if !hits.length && !entries.length}<p class="ui-empty">{t('find.none')}</p>
   {:else}
-    <ul class="list">{#each hits.slice(0, limit) as w, i (`${w.k}${w.f}${i}`)}<WordRow {w} branch={kind === 'cognate' ? branch : ''} />{/each}</ul>
-    {#if hits.length > limit}<button class="ui-button" type="button" onclick={() => { limit += 200 }}>{t('common.more')}</button>{/if}
+    {#if entries.length}<ul class="list">{#each entries.slice(0, limit) as e (e.n)}<LiaoshiRow {e} label={!kind} />{/each}</ul>{/if}
+    {#if hits.length}<ul class="list">{#each hits.slice(0, limit) as w, i (`${w.k}${w.f}${i}`)}<WordRow {w} branch={kind === 'cognate' ? branch : ''} />{/each}</ul>{/if}
+    {#if Math.max(hits.length, entries.length) > limit}<button class="ui-button" type="button" onclick={() => { limit += 200 }}>{t('common.more')}</button>{/if}
   {/if}
 </div>
 
@@ -49,5 +60,5 @@
   .tools{display:flex;flex-wrap:wrap;align-items:center;gap:var(--ui-space-2xs)}
   .branches{margin-top:calc(var(--ui-space-2xs) * -1)}
   .ui-chip[aria-pressed='true']{background:var(--ui-color-accent-soft);color:var(--ui-color-accent-ink);border-color:var(--ui-color-accent)}
-  .list{display:grid;margin:0;padding:0;list-style:none}
+  .list{display:grid;grid-template-columns:minmax(0,1fr);margin:0;padding:0;list-style:none}
 </style>
