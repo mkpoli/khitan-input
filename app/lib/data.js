@@ -7,6 +7,7 @@ export const ix = {
   /** @type {Map<string, any>} */ byChar: new Map(),
   /** @type {any[]} */ words: [],
   /** @type {any[]} */ liaoshi: [],
+  /** @type {any[]} */ turkic: [],
   /** @type {any[]} */ examples: [],
   /** @type {any[]} */ documents: [],
   /** @type {any[]} */ inscriptions: [],
@@ -52,7 +53,7 @@ export function fill(data) {
   ix.wordsByHanzi.clear()
   ix.source.clear()
   ix.readings = []
-  Object.assign(ix, { graphemes: data.graphemes, words: data.words, liaoshi: data.liaoshi ?? [], examples: data.examples, documents: data.documents, inscriptions: data.inscriptions, sources: data.sources, large: data.large, jurchenLinks: data.jurchen ?? [] })
+  Object.assign(ix, { graphemes: data.graphemes, words: data.words, liaoshi: data.liaoshi ?? [], turkic: data.turkic ?? [], examples: data.examples, documents: data.documents, inscriptions: data.inscriptions, sources: data.sources, large: data.large, jurchenLinks: data.jurchen ?? [] })
   /** @type {Map<string, { pua: string, khitan: string, khitanReading: string, j: string, jurchen: string, reading: string, gloss: string, lw: number | null, items: { rel: string, g: string, w: string }[] }>} */
   const jurchenMap = new Map()
   for (const row of ix.jurchenLinks) {
@@ -116,6 +117,28 @@ export function fill(data) {
     const readings = (e.id ?? []).flatMap((/** @type {any} */ i) => [i.w, i.r, i.r && fold(i.r)])
     e.search = [e.h, e.nt, e.g, ...(e.vr ?? []).map((/** @type {any} */ v) => v.b), ...readings].filter(Boolean).join(' ').toLowerCase()
   }
+  ix.turkic.sort((a, b) => TURKIC_PARTS.indexOf(a.k) - TURKIC_PARTS.indexOf(b.k) || a.n - b.n)
+  for (const w of ix.turkic) {
+    const cited = w.by.flatMap((/** @type {any} */ c) => [c.t])
+    const forms = (w.fm ?? []).map((/** @type {any} */ f) => f.f)
+    w.search = [w.f, w.f && fold(w.f), w.h, w.t, fold(w.t), ...w.g, ...cited, ...forms, ...forms.map(fold)].filter(Boolean).join(' ').toLowerCase()
+  }
+}
+
+/** The parts of the list of words connected with Turkic, in the order shown. */
+export const TURKIC_PARTS = ['borrowing', 'title', 'name', 'uncertain', 'compared']
+
+/** Words a scholar connects with Turkic. @param {string} query @param {string} [part] one of TURKIC_PARTS */
+export function searchTurkic(query, part = '') {
+  const q = query.trim().toLowerCase()
+  const folded = fold(q)
+  return ix.turkic.filter(w => (!part || w.k === part) && (!q || w.search.includes(q) || (folded && w.search.includes(folded))))
+}
+
+/** Whether the scholars quoted for a word disagree on where it comes from. @param {any} w */
+export function turkicDisputed(w) {
+  const views = w.by.map((/** @type {any} */ c) => c.v)
+  return views.some((/** @type {string} */ v) => ['open', 'other', 'rejected'].includes(v)) && views.some((/** @type {string} */ v) => ['turkic', 'uyghur', 'oguric', 'through'].includes(v))
 }
 
 /** Entries of the 遼史 glossary holding the query. @param {string} query @param {boolean} [identified] only those a scholar identifies with a small-script word */
