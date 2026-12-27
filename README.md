@@ -14,7 +14,7 @@ Grapheme values follow 大竹昌巳 (2020, 2025). Other scholars' values sit bes
 - **Draw**: a drawing pad ranked by shape against Noto Serif Khitan Small Script, or against
   BabelStone's large-script glyphs.
 - **Reading**: an input method over readings, with phonetic letters or plain ones.
-- **Words** and **Sentences**: attested words with their evidence, and interlinear sentences.
+- **Words** and **Sentences**: attested words with their evidence, the glossary of the 遼史, and interlinear sentences.
 - **Blocks**: the text being written, set as blocks in columns running right to left.
 - **Large script**: reconstructions on BabelStone's Private Use code points.
 - **Jurchen**: nine characters a cited figure sets beside a Khitan large-script form, drawn from

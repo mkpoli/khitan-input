@@ -56,6 +56,22 @@ class Database(unittest.TestCase):
     def test_rhyme_scans_stay_in_their_document(self):
         self.assertEqual(self.one("SELECT reading FROM rhyme WHERE document='B.CAL' AND verse='2'"), "tuu")
 
+    def test_liaoshi_glossary_keeps_text_and_identifications_apart(self):
+        self.assertEqual(self.one("SELECT count(*) FROM liaoshi_entry"), 198)
+        self.assertEqual(self.one("SELECT count(DISTINCT n) FROM liaoshi_identification"), 39)
+        self.assertEqual(self.one("SELECT count(*) FROM (SELECT n FROM liaoshi_identification GROUP BY n HAVING count(status)=count(*))"), 4)
+        self.assertEqual(self.one("SELECT gloss FROM liaoshi_entry WHERE head='敞穩'"), "諸帳下官亦作常袞盖字音相近也")
+        for (source,) in self.db.execute("SELECT DISTINCT source FROM liaoshi_identification"):
+            self.assertEqual(self.one("SELECT count(*) FROM source WHERE id=?", source), 1, source)
+        entries = {n: dict(section=s, head=h, note=t or "", gloss=g) for n, s, h, t, g in self.db.execute("SELECT n, section, head, note, gloss FROM liaoshi_entry")}
+        for n, field, ming in self.db.execute("SELECT n, field, ming FROM liaoshi_variant"):
+            self.assertIn(ming, entries[n][field])
+        graphemes = {r[0] for r in self.db.execute("SELECT id FROM grapheme")}
+        for n, part, spelling in self.db.execute("SELECT n, part, spelling FROM liaoshi_identification"):
+            self.assertIn(part, entries[n]["head"] + entries[n]["gloss"])
+            for grapheme in (spelling or "").replace("~", " ").replace("/", " ").split():
+                self.assertIn(grapheme, graphemes, part)
+
     def test_loan_spelling_keeps_its_hanzi(self):
         self.assertEqual(self.one("SELECT transliteration FROM loan_spelling WHERE hanzi='檀'"), "taan")
 

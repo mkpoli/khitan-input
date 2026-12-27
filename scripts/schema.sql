@@ -53,6 +53,12 @@ CREATE TABLE cognate (n INTEGER PRIMARY KEY, form TEXT, spelling TEXT, text TEXT
 CREATE TABLE cognate_reflex (n INTEGER NOT NULL REFERENCES cognate, language TEXT NOT NULL, text TEXT NOT NULL, source TEXT NOT NULL REFERENCES source, page INTEGER, status TEXT);
 -- A lemma of the Historical Corpus of the Mongolic Languages that matches a comparandum. Counts are those shown on source.retrieved.
 CREATE TABLE corpus_lemma (n INTEGER NOT NULL REFERENCES cognate, lemma TEXT NOT NULL, pos TEXT, occurrences INTEGER NOT NULL, texts INTEGER NOT NULL, url TEXT NOT NULL, source TEXT NOT NULL REFERENCES source, PRIMARY KEY (n, lemma, pos));
+-- The glossary of the 遼史 (卷116), as printed in the early Ming edition; leaf_1606 is the same entry in the 1606 print.
+CREATE TABLE liaoshi_entry (n INTEGER PRIMARY KEY, section TEXT NOT NULL, leaf_ming TEXT NOT NULL, leaf_1606 TEXT NOT NULL, head TEXT NOT NULL, note TEXT, gloss TEXT NOT NULL);
+CREATE TABLE liaoshi_variant (n INTEGER NOT NULL REFERENCES liaoshi_entry, field TEXT NOT NULL,  -- section | head | note | gloss
+  ming TEXT NOT NULL, print_1606 TEXT NOT NULL, status TEXT);
+-- A scholar's identification of a word in the entry (part) with a small-script word. status 'uncertain' is the scholar's own doubt.
+CREATE TABLE liaoshi_identification (n INTEGER NOT NULL REFERENCES liaoshi_entry, part TEXT NOT NULL, spelling TEXT, reading TEXT, source TEXT NOT NULL REFERENCES source, page INTEGER NOT NULL, status TEXT);
 CREATE TABLE loan_spelling (id INTEGER PRIMARY KEY, section TEXT, hanzi TEXT, spelling TEXT, text TEXT, transliteration TEXT, page INTEGER);
 CREATE TABLE loan_use (spelling_id INTEGER NOT NULL REFERENCES loan_spelling, use TEXT NOT NULL);
 CREATE TABLE bibliography (section TEXT, entry TEXT NOT NULL, page INTEGER);

@@ -114,8 +114,14 @@ def main():
     large_cog = defaultdict(list)
     for r in rows(db, "SELECT * FROM large_cognate"):
         large_cog[r["liu_wang_no"]].append(compact({"l": r["language"], "t": r["text"], "s": r["source"], "p": r["page"], "st": r["status"], "nt": r["note"]}))
+    variants, identified = defaultdict(list), defaultdict(list)
+    for r in rows(db, "SELECT * FROM liaoshi_variant ORDER BY rowid"):
+        variants[r["n"]].append(compact({"f": r["field"], "a": r["ming"], "b": r["print_1606"], "st": r["status"]}))
+    for r in rows(db, "SELECT * FROM liaoshi_identification ORDER BY rowid"):
+        identified[r["n"]].append(compact({"w": r["part"], "sp": r["spelling"], "r": r["reading"], "s": r["source"], "p": r["page"], "st": r["status"]}))
+    liaoshi = [compact({"n": r["n"], "sec": r["section"], "a": r["leaf_ming"], "b": r["leaf_1606"], "h": r["head"], "nt": r["note"], "g": r["gloss"], "vr": variants[r["n"]], "id": identified[r["n"]]}) for r in rows(db, "SELECT * FROM liaoshi_entry ORDER BY n")]
     data = {
-        "graphemes": graphemes, "words": words, "examples": examples, "documents": documents, "inscriptions": inscriptions,
+        "graphemes": graphemes, "words": words, "liaoshi": liaoshi, "examples": examples, "documents": documents, "inscriptions": inscriptions,
         "sources": [compact({"id": s["id"], "c": s["citation"], "u": s["url"], "t": s["terms"], "n": s["note"]}) for s in rows(db, "SELECT * FROM source")],
         "large": [compact({"n": r["number"], "pua": r["babelstone_pua"], "r": r["reconstruction"], "c": r["chinese_transcription"], "m": r["meaning"], "cg": large_cog.get(r["number"])}) for r in rows(db, "SELECT * FROM large_reading")],
         "jurchen": [compact({"j": r["jurchen_unicode"], "jr": r["jurchen_reading"], "pua": r["khitan_pua"], "kr": r["khitan_reading"], "lw": r["liu_wang_no"], "rel": r["relation"], "g": r["gloss"], "w": r["work"]}) for r in rows(db, "SELECT * FROM jurchen_link")],

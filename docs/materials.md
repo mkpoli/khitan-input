@@ -25,6 +25,9 @@ Citations and terms are in `data/sources.tsv`.
 | Gruntov (ed.) (2024–), [Historical Corpus of the Mongolic Languages](https://mongoliancorpus.org/) | occurrences and number of texts for the Written Mongolian or Middle Mongolian comparandum, read from the site's lexicon and linked to its lemma page | copyright İlya Gruntov; no reuse licence stated, so glosses and texts are not copied |
 | Kane (2009), *The Kitan Language and Script*, pp. 63–129; Janhunen (2003), "Para-Mongolic", p. 399; Kane and Miyake (2024), "Jurchen", p. 99 | Jurchen words compared with Khitan words, in `data/cognates/jurchen_comparisons.tsv`; the numerals, and 'time' as Kane and Miyake give it, are marked uncertain because those sources leave the Khitan origin open; Kane (2009: 122) has no doubt about 'time' | published books; single forms cited |
 | Róna-Tas (2026), [vol. 2](https://konfuciuszintezet.hu/downloads/monographs/Rona-Tas_Gaoshi_VOL-2.pdf) 19.1, the Höhhot list revised | values and CWJ (2017) numbers for 452 graphemes, 444 with a code point | free download; no licence stated |
+| Róna-Tas (2026), [vol. 1](https://konfuciuszintezet.hu/downloads/monographs/Rona-Tas_Gaoshi_VOL-1.pdf) 4.4, and vol. 2 18.1.2 | small-script spellings for words the 遼史 gives in Chinese transcription, in `data/liaoshi_glossary/identifications.tsv` | free download; no licence stated |
+| 『遼史』卷116 國語解: early Ming print, National Library of China 03821, [vol. 24](https://commons.wikimedia.org/wiki/File:NLC892-411999008909-219265_%E9%81%BC%E5%8F%B2_%E7%AC%AC24%E5%86%8A.pdf); 1606 print of the 北京國子監, National Archives of Japan 281-0027, [vol. 12](https://commons.wikimedia.org/wiki/File:NAJDA-281-0027_%E9%81%BC%E5%8F%B212.pdf) | 198 entries, transcribed by eye from the first print and compared with the second, in `data/liaoshi_glossary/` | public domain |
+| 清格爾泰 et al. (1985), 『契丹小字研究』, pp. 110–118 | identifications of glossary words with small-script words | publisher's copyright |
 | [Liu and Wang 2004 list](https://babelstone.co.uk/Khitan/LiuWang2004.html), transcribed by West | 189 large-script reconstructions | none stated |
 | [BabelStone Khitan Large Glyphs](https://www.babelstone.co.uk/Fonts/KhitanLarge.html) v1.012, 2023 | the face of the Large script page and the large-script drawing search; 1,469 Private Use glyphs, unordered and experimental | redistributable, not for sale alone |
 | Kiyose Gizaburō Norifu 清瀬義三郎則府, 「女真文字」, [地球ことば村](https://www.chikyukotobamura.org/muse/wr_easia_9.html), updated 2022-06-18 | the nine Jurchen characters with a Khitan large-script form, and the four directions written with a stem and a suffix | cited |
@@ -117,3 +120,13 @@ Jurchen Small Script; `character.jurchen_tentative` carries that. Noto Serif Khi
 - A transcribed corpus. No full inscription text in Unicode was found; the database has cited forms and 13 sentences.
 - A large-script catalogue with source references. West and Zaytsev hold an unpublished spreadsheet of N4631, according to N5323.
 - Input codes for the small script from an open source.
+
+## The glossary of the 遼史
+
+`data/liaoshi_glossary/` keeps three things apart.
+
+- `entries.tsv`: the text of the early Ming print as it stands, with its section and leaf. Misprints stay (王獄官 for 主獄官, 士他協切 for 上他協切).
+- `variants.tsv`: readings of the 1606 print that differ. Differences of graphic form only (离/離, 盖/蓋) are left out. Two readings that are hard to make out are marked `uncertain`.
+- `identifications.tsv`: a scholar's identification of a word in the entry (`part`) with a small-script word. `reading` is as printed in the source. In `spelling`, `~` stands between alternatives and `/` between the words of a phrase; it is empty where the source prints graphs without numbers and its values allow more than one graph, and for 清格爾泰 et al. (1985), whose graphs were available only as images. A title that occurs in several entries is recorded once, at the entry that explains it.
+
+An entry without an identification has none in the works read so far: Kane (2009), Otake (2015c, 2020), Róna-Tas (2026) and 清格爾泰 et al. (1985).

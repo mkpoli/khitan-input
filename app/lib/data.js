@@ -6,6 +6,7 @@ export const ix = {
   /** @type {Map<string, any>} */ byId: new Map(),
   /** @type {Map<string, any>} */ byChar: new Map(),
   /** @type {any[]} */ words: [],
+  /** @type {any[]} */ liaoshi: [],
   /** @type {any[]} */ examples: [],
   /** @type {any[]} */ documents: [],
   /** @type {any[]} */ inscriptions: [],
@@ -51,7 +52,7 @@ export function fill(data) {
   ix.wordsByHanzi.clear()
   ix.source.clear()
   ix.readings = []
-  Object.assign(ix, { graphemes: data.graphemes, words: data.words, examples: data.examples, documents: data.documents, inscriptions: data.inscriptions, sources: data.sources, large: data.large, jurchenLinks: data.jurchen ?? [] })
+  Object.assign(ix, { graphemes: data.graphemes, words: data.words, liaoshi: data.liaoshi ?? [], examples: data.examples, documents: data.documents, inscriptions: data.inscriptions, sources: data.sources, large: data.large, jurchenLinks: data.jurchen ?? [] })
   /** @type {Map<string, { pua: string, khitan: string, khitanReading: string, j: string, jurchen: string, reading: string, gloss: string, lw: number | null, items: { rel: string, g: string, w: string }[] }>} */
   const jurchenMap = new Map()
   for (const row of ix.jurchenLinks) {
@@ -111,6 +112,17 @@ export function fill(data) {
     const reflexTerms = (w.rf ?? []).flatMap((/** @type {any[]} */ r) => [r[0], r[1], r[1] && fold(r[1])])
     w.search = [w.f, w.f && fold(w.f), w.g, w.h, w.sg, ...largeTerms, ...reflexTerms].filter(Boolean).join(' ').toLowerCase()
   }
+  for (const e of ix.liaoshi) {
+    const readings = (e.id ?? []).flatMap((/** @type {any} */ i) => [i.w, i.r, i.r && fold(i.r)])
+    e.search = [e.h, e.nt, e.g, ...(e.vr ?? []).map((/** @type {any} */ v) => v.b), ...readings].filter(Boolean).join(' ').toLowerCase()
+  }
+}
+
+/** Entries of the 遼史 glossary holding the query. @param {string} query @param {boolean} [identified] only those a scholar identifies with a small-script word */
+export function searchLiaoshi(query, identified = false) {
+  const q = query.trim().toLowerCase()
+  const folded = fold(q)
+  return ix.liaoshi.filter(e => (!identified || e.id?.length) && (!q || e.search.includes(q) || (folded && e.search.includes(folded))))
 }
 
 /** Graphemes whose reading matches, best first. @param {string} query */

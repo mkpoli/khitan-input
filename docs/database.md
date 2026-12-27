@@ -70,6 +70,8 @@ His values keep their printed marks: a lowered digit separates homophones (`jur�
 | `rhyme` | 795 | rhyme words by document, line, stanza and verse |
 | `cognate`, `cognate_reflex` | 178, 1496 | Khitan words with Mongolic, Jurchen and other comparanda |
 | `corpus_lemma` | 139 | lemmas of the Historical Corpus of the Mongolic Languages that match a Mongolic comparandum, with occurrences and number of texts on 2026-12-25; `pos` is the corpus's own automatic label and is wrong for some lemmas (*bide* 'we' is a noun there) |
+| `liaoshi_entry`, `liaoshi_variant` | 198, 54 | the glossary of the 遼史 (卷116, 國語解) as printed in the early Ming edition, with leaf numbers, and the readings of the 1606 print that differ |
+| `liaoshi_identification` | 81 | words of 39 glossary entries that a scholar identifies with a small-script word, with the printed reading and page; `status` is `uncertain` where the scholar doubts it, and 4 entries have only such rows |
 | `loan_spelling`, `loan_use` | 702, 1490 | Chinese words in the small script, by rhyme group |
 | `form` | 1178 | spellings with transcription, harvested from running text, by `source` |
 | `example`, `example_line`, `example_word` | 13, 36, 249 | interlinear sentences from Otake (2018), with citation; glosses by line because one gloss can cover two written words |
