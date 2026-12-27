@@ -62,8 +62,7 @@ otake2018	339 235	iir		9
 otake2018	208	luu		9
 otake2018	334 019 345	gëwŋgʷ		9
 otake2018	295 123	par		9
-otake2018	178	mɵɵ		9
-otake2018	295 123	mɵɵd		9
+otake2018	021 247	mɵɵd		9
 otake2018	279 354	poo-z		9
 otake2018	279 016	poo-d		9
 otake2018	104 099 151	ǰadaγ		12
@@ -80,7 +79,6 @@ otake2018	021 341	mɵɵr		13
 otake2018	021 162	mɵɵǰ		13
 otake2018	287 123	γaar		13
 otake2018	287 C04	γaaǰ		13
-otake2018	021 247	mɵɵd		13
 otake2018	287 099	γaad		13
 otake2018	340 244 349 356	kezeğeľ		13
 otake2018	017 255	dooľ		13
@@ -235,7 +233,8 @@ otake2016	295 224 282	pülügʷ		70
 otake2016	295 366 172	pulugʷ		70
 otake2016	081	sayr		71
 otake2016	x279aac	xʊʊdʊγʷ		72
-otake2016	x279aac 236	dɵɵr		72
+otake2016	368	dɵɵr		72
+otake2016	x279aac 236	xʊʊdʊγ-ʊd		72
 otake2016	028 335	šää		72
 otake2016	028 274	šäğ		72
 otake2016	x3208b5 189 290	modaaňň		72
@@ -244,7 +243,8 @@ otake2016	063	ör		74
 otake2016	076	or		74
 otake2016	162 084 168	čäräγ		75
 otake2016	162 084 151	čäraγ		75
-otake2016	133 235	xärüü		76
+otake2016	321 289	xärüü		76
+otake2016	133 235	mir		76
 otake2016	244 362 118	säwγʷ		76
 otake2016	244 362 246	säwγʷ		76
 otake2016	244 161 246	sawγʷ		76
@@ -253,13 +253,13 @@ otake2016	261 362 246	läwγʷ		76
 otake2016	x37dde5	sʊ̈ʊ̈		76
 otake2016	xa184ce	sʊʊ		76
 otake2016	321 131	xäruu		76
-otake2016	321 289	xärüü		76
 otake2016	047 131	xaruu		76
-otake2016	339 235	č̠äwγʊy		76
-otake2016	339 235	ǰäwγʊy		76
-otake2016	020 327 084 131	mää		77
-otake2016	020 327 084 289	mää		77
+otake2016	162 362 118 262	č̠äwγʊy		76
+otake2016	339 235	iir		76
+otake2016	x70c2a6 362 246 262	ǰäwγʊy		76
 otake2016	373	mää		77
+otake2016	020 327 084 131	yëëruu		77
+otake2016	020 327 084 289	yëërüü		77
 otake2016	151 076	γor		78
 otake2016	334 097	gur		78
 otake2016	334 131	guu		78
@@ -298,7 +298,8 @@ otake2016	162 299	č		82
 otake2016	162 335 299	čää		82
 otake2016	063 335 023	örääd		82
 otake2016	244 059	suň		83
-otake2016	244 059 x276d78	ňum		83
+otake2016	026	ňum		83
+otake2016	244 059 x276d78	suň-end		83
 otake2016	063 335 023 339	č		83
 otake2016	375 203 222	čaardeň		83
 otake2016	076 189 099 222	oraadeň		83
@@ -306,9 +307,8 @@ otake2016	131 236	uud		83
 otake2016	131 xb5843b	uun		83
 otake2016	289 050	üüd		83
 otake2016	131 236 222	uudeň		83
-otake2016	122 254	uudeň		84
+otake2016	122 254	ayd		84
 otake2016	162 362 118 097	č̠äwγʊr		85
-otake2016	162 362 118 262	č̠äwγʊy		85
 otake2016	162 362 118 041	č̠äwγʊs		85
 otake2016	015 246 097	ǰawγʊr		85
 otake2016	015 246 262	ǰawγʊy		85

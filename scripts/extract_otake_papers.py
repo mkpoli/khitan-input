@@ -113,7 +113,13 @@ def reference(directory: str, marker: str) -> str:
 
 
 def pairs(text: str) -> list[tuple[str, str]]:
-    return re.findall(rf"((?:⟦[^⟧]+⟧)+)-?\s*({WORD})", text)
+    """Each Khitan word with its transcription; a phrase of n words is followed by n transcriptions, in order."""
+    found = []
+    for m in re.finditer(rf"((?:⟦[^⟧]+⟧)+(?:\s+(?:⟦[^⟧]+⟧)+)*)-?\s*({WORD}(?:\s+{WORD})*)", text):
+        khitan, latin = m[1].split(), m[2].split()
+        # A run longer than its transcription is not one phrase; only its last word stands beside the text.
+        found += zip(khitan, latin) if len(khitan) <= len(latin) else [(khitan[-1], latin[0])]
+    return found
 
 
 def grid_2018(paper: Paper) -> list[list]:
