@@ -32,7 +32,7 @@
     oninput={(/** @type {Event & { currentTarget: HTMLInputElement }} */ event) => { query = event.currentTarget.value; setQuery(query) }} use:autofocus />
   <div class="tools">
     {#each ['', 'paired', 'cognate', 'loan', 'rhyme', 'form', 'liaoshi', 'turkic'] as key (key)}
-      <button type="button" class="ui-chip" aria-pressed={kind === key} onclick={() => { kind = key; if (key !== 'cognate') branch = '' }}>{t(key === 'paired' ? 'words.paired' : key ? `kind.${key}` : 'graphemes.all')}</button>
+      <button type="button" class="ui-chip" aria-pressed={kind === key} onclick={() => { kind = key; if (key !== 'cognate') branch = ''; if (key !== 'turkic') part = '' }}>{t(key === 'paired' ? 'words.paired' : key ? `kind.${key}` : 'graphemes.all')}</button>
     {/each}
     <span class="ui-count">{hits.length + entries.length + turkic.length}</span>
   </div>
@@ -63,7 +63,7 @@
     {#if entries.length}<ul class="list">{#each entries.slice(0, limit) as e (e.n)}<LiaoshiRow {e} label={!kind} />{/each}</ul>{/if}
     {#if turkic.length}<ul class="list">{#each turkic.slice(0, limit) as w (w.n)}<TurkicRow {w} label={kind !== 'turkic' || !part} />{/each}</ul>{/if}
     {#if hits.length}<ul class="list">{#each hits.slice(0, limit) as w, i (`${w.k}${w.f}${i}`)}<WordRow {w} branch={kind === 'cognate' ? branch : ''} />{/each}</ul>{/if}
-    {#if Math.max(hits.length, entries.length) > limit}<button class="ui-button" type="button" onclick={() => { limit += 200 }}>{t('common.more')}</button>{/if}
+    {#if Math.max(hits.length, entries.length, turkic.length) > limit}<button class="ui-button" type="button" onclick={() => { limit += 200 }}>{t('common.more')}</button>{/if}
   {/if}
 </div>
 

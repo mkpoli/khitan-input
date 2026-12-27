@@ -130,6 +130,8 @@
  "turkic.view.shared": "shared with Turkic",
  "turkic.view.open": "direction or origin left open",
  "turkic.view.other": "another origin",
+ "turkic.view.opposite": "opposite direction",
+ "turkic.view.reread": "read differently",
  "turkic.view.rejected": "Turkic origin rejected",
  "turkic.view.withdrawn": "withdrawn by its author",
  "turkic.certainty.stated": "stated",

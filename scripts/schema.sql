@@ -62,7 +62,7 @@ CREATE TABLE liaoshi_identification (n INTEGER NOT NULL REFERENCES liaoshi_entry
 -- Khitan words that a scholar connects with Turkic, and what each scholar says. turkic is the form the scholars cite.
 CREATE TABLE turkic_word (n INTEGER PRIMARY KEY, part TEXT NOT NULL,  -- title | borrowing | name | uncertain | compared
   form TEXT, spelling TEXT, hanzi TEXT, turkic TEXT NOT NULL, gloss TEXT NOT NULL, gloss_zh_hant TEXT NOT NULL, gloss_zh_hans TEXT NOT NULL, gloss_ja TEXT NOT NULL, gloss_ko TEXT NOT NULL);
--- relation: turkic | uyghur | oguric | through | compared | shared | open | other | rejected | withdrawn; certainty: stated | probable | possible | doubtful
+-- relation: turkic | uyghur | oguric | through | compared | shared | open | other | opposite | reread | rejected | withdrawn; certainty: stated | probable | possible | doubtful
 CREATE TABLE turkic_claim (n INTEGER NOT NULL REFERENCES turkic_word, source TEXT NOT NULL REFERENCES source, page TEXT NOT NULL, relation TEXT NOT NULL, certainty TEXT, cited TEXT, after TEXT, note TEXT);
 -- The same Turkic word in other Turkic languages. These rows say nothing about Khitan. ref is the source's own cognate set or entry, revision the version read.
 CREATE TABLE turkic_form (n INTEGER NOT NULL REFERENCES turkic_word, language TEXT NOT NULL, form TEXT NOT NULL, gloss TEXT, note TEXT, source TEXT NOT NULL REFERENCES source, ref TEXT NOT NULL, revision TEXT);

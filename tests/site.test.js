@@ -374,4 +374,6 @@ test('words connected with Turkic are found by either side, and borrowings come 
   expect(heads('таушан')).toEqual(['陶里'])
   expect(turkicDisputed(searchTurkic('夷離堇')[0])).toBe(false)
   expect(turkicDisputed(searchTurkic('詳穩')[0])).toBe(true)
+  expect(ix.turkic.filter(w => w.f === 'us-g' || w.f === 'kuuz').map(turkicDisputed)).toEqual([true, false])
+  expect(heads('tavil')).toEqual(['陶里'])
 })

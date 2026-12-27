@@ -119,7 +119,7 @@ export function fill(data) {
   }
   ix.turkic.sort((a, b) => TURKIC_PARTS.indexOf(a.k) - TURKIC_PARTS.indexOf(b.k) || a.n - b.n)
   for (const w of ix.turkic) {
-    const cited = w.by.flatMap((/** @type {any} */ c) => [c.t])
+    const cited = w.by.flatMap((/** @type {any} */ c) => c.t ? [c.t, fold(c.t)] : [])
     const forms = (w.fm ?? []).map((/** @type {any} */ f) => f.f)
     w.search = [w.f, w.f && fold(w.f), w.h, w.t, fold(w.t), ...w.g, ...cited, ...forms, ...forms.map(fold)].filter(Boolean).join(' ').toLowerCase()
   }
@@ -137,8 +137,11 @@ export function searchTurkic(query, part = '') {
 
 /** Whether the scholars quoted for a word disagree on where it comes from. @param {any} w */
 export function turkicDisputed(w) {
-  const views = w.by.map((/** @type {any} */ c) => c.v)
-  return views.some((/** @type {string} */ v) => ['open', 'other', 'rejected'].includes(v)) && views.some((/** @type {string} */ v) => ['turkic', 'uyghur', 'oguric', 'through'].includes(v))
+  /** The work a statement follows, or else its author, so that an author's later doubt is not a dispute. @param {any} c */
+  const author = c => c.af ?? c.s.replace(/\d.*$/, '')
+  const doubts = w.by.filter((/** @type {any} */ c) => ['open', 'other', 'opposite', 'shared', 'reread', 'rejected'].includes(c.v))
+  const origins = w.by.filter((/** @type {any} */ c) => ['turkic', 'uyghur', 'oguric', 'through'].includes(c.v))
+  return doubts.some((/** @type {any} */ d) => origins.some((/** @type {any} */ o) => author(o) !== author(d)))
 }
 
 /** Entries of the 遼史 glossary holding the query. @param {string} query @param {boolean} [identified] only those a scholar identifies with a small-script word */
