@@ -115,10 +115,11 @@ def reference(directory: str, marker: str) -> str:
 def pairs(text: str) -> list[tuple[str, str]]:
     """Each Khitan word with its transcription; a phrase of n words is followed by n transcriptions, in order."""
     found = []
-    for m in re.finditer(rf"((?:⟦[^⟧]+⟧)+(?:\s+(?:⟦[^⟧]+⟧)+)*)-?\s*({WORD}(?:\s+{WORD})*)", text):
-        khitan, latin = m[1].split(), m[2].split()
-        # A run longer than its transcription is not one phrase; only its last word stands beside the text.
-        found += zip(khitan, latin) if len(khitan) <= len(latin) else [(khitan[-1], latin[0])]
+    for m in re.finditer(rf"((?:⟦[^⟧]+⟧)+(?:[^\S\n]+(?:⟦[^⟧]+⟧)+)*)(-?)\s*({WORD}(?:[^\S\n]+{WORD})*)", text):
+        khitan, latin = m[1].split(), m[3].split()
+        # A hyphen ties the last word to its suffix, and a run longer than its transcription is not one phrase.
+        phrase = not m[2] and len(khitan) <= len(latin)
+        found += zip(khitan, latin) if phrase else [(khitan[-1], latin[0])]
     return found
 
 
