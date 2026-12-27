@@ -376,4 +376,5 @@ test('words connected with Turkic are found by either side, and borrowings come 
   expect(turkicDisputed(searchTurkic('詳穩')[0])).toBe(true)
   expect(ix.turkic.filter(w => w.f === 'us-g' || w.f === 'kuuz').map(turkicDisputed)).toEqual([true, false])
   expect(heads('tavil')).toEqual(['陶里'])
+  expect(searchTurkic('阿魯敦')[0].by[0].nt).toEqual(['rejects two other explanations', '否定另外兩種解釋', '否定另外两种解释', '他の2説を退ける', '다른 두 해석을 기각함'])
 })

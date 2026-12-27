@@ -65,6 +65,7 @@ CREATE TABLE turkic_word (n INTEGER PRIMARY KEY, part TEXT NOT NULL,  -- title |
 -- relation: turkic | uyghur | oguric | through | compared | shared | open | other | opposite | reread | rejected | withdrawn; certainty: stated | probable | possible | doubtful
 CREATE TABLE turkic_claim (n INTEGER NOT NULL REFERENCES turkic_word, source TEXT NOT NULL REFERENCES source, page TEXT NOT NULL, relation TEXT NOT NULL, certainty TEXT, cited TEXT, after TEXT, note TEXT);
 -- The same Turkic word in other Turkic languages. These rows say nothing about Khitan. ref is the source's own cognate set or entry, revision the version read.
+CREATE TABLE turkic_remark (en TEXT PRIMARY KEY, zh_hant TEXT NOT NULL, zh_hans TEXT NOT NULL, ja TEXT NOT NULL, ko TEXT NOT NULL);  -- the notes and meanings of the two tables around it, translated
 CREATE TABLE turkic_form (n INTEGER NOT NULL REFERENCES turkic_word, language TEXT NOT NULL, form TEXT NOT NULL, gloss TEXT, note TEXT, source TEXT NOT NULL REFERENCES source, ref TEXT NOT NULL, revision TEXT);
 CREATE TABLE loan_spelling (id INTEGER PRIMARY KEY, section TEXT, hanzi TEXT, spelling TEXT, text TEXT, transliteration TEXT, page INTEGER);
 CREATE TABLE loan_use (spelling_id INTEGER NOT NULL REFERENCES loan_spelling, use TEXT NOT NULL);

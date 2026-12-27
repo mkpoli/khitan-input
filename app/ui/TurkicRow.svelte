@@ -9,7 +9,7 @@
   let open = $state(false)
   let noteOpen = $state(false)
 
-  const GLOSS_ORDER = ['en', 'zh-Hant', 'zh-Hans', 'ja', 'ko']
+  const LOCALE_ORDER = ['en', 'zh-Hant', 'zh-Hans', 'ja', 'ko']
   /** @type {Record<string, string>} */
   const TAGS = { Chv: 'cv', Tur: 'tr', Uig: 'ug', Uzb: 'uz', Kaz: 'kk', Yak: 'sah' }
   const LANGUAGES = ['OT', 'OUy', 'Kar', 'Chv', 'Tur', 'Uig', 'Uzb', 'Kaz', 'Yak']
@@ -19,7 +19,8 @@
     savelyev2020: { name: 'Savelyev & Robbeets 2020', licence: 'CC BY 4.0', url: 'https://creativecommons.org/licenses/by/4.0/' },
   }
 
-  const gloss = $derived(w.g[GLOSS_ORDER.indexOf(i18n.locale)] ?? w.g[0])
+  /** A meaning or remark in the page's language. @param {string[]} texts */
+  const local = texts => texts[LOCALE_ORDER.indexOf(i18n.locale)] ?? texts[0]
   const spellings = $derived((w.sp ?? '').split('~').map((/** @type {string} */ s) => s.split('/').map(x => x.trim()).filter(Boolean)).filter((/** @type {string[]} */ s) => s.length))
   const disputed = $derived(turkicDisputed(w))
   const forms = $derived(w.fm ?? [])
@@ -38,7 +39,7 @@
     {#if spellings.length}<span class="blocks">{#each spellings[0] as sp, i (i)}<Block spelling={sp} size={22} />{/each}</span>{/if}
     {#if w.f}<span class="said">{w.f}</span>{/if}
     {#if w.h}<span class="hanzi" lang="zh-Hant">{w.h}</span>{/if}
-    <span class="gloss">{gloss}</span>
+    <span class="gloss">{local(w.g)}</span>
     <span class="pill"><span class="part">{t('turkic.short')}</span><span class="said">{w.t}</span></span>
     {#if disputed}<span class="tag">{t('turkic.disputed')}</span>{/if}
     {#if label}<span class="kind ui-hint">{t(`turkic.part.${w.k}`)}</span>{/if}
@@ -54,7 +55,7 @@
             {#if c.t}<span class="said">{c.t}</span>{/if}
             {#if c.c}<span class="tag">{t(`turkic.certainty.${c.c}`)}</span>{/if}
             <span class="ui-hint">({t(`scholar.${c.s}`)}, p.{c.p}{c.af ? `; ${t('turkic.after', { work: c.af })}` : ''})</span>
-            {#if c.nt}<span class="note" lang="en">{c.nt}</span>{/if}
+            {#if c.nt}<span class="note">{local(c.nt)}</span>{/if}
           </li>
         {/each}
       </ul>
@@ -76,7 +77,7 @@
                   {#each sources as id (id)}
                     <td>
                       {#each forms.filter((/** @type {any} */ f) => f.l === l && f.s === id) as f, i (i)}
-                        <span class="form"><bdi class="said" lang={id === 'wiktionary_turkic' ? TAGS[l] : undefined}>{f.f}</bdi>{#if f.g}<span class="ui-hint" lang="en">‘{f.g}’</span>{/if}{#if f.nt}<span class="ui-hint" lang="en">({f.nt})</span>{/if}</span>
+                        <span class="form"><bdi class="said" lang={id === 'wiktionary_turkic' ? TAGS[l] : undefined}>{f.f}</bdi>{#if f.g}<span class="ui-hint">‘{local(f.g)}’</span>{/if}{#if f.nt}<span class="ui-hint">({local(f.nt)})</span>{/if}</span>
                       {/each}
                     </td>
                   {/each}

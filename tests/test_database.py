@@ -61,6 +61,9 @@ class Database(unittest.TestCase):
         self.assertEqual(self.one("SELECT count(*) FROM turkic_word WHERE n NOT IN (SELECT n FROM turkic_claim)"), 0)
         self.assertEqual(self.one("SELECT count(DISTINCT n) FROM turkic_form"), 33)
         self.assertEqual(self.one("SELECT count(*) FROM turkic_form WHERE source='wiktionary_turkic' AND revision IS NULL"), 0)
+        for remark in ("note FROM turkic_claim", "note FROM turkic_form", "gloss FROM turkic_form"):
+            column = remark.split()[0]
+            self.assertEqual(self.one(f"SELECT count(*) FROM (SELECT {remark}) WHERE {column} NOT IN (SELECT en FROM turkic_remark)"), 0, remark)
         for table in ("turkic_claim", "turkic_form"):
             for (source,) in self.db.execute(f"SELECT DISTINCT source FROM {table}"):
                 self.assertEqual(self.one("SELECT count(*) FROM source WHERE id=?", source), 1, source)

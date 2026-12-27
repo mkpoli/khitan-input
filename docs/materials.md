@@ -136,9 +136,10 @@ An entry without an identification has none in the works read so far: Kane (2009
 
 ## Words connected with Turkic
 
-`data/turkic/` keeps two things apart.
+`data/turkic/` keeps what is said about Khitan apart from the forms in Turkic languages.
 
 - `words.tsv` and `claims.tsv`: 64 Khitan words, and what each scholar says of them. `relation` is the origin the scholar gives, `certainty` how sure they are, `cited` the form they cite where it differs from the head form, `after` the work they follow. Where scholars differ, each has a row. The glosses in Chinese, Japanese and Korean are translations of the English one.
+- `remarks.tsv`: each English remark or meaning used in the other files, with its translation into the languages of the site.
 - `forms_wiktionary.tsv` and `forms_savelyev2020.tsv`: the Turkic word in other Turkic languages. A form is listed only where the source puts it in the same set. Nothing is matched here by sound, and the forms say nothing about Khitan.
 
 `spelling` is empty where the work gives no sign numbers, and for `cal°-a` (183.1) and `uji` (131-337), whose signs 183.1 and 337 are not in the catalogue.
