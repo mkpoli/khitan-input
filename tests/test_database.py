@@ -129,6 +129,11 @@ class Database(unittest.TestCase):
         for source, spelling, form in (("otake2017", "068 334", "bideg"), ("otake2016", "311 084 144", "bärer"), ("otake2016", "244 161 246", "sawγʷ")):
             self.assertEqual(self.one("SELECT count(*) FROM form WHERE source=? AND spelling=? AND transcription=?", source, spelling, form), 1, form)
 
+    def test_later_papers_pair_each_word_of_a_phrase(self):
+        for source, spelling, form in (("otake2018", "295 123", "par"), ("otake2018", "178", "kuu"), ("otake2016", "122 254", "ayd"), ("otake2016", "339 235", "iir"), ("otake2016", "020 327 084 131", "yëëruu"), ("otake2016", "063 335 023 339", "örääd-ii")):
+            found = [r[0] for r in self.db.execute("SELECT transcription FROM form WHERE source=? AND spelling=?", (source, spelling))]
+            self.assertEqual(found, [form], spelling)
+
     def test_jurchen_links_match_large_readings(self):
         self.assertEqual(self.one("SELECT count(*) FROM jurchen_link"), 18)
         for pua, kr, lw in self.db.execute("SELECT khitan_pua, khitan_reading, liu_wang_no FROM jurchen_link WHERE liu_wang_no IS NOT NULL"):
