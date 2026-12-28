@@ -185,6 +185,10 @@ export const wordsWith = id => ix.words.filter(w => w.sp && w.sp.replace(/~/g, '
 export const uncoded = sp => [...new Set((sp ?? '').replace(/~/g, ' ').split(/\s+/).filter(Boolean))]
   .map(id => ix.byId.get(id)).filter(g => g && !g.char)
 
+/** Prose with written words quoted as ⟦id⟧ runs, cut into text and spellings. @param {string} text @returns {{ text?: string, spelling?: string }[]} */
+export const quotedSpellings = text => text.split(/((?:⟦[^⟦⟧\s]+⟧)+)/).filter(Boolean)
+  .map(part => /^⟦[^⟦⟧\s]+⟧/.test(part) ? { spelling: part.slice(1, -1).split('⟧⟦').join(' ') } : { text: part })
+
 /** The primary reading of a character, for transcription. @param {string} ch */
 export const readingOf = ch => ix.byChar.get(ch)?.v ?? ''
 
@@ -312,6 +316,9 @@ const PREVIEW_GROUPS = [
   ['Dag', 'MgrH', 'Dgx', 'Bao', 'EYu', 'Bur', 'Kmg'],
 ]
 const PREVIEW_FALLBACK = ['Mong', 'MM', 'WO', 'SO', 'Kalm', 'Dag', 'MgrH', 'Dgx', 'Bao', 'EYu', 'Bur', 'Kmg', 'Kgj']
+
+/** Sources that define the dagger they print; the definition is `cog.dagger.<source>`. */
+export const DAGGER_SOURCES = new Set(['janhunen2003', 'kane_miyake2024'])
 
 /** Pick up to three representative Mongolic reflexes (prioritizing the active branch filter when set), and the Jurchen comparison if there is one, for a collapsed word row. @param {any[][]} [rf] @param {string} [branch] */
 export function cognatePreview(rf, branch = '') {
