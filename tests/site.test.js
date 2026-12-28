@@ -364,6 +364,7 @@ test('a spelling names its graphemes without a code point once each', () => {
 test('an unclosed or empty quotation in a note stays text', () => {
   expect(quotedSpellings('⟦123')).toEqual([{ text: '⟦123' }])
   expect(quotedSpellings('a ⟦b ⟦133⟧')).toEqual([{ text: 'a ⟦b ' }, { spelling: '133' }])
+  expect(quotedSpellings('a ⟦ ⟧ ⟦b c⟧')).toEqual([{ text: 'a ⟦ ⟧ ⟦b c⟧' }])
   expect(quotedSpellings('a ⟦⟧ b')).toEqual([{ text: 'a ⟦⟧ b' }])
   expect(quotedSpellings('a ⟦001⟧⟦002⟧ b')).toEqual([{ text: 'a ' }, { spelling: '001 002' }, { text: ' b' }])
 })
