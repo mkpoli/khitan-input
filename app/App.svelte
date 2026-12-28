@@ -40,8 +40,12 @@
   const phone = new MediaQuery('max-width: 900px')
 
   applyTheme()
-  // A shared link to a grapheme shows its card at once.
-  load().then(() => { if (hasCard && graphemeAt(route.g)) showCard() })
+  // The phone's card follows the address: on a shared link, and on the browser's Back and Forward.
+  function followAddress() {
+    if (hasCard && graphemeAt(route.g)) showCard()
+    else ui.sheet = false
+  }
+  load().then(followAddress)
 
   // The sheet ends when the window widens or the page has no card, so Escape never closes a card beside the page.
   $effect(() => { if (!hasCard || !phone.current) ui.sheet = false })
@@ -79,7 +83,7 @@
 </script>
 
 <!-- Capture, so a page sees whether Escape already closed something. -->
-<svelte:window onkeydowncapture={keys} />
+<svelte:window onpopstate={followAddress} onkeydowncapture={keys} />
 
 <div class="shell">
   <header class="top">
