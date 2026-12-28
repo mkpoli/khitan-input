@@ -35,6 +35,14 @@ export function open(id) {
   if (route.page !== null) history.replaceState(null, '', href({ page: route.page, q: route.q, g: route.g }))
 }
 
+/** Take the open grapheme out of the address and leave the rest of it as it is. */
+export function close() {
+  route.g = ''
+  const url = new URL(location.href)
+  url.searchParams.delete('g')
+  history.replaceState(null, '', url)
+}
+
 /** @param {string} q */
 export function setQuery(q) {
   route.q = q

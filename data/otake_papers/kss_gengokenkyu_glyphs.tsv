@@ -27,7 +27,7 @@ text_layer_codepoint	grapheme	basis	top_score
 9AF1	059	outline	1.0
 9AF4	057	outline	1.0
 9AF7	062	outline	1.0
-9AFB	066	visual	0.615
+9AFB	067	visual and reading	
 9B06	069	outline	0.999
 9B18	070	outline	0.988
 9B1A	071	outline	1.0
@@ -51,7 +51,7 @@ text_layer_codepoint	grapheme	basis	top_score
 9B91	115	outline	1.0
 9B93	104	visual	0.914
 9B96	118	outline	1.0
-9B97	344	visual	0.854
+9B97	120	visual and reading	
 9B9F	122	visual	0.931
 9BA0	123	visual	0.702
 9BA8	127	visual	0.848
@@ -98,7 +98,7 @@ text_layer_codepoint	grapheme	basis	top_score
 9C78	196	outline	1.0
 9CE7	197	outline	1.0
 9CF0	199	visual	0.519
-9D03	C15	visual	0.647
+9D03	205	visual and reading	
 9D06	206	visual	0.693
 9D09	202	visual	0.844
 9D12	225	outline	1.0
@@ -149,7 +149,7 @@ text_layer_codepoint	grapheme	basis	top_score
 9E91	310	outline	1.0
 9E92	303	outline	1.0
 9E95	304	outline	1.0
-9E9D	C22	visual	0.963
+9E9D	311	visual and reading	
 9EAA	312	outline	1.0
 9EAD	314	visual	0.861
 9ECC	319	outline	1.0
@@ -173,7 +173,7 @@ text_layer_codepoint	grapheme	basis	top_score
 9F08	353	outline	1.0
 9F15	355	outline	1.0
 9F21	356	visual	0.951
-9F2C	C31	visual	0.674
+9F2C	357	visual and reading	
 9F3E	358	visual	0.958
 9F54	361	outline	1.0
 9F5F	363	outline	0.995

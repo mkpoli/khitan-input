@@ -16,6 +16,8 @@ import csv
 import urllib.request
 from pathlib import Path
 
+from chart_order import to_chart
+
 ROOT = Path(__file__).resolve().parents[1]
 CACHE = ROOT / "cache" / "web" / "KSS_PUA_Mappings.txt"
 TSV_OUT = ROOT / "data" / "unicode" / "kss_pua.tsv"
@@ -41,7 +43,7 @@ def main() -> None:
             continue
         parts = line.rstrip("\r\n").split("\t")
         pua = parts[0].strip().upper()
-        uni = parts[2].strip().upper() if len(parts) >= 3 else ""
+        uni = " ".join(map(to_chart, parts[2].upper().split())) if len(parts) >= 3 else ""
         note = ""
         if not uni:
             note = "no Unicode counterpart"

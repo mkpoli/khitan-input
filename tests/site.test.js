@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import { COGNATE_BRANCH_KEYS, cognatePreview, fill, hasBranch, inBranch, ix, jurchenForLarge, jurchenLink, largeGlyphs, largeHanzi, largeUses, matchedReading, phoneticTable, quotedSpellings, reflexHead, searchWords, smallForHanzi, smallForLarge, uncoded } from '../app/lib/data.js'
+import { COGNATE_BRANCH_KEYS, cognatePreview, DAGGER_SOURCES, fill, graphemeAt, hasBranch, inBranch, ix, jurchenForLarge, jurchenLink, largeGlyphs, largeHanzi, largeUses, matchedReading, phoneticTable, quotedSpellings, reflexHead, searchLiaoshi, searchWords, smallForHanzi, smallForLarge, uncoded } from '../app/lib/data.js'
 import { readFileSync } from 'node:fs'
 import { indexShapes, parseShapes, rankShapes, rasterize, SIZE } from '../app/lib/shape.js'
 import { blockRows, fold, parseWord, FILLER } from '../app/lib/script.js'
@@ -172,13 +172,13 @@ test('marks the code points the bundled face does not draw', () => {
 })
 
 test('the code chart counts the inventory and its statuses', () => {
-  expect(chart.graphemes).toBe(491)
+  expect(chart.graphemes).toBe(494)
   expect(chart.codePoints).toBe(477)
-  expect(chart.withoutCodePoint).toBe(14)
+  expect(chart.withoutCodePoint).toBe(17)
   expect(chart.block).toBe(476)
   expect(chart.filler).toBe(1)
-  expect(chart.status).toEqual({ current: 368, variant: 12, unicode: 109, uncatalogued: 2 })
-  expect(chart.confidence).toEqual({ high: 362, medium: 6, none: 109 })
+  expect(chart.status).toEqual({ current: 368, variant: 12, unicode: 112, uncatalogued: 2 })
+  expect(chart.confidence).toEqual({ high: 358, medium: 7, none: 112 })
 })
 
 describe('drawing search', () => {
@@ -331,6 +331,13 @@ describe('Mongolic and Oirat cognate comparisons', () => {
   })
 })
 
+test('every Jurchen form printed with a dagger has the definition its source gives', () => {
+  const { words } = JSON.parse(readFileSync('app/public/data/khitan.json', 'utf8'))
+  const cited = new Set(words.flatMap((/** @type {any} */ w) => w.rf ?? []).filter((/** @type {any[]} */ r) => r[0] === 'Jur' && r[1].includes('†')).map((/** @type {any[]} */ r) => r[2]))
+  expect(cited).toEqual(DAGGER_SOURCES)
+  for (const source of DAGGER_SOURCES) for (const messages of [en, ja, zhHans, zhHant]) expect(messages[`cog.dagger.${source}`]).toBeTruthy()
+})
+
 test('a cognate carries its corpus lemmas, most frequent first', () => {
   const { words } = JSON.parse(readFileSync('app/public/data/khitan.json', 'utf8'))
   const horse = words.find((/** @type {any} */ w) => w.k === 'cognate' && w.f === 'mir')
@@ -358,4 +365,23 @@ test('an unclosed or empty quotation in a note stays text', () => {
   expect(quotedSpellings('⟦123')).toEqual([{ text: '⟦123' }])
   expect(quotedSpellings('a ⟦⟧ b')).toEqual([{ text: 'a ⟦⟧ b' }])
   expect(quotedSpellings('a ⟦001⟧⟦002⟧ b')).toEqual([{ text: 'a ' }, { spelling: '001 002' }, { text: ' b' }])
+})
+
+test('a link by code point opens the grapheme filed under a catalogue number', () => {
+  fill(JSON.parse(readFileSync('app/public/data/khitan.json', 'utf8')))
+  expect(graphemeAt('U+18B66')?.id).toBe('C04')
+  expect(graphemeAt('U+18BD4')?.id).toBe('C17')
+  expect(graphemeAt('C04')?.id).toBe('C04')
+  expect(graphemeAt('')).toBeUndefined()
+  expect(graphemeAt('U+0041')).toBeUndefined()
+})
+
+test('the 遼史 glossary is searched by its text, a variant or a scholar’s reading', () => {
+  expect(ix.liaoshi).toHaveLength(198)
+  expect(searchLiaoshi('', true)).toHaveLength(39)
+  const heads = (/** @type {string} */ q) => searchLiaoshi(q).map(e => e.h)
+  expect(heads('陶里')).toEqual(['陶里樺'])
+  expect(heads('敝穩')).toEqual(['敞穩'])
+  expect(heads('tawľaa')).toEqual(['陶里樺'])
+  expect(searchLiaoshi('敞穩')[0].id).toEqual([{ w: '敞穩', sp: '162 175 273', r: 'ci-eng-un', s: 'rona_tas2026v1', p: 138 }])
 })

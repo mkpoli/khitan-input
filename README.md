@@ -14,7 +14,7 @@ Grapheme values follow 大竹昌巳 (2020, 2025). Other scholars' values sit bes
 - **Draw**: a drawing pad ranked by shape against Noto Serif Khitan Small Script, or against
   BabelStone's large-script glyphs.
 - **Reading**: an input method over readings, with phonetic letters or plain ones.
-- **Words** and **Sentences**: attested words with their evidence, and interlinear sentences.
+- **Words** and **Sentences**: attested words with their evidence, the glossary of the 遼史, and interlinear sentences.
 - **Blocks**: the text being written, set as blocks in columns running right to left.
 - **Large script**: reconstructions on BabelStone's Private Use code points.
 - **Jurchen**: nine characters a cited figure sets beside a Khitan large-script form, drawn from
@@ -44,7 +44,7 @@ bun install
 bun run dev
 ```
 
-`scripts/build_shapes.py` builds the pen lines the drawing pad compares with, for both faces (`--large` for the large script). `scripts/messages.py` writes the five interface languages to `messages/`.
+`scripts/build_shapes.py` builds the pen lines the drawing pad compares with, for both faces (`--large` for the large script). The interface texts are in `messages/`, one file for each of the five languages; a new key goes into all five.
 
 The tables are described in [`docs/database.md`](docs/database.md) and the sources in
 [`docs/materials.md`](docs/materials.md). `data/sources.tsv` states every source's terms.

@@ -5,9 +5,12 @@ C03	18C09	weak shape match
 C05		no match
 C09		no match
 C13	18CA5	weak shape match
+C14	18BD8	no inner stroke in the thesis
 C15	18BEF	weak shape match
 C16		no match
 C19	18C5C	weak shape match
 C20		no match
 C21		no match
 C29		no match
+C31	18C45	the thesis has two dots and a second bar where 18C45 has two 人 shapes
+C32	18C7B	a dot on each side in the thesis, on the right only in 18C7B

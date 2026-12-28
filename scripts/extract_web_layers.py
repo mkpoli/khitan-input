@@ -14,6 +14,8 @@ from pathlib import Path
 
 import pymupdf
 
+from chart_order import to_chart
+
 ROOT = Path(__file__).parent.parent
 WEB = ROOT / "cache" / "web"
 COLS = {"liu2009": 110, "liu2014": 158, "chinggeltei2010": 206, "kane2009": 261, "wu_janhunen2010": 330,
@@ -78,7 +80,7 @@ def kane() -> None:
         if len(tds) < 3:
             continue
         glyph = clean(tds[1])
-        cps = " ".join(f"{ord(c):05X}" for c in glyph if 0x18B00 <= ord(c) <= 0x18CFF)
+        cps = " ".join(to_chart(f"{ord(c):05X}") for c in glyph if 0x18B00 <= ord(c) <= 0x18CFF)
         rows.append([clean(tds[0]), cps, clean(tds[2]), clean(tds[3]) if len(tds) > 3 else ""])
     write(ROOT / "data" / "unicode" / "kane2009_index.tsv", ["kane_no", "codepoints", "value", "notes"], rows)
 

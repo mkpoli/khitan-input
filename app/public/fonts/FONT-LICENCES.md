@@ -9,3 +9,4 @@
 
 - `ComparisonZhuque.woff2`: comparison subset of Zhuque Fangsong (JadeFoci), SIL OFL 1.1. [Licence](OFL-Zhuque.txt).
 - `ComparisonSealie.woff2`: comparison subset of Sealie (ieb and Sealie contributors), SIL OFL 1.1. [Licence](OFL-Sealie.txt).
+- `PlangothicLiaoshi.woff2`: four characters (𢘉𤳖𥜒𩕳) of Plangothic P1 V2.9.5795, SIL OFL 1.1. [Source](https://github.com/Fitzgerald-Porthmouth-Koenigsegg/Plangothic_Project), [licence](OFL-Plangothic.txt).

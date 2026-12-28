@@ -22,14 +22,17 @@ numbers, with Unicode text alongside when every grapheme has a code point.
 
 `unicode_method` says how each link was made:
 
-- `west_1985_number`: the 1985 number in West, Zaytsev and Everson's mapping table.
+- `west_1985_number`: the 1985 number in the BabelStone table *Source Mappings for Khitan Small Script in Unicode* (2020-03-24).
 - `west_1985_renumbered`: the same, through an old number (005 → 004D).
 - `visual`: judged by eye against Noto Serif Khitan Small Script, with `unicode_confidence`.
 
-Fourteen graphemes have no code point: 002D, 211D, C03, C05, C09, C13, C15, C16, C19,
-C20, C21, C29, xea39eb, xf4aa50.
-Four have a weak match in `unicode_candidate`, which is not used for text. The glyphs of 275, 276 and
-277 in the dissertation have a left-hand element that Noto's forms at West's code points lack.
+`scripts/chart_order.py` corrects the two code points that the BabelStone tables give in another order than the
+Unicode chart (冬 18BE1, 各 18BE2).
+
+Seventeen graphemes have no code point: 002D, 211D, C03, C05, C09, C13, C14, C15, C16, C19,
+C20, C21, C29, C31, C32, xea39eb, xf4aa50.
+Seven have a weak match in `unicode_candidate`, which is not used for text. The glyphs of 275, 276 and
+277 in the dissertation have a left-hand element that Noto's forms at the BabelStone table's code points lack.
 
 ## Readings
 
@@ -67,6 +70,8 @@ His values keep their printed marks: a lowered digit separates homophones (`jur�
 | `rhyme` | 795 | rhyme words by document, line, stanza and verse |
 | `cognate`, `cognate_reflex` | 178, 1496 | Khitan words with Mongolic, Jurchen and other comparanda |
 | `corpus_lemma` | 139 | lemmas of the Historical Corpus of the Mongolic Languages that match a Mongolic comparandum, with occurrences and number of texts on 2026-12-25; `pos` is the corpus's own automatic label and is wrong for some lemmas (*bide* 'we' is a noun there) |
+| `liaoshi_entry`, `liaoshi_variant` | 198, 54 | the glossary of the 遼史 (卷116, 國語解) as printed in the early Ming edition, with leaf numbers, and the readings of the 1606 print that differ |
+| `liaoshi_identification` | 81 | words of 39 glossary entries that a scholar identifies with a small-script word, with the printed reading and page; `status` is `uncertain` where the scholar doubts it, and 4 entries have only such rows |
 | `loan_spelling`, `loan_use` | 702, 1490 | Chinese words in the small script, by rhyme group |
 | `form` | 1178 | spellings with transcription, harvested from running text, by `source` |
 | `example`, `example_line`, `example_word` | 13, 36, 249 | interlinear sentences from Otake (2018), with citation; glosses by line because one gloss can cover two written words |

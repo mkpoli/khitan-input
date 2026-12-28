@@ -1,5 +1,5 @@
 // Toasts, the phone's card sheet, the theme, and the two things every finder does with a grapheme.
-import { open } from './route.svelte.js'
+import { close, open } from './route.svelte.js'
 import { insert } from './text.svelte.js'
 import { t } from './i18n.svelte.js'
 
@@ -28,10 +28,21 @@ export async function copy(value, label = value) {
   }
 }
 
+/** On a phone, slide the card of the open grapheme over the page. */
+export function showCard() {
+  if (matchMedia('(max-width: 900px)').matches) ui.sheet = true
+}
+
+/** Close the phone's card and take its grapheme out of the address, so a reload keeps it closed. */
+export function closeCard() {
+  ui.sheet = false
+  close()
+}
+
 /** @param {string} id */
 export function choose(id) {
   open(id)
-  if (matchMedia('(max-width: 900px)').matches) ui.sheet = true
+  showCard()
 }
 
 /** @param {string} chars */

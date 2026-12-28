@@ -37,6 +37,14 @@
   unicode-range: U+E000-E64F;
 }
 
+/* Four characters of the 遼史 glossary that few systems carry. */
+@font-face {
+  font-family: 'Plangothic Liaoshi';
+  src: url('/fonts/PlangothicLiaoshi.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+22609, U+24CD6, U+25712, U+29573;
+}
+
 :root {
   --ui-font-script: 'Noto Serif Khitan Small Script', serif;
   --topbar-h: 54px;

@@ -199,8 +199,8 @@ cwj_no	menksoft	codepoint	unicode_method	value	not_initial	page
 171	E0AA	18BDE	west_1985_number	da	0	806
 172	E0AB	18BDF	west_1985_number	uh	0	806
 173	E0AC	18BE0	west_1985_number	jel	0	806
-174	E0AD	18BE1	visual	as	0	806
-175	E0AE	18BE2	visual	eng	0	806
+174	E0AD	18BE1	west_1985_number	as	0	806
+175	E0AE	18BE2	west_1985_number	eng	0	806
 176	E0AF	18BE3	west_1985_number	bud	0	806
 177	E0B0	18BE4	west_1985_number	ur	0	806
 177.1	E1F2	18BE6	visual		0	806

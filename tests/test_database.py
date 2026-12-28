@@ -56,6 +56,22 @@ class Database(unittest.TestCase):
     def test_rhyme_scans_stay_in_their_document(self):
         self.assertEqual(self.one("SELECT reading FROM rhyme WHERE document='B.CAL' AND verse='2'"), "tuu")
 
+    def test_liaoshi_glossary_keeps_text_and_identifications_apart(self):
+        self.assertEqual(self.one("SELECT count(*) FROM liaoshi_entry"), 198)
+        self.assertEqual(self.one("SELECT count(DISTINCT n) FROM liaoshi_identification"), 39)
+        self.assertEqual(self.one("SELECT count(*) FROM (SELECT n FROM liaoshi_identification GROUP BY n HAVING count(status)=count(*))"), 4)
+        self.assertEqual(self.one("SELECT gloss FROM liaoshi_entry WHERE head='敞穩'"), "諸帳下官亦作常袞盖字音相近也")
+        for (source,) in self.db.execute("SELECT DISTINCT source FROM liaoshi_identification"):
+            self.assertEqual(self.one("SELECT count(*) FROM source WHERE id=?", source), 1, source)
+        entries = {n: dict(section=s, head=h, note=t or "", gloss=g) for n, s, h, t, g in self.db.execute("SELECT n, section, head, note, gloss FROM liaoshi_entry")}
+        for n, field, ming in self.db.execute("SELECT n, field, ming FROM liaoshi_variant"):
+            self.assertIn(ming, entries[n][field])
+        graphemes = {r[0] for r in self.db.execute("SELECT id FROM grapheme")}
+        for n, part, spelling in self.db.execute("SELECT n, part, spelling FROM liaoshi_identification"):
+            self.assertIn(part, entries[n]["head"] + entries[n]["gloss"])
+            for grapheme in (spelling or "").replace("~", " ").replace("/", " ").split():
+                self.assertIn(grapheme, graphemes, part)
+
     def test_loan_spelling_keeps_its_hanzi(self):
         self.assertEqual(self.one("SELECT transliteration FROM loan_spelling WHERE hanzi='檀'"), "taan")
 
@@ -96,6 +112,22 @@ class Database(unittest.TestCase):
             for (spelling,) in self.db.execute(f"SELECT spelling FROM {table} WHERE spelling<>''"):
                 for gid in re.findall(r"\S+", spelling.replace("~", " ")):
                     self.assertIn(gid, known, f"{table}: {spelling}")
+
+    def test_c04_is_the_character_read_adzh(self):
+        """The thesis (p. 77) quotes aʤi/aʤu for C04; that reading belongs to 18B66, not the similar 18CC5."""
+        self.assertEqual(self.one("SELECT codepoint FROM grapheme WHERE id='C04'"), "18B66")
+        self.assertEqual(self.one("SELECT value FROM reading WHERE grapheme='C04' AND source='n4725r:takeuchi2012'"), "adʒ")
+
+    def test_174_and_175_follow_the_unicode_chart(self):
+        """The chart has 冬 (as) at 18BE1 and 各 (eng) at 18BE2; the BabelStone tables print them the other way round."""
+        for grapheme, codepoint, kane, rona_tas in (("174", "18BE1", "as", "as"), ("175", "18BE2", "êŋ", "eng")):
+            self.assertEqual(self.one("SELECT codepoint FROM grapheme WHERE id=?", grapheme), codepoint)
+            self.assertEqual(self.one("SELECT value FROM reading WHERE grapheme=? AND source='kane2009'", grapheme), kane)
+            self.assertEqual(self.one("SELECT value FROM reading WHERE grapheme=? AND source='rona_tas2026'", grapheme), rona_tas)
+
+    def test_later_papers_share_the_thesis_spelling_of_a_word(self):
+        for source, spelling, form in (("otake2017", "068 334", "bideg"), ("otake2016", "311 084 144", "bärer"), ("otake2016", "244 161 246", "sawγʷ")):
+            self.assertEqual(self.one("SELECT count(*) FROM form WHERE source=? AND spelling=? AND transcription=?", source, spelling, form), 1, form)
 
     def test_jurchen_links_match_large_readings(self):
         self.assertEqual(self.one("SELECT count(*) FROM jurchen_link"), 18)
