@@ -5,7 +5,7 @@
   import { graphemeAt, ix, wordsWith } from '../lib/data.js'
   import { MARK, fromHex } from '../lib/script.js'
   import { link, route } from '../lib/route.svelte.js'
-  import { ui, put, copy, choose } from '../lib/ui.svelte.js'
+  import { ui, put, copy, choose, closeCard } from '../lib/ui.svelte.js'
   import { t } from '../lib/i18n.svelte.js'
   import Block from './Block.svelte'
 
@@ -27,7 +27,7 @@
 </script>
 
 {#if ui.sheet}
-  <div class="sheetbar"><button class="ui-button" data-variant="quiet" data-size="sm" type="button" onclick={() => { ui.sheet = false }}>{t('card.back')}</button></div>
+  <div class="sheetbar"><button class="ui-button" data-variant="quiet" data-size="sm" type="button" onclick={closeCard}>{t('card.back')}</button></div>
 {/if}
 
 {#if !g}
