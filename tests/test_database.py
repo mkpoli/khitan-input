@@ -88,6 +88,15 @@ class Database(unittest.TestCase):
             for grapheme in (spelling or "").replace("~", " ").replace("/", " ").split():
                 self.assertIn(grapheme, graphemes, part)
 
+    def test_persian_records_keep_original_roman_and_known_sources(self):
+        self.assertEqual(self.one("SELECT count(*) FROM persian_entry"), 32)
+        self.assertEqual(self.one("SELECT count(*) FROM persian_entry WHERE corpus='jami'"), 22)
+        self.assertEqual(self.one("SELECT count(*) FROM persian_entry WHERE corpus='khitan_pa'"), 10)
+        self.assertEqual(self.one("SELECT count(*) FROM persian_entry WHERE original='' OR roman=''"), 0)
+        for (source,) in self.db.execute("SELECT DISTINCT source FROM persian_entry"):
+            self.assertEqual(self.one("SELECT count(*) FROM source WHERE id=?", source), 1, source)
+        self.assertIn("gür", self.one("SELECT note FROM persian_entry WHERE original='گورخان'"))
+
     def test_loan_spelling_keeps_its_hanzi(self):
         self.assertEqual(self.one("SELECT transliteration FROM loan_spelling WHERE hanzi='檀'"), "taan")
 
@@ -144,6 +153,11 @@ class Database(unittest.TestCase):
     def test_later_papers_share_the_thesis_spelling_of_a_word(self):
         for source, spelling, form in (("otake2017", "068 334", "bideg"), ("otake2016", "311 084 144", "bärer"), ("otake2016", "244 161 246", "sawγʷ")):
             self.assertEqual(self.one("SELECT count(*) FROM form WHERE source=? AND spelling=? AND transcription=?", source, spelling, form), 1, form)
+
+    def test_later_papers_pair_each_word_of_a_phrase(self):
+        for source, spelling, form in (("otake2018", "295 123", "par"), ("otake2018", "178", "kuu"), ("otake2016", "122 254", "ayd"), ("otake2016", "339 235", "iir"), ("otake2016", "020 327 084 131", "yëëruu"), ("otake2016", "063 335 023 339", "örääd-ii")):
+            found = [r[0] for r in self.db.execute("SELECT transcription FROM form WHERE source=? AND spelling=?", (source, spelling))]
+            self.assertEqual(found, [form], spelling)
 
     def test_jurchen_links_match_large_readings(self):
         self.assertEqual(self.one("SELECT count(*) FROM jurchen_link"), 18)

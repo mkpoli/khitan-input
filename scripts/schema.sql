@@ -67,6 +67,12 @@ CREATE TABLE turkic_claim (n INTEGER NOT NULL REFERENCES turkic_word, source TEX
 -- The same Turkic word in other Turkic languages. These rows say nothing about Khitan. ref is the source's own cognate set or entry, revision the version read.
 CREATE TABLE turkic_remark (en TEXT PRIMARY KEY, zh_hant TEXT NOT NULL, zh_hans TEXT NOT NULL, ja TEXT NOT NULL, ko TEXT NOT NULL);  -- the notes and meanings of the two tables around it, translated
 CREATE TABLE turkic_form (n INTEGER NOT NULL REFERENCES turkic_word, language TEXT NOT NULL, form TEXT NOT NULL, gloss TEXT, note TEXT, source TEXT NOT NULL REFERENCES source, ref TEXT NOT NULL, revision TEXT);
+-- Mongolian vocabulary in Rashīd al-Dīn's Jāmiʿ al-Tawārīkh and Khitan words in Persian and Arabic historical sources.
+CREATE TABLE persian_entry (
+  n INTEGER PRIMARY KEY, corpus TEXT NOT NULL, script TEXT NOT NULL, original TEXT NOT NULL, roman TEXT NOT NULL,
+  language TEXT NOT NULL, gloss TEXT NOT NULL, hanzi TEXT, source TEXT NOT NULL REFERENCES source,
+  location TEXT NOT NULL, khitan_cf TEXT, note TEXT
+);
 CREATE TABLE loan_spelling (id INTEGER PRIMARY KEY, section TEXT, hanzi TEXT, spelling TEXT, text TEXT, transliteration TEXT, page INTEGER);
 CREATE TABLE loan_use (spelling_id INTEGER NOT NULL REFERENCES loan_spelling, use TEXT NOT NULL);
 CREATE TABLE bibliography (section TEXT, entry TEXT NOT NULL, page INTEGER);

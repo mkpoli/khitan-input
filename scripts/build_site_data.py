@@ -127,8 +127,9 @@ def main():
     for r in rows(db, "SELECT * FROM turkic_form ORDER BY rowid"):
         forms[r["n"]].append(compact({"l": r["language"], "f": r["form"], "g": remarks[r["gloss"]] if r["gloss"] else None, "nt": remarks[r["note"]] if r["note"] else None, "s": r["source"], "e": r["ref"], "rev": r["revision"]}))
     turkic = [compact({"n": r["n"], "k": r["part"], "f": r["form"], "sp": r["spelling"], "h": r["hanzi"], "t": r["turkic"], "g": [r["gloss"], r["gloss_zh_hant"], r["gloss_zh_hans"], r["gloss_ja"], r["gloss_ko"]], "by": claims[r["n"]], "fm": forms[r["n"]]}) for r in rows(db, "SELECT * FROM turkic_word ORDER BY n")]
+    persian = [compact({"n": r["n"], "co": r["corpus"], "sc": r["script"], "o": r["original"], "r": r["roman"], "l": r["language"], "g": r["gloss"], "h": r["hanzi"], "s": r["source"], "loc": r["location"], "cf": r["khitan_cf"], "nt": r["note"]}) for r in rows(db, "SELECT * FROM persian_entry ORDER BY n")]
     data = {
-        "graphemes": graphemes, "words": words, "liaoshi": liaoshi, "turkic": turkic, "examples": examples, "documents": documents, "inscriptions": inscriptions,
+        "graphemes": graphemes, "words": words, "liaoshi": liaoshi, "turkic": turkic, "persian": persian, "examples": examples, "documents": documents, "inscriptions": inscriptions,
         "sources": [compact({"id": s["id"], "c": s["citation"], "u": s["url"], "t": s["terms"], "n": s["note"]}) for s in rows(db, "SELECT * FROM source")],
         "large": [compact({"n": r["number"], "pua": r["babelstone_pua"], "r": r["reconstruction"], "c": r["chinese_transcription"], "m": r["meaning"], "cg": large_cog.get(r["number"])}) for r in rows(db, "SELECT * FROM large_reading")],
         "jurchen": [compact({"j": r["jurchen_unicode"], "jr": r["jurchen_reading"], "pua": r["khitan_pua"], "kr": r["khitan_reading"], "lw": r["liu_wang_no"], "rel": r["relation"], "g": r["gloss"], "w": r["work"]}) for r in rows(db, "SELECT * FROM jurchen_link")],

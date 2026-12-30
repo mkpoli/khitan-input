@@ -269,6 +269,11 @@ def main() -> None:
         db.execute("INSERT INTO turkic_form VALUES (?,?,?,?,?,?,?,?)", (int(r["n"]), r["language"], r["form"], r["gloss"] or None, r["note"] or None, "wiktionary_turkic", r["entry"], r["revision"]))
     for r in tsv(DATA / "turkic/forms_savelyev2020.tsv"):
         db.execute("INSERT INTO turkic_form VALUES (?,?,?,?,?,?,?,?)", (int(r["n"]), r["language"], r["form"], None, None, "savelyev2020", r["cognate_set"], None))
+    for r in tsv(DATA / "persian_records/entries.tsv"):
+        db.execute("INSERT INTO persian_entry VALUES (?,?,?,?,?,?,?,?,?,?,?,?)", (
+            int(r["n"]), r["corpus"], r["script"], r["original"], r["roman"], r["language"], r["gloss"],
+            r["hanzi"] or None, r["source"], r["location"], r["khitan_cf"] or None, r["note"] or None,
+        ))
     uses = defaultdict(list)
     for r in tsv(OTAKE / "loan_uses.tsv"):
         uses[int(r["spelling_id"])].append(r["use"])
@@ -307,7 +312,7 @@ def main() -> None:
         lw = int(r["liu_wang_no"]) if r["liu_wang_no"] else None
         db.execute("INSERT INTO jurchen_link VALUES (?,?,?,?,?,?,?,?)", (r["jurchen_unicode"], r["jurchen_reading"] or None, r["khitan_pua"] or None, r["khitan_reading"] or None, lw, r["relation"], r["gloss"], r["work"]))
     db.commit()
-    for name in ("character", "grapheme", "reading", "primary_reading", "catalogue_number", "relation", "document", "inscription", "inscription_reference", "rhyme", "cognate", "cognate_reflex", "corpus_lemma", "liaoshi_entry", "liaoshi_variant", "liaoshi_identification", "turkic_word", "turkic_claim", "turkic_remark", "turkic_form", "loan_spelling", "loan_use", "form", "attestation", "bibliography", "erratum", "large_reading", "large_cognate", "jurchen_link", "example", "example_line", "example_word"):
+    for name in ("character", "grapheme", "reading", "primary_reading", "catalogue_number", "relation", "document", "inscription", "inscription_reference", "rhyme", "cognate", "cognate_reflex", "corpus_lemma", "liaoshi_entry", "liaoshi_variant", "liaoshi_identification", "turkic_word", "turkic_claim", "turkic_remark", "turkic_form", "persian_entry", "loan_spelling", "loan_use", "form", "attestation", "bibliography", "erratum", "large_reading", "large_cognate", "jurchen_link", "example", "example_line", "example_word"):
         print(f"{name}: {db.execute(f'SELECT count(*) FROM {name}').fetchone()[0]}")
     db.close()
 

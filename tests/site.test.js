@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import { COGNATE_BRANCH_KEYS, cognatePreview, fill, graphemeAt, hasBranch, inBranch, ix, jurchenForLarge, jurchenLink, largeGlyphs, largeHanzi, largeUses, matchedReading, phoneticTable, reflexHead, searchLiaoshi, searchTurkic, searchWords, smallForHanzi, smallForLarge, turkicDisputed, uncoded } from '../app/lib/data.js'
+import { COGNATE_BRANCH_KEYS, cognatePreview, DAGGER_SOURCES, fill, graphemeAt, hasBranch, inBranch, ix, jurchenForLarge, jurchenLink, largeGlyphs, largeHanzi, largeUses, matchedReading, PERSIAN_CORPORA, phoneticTable, quotedSpellings, reflexHead, searchLiaoshi, searchPersian, searchTurkic, searchWords, smallForHanzi, smallForLarge, turkicDisputed, uncoded } from '../app/lib/data.js'
 import { readFileSync } from 'node:fs'
 import { indexShapes, parseShapes, rankShapes, rasterize, SIZE } from '../app/lib/shape.js'
 import { blockRows, fold, parseWord, FILLER } from '../app/lib/script.js'
@@ -331,6 +331,13 @@ describe('Mongolic and Oirat cognate comparisons', () => {
   })
 })
 
+test('every Jurchen form printed with a dagger has the definition its source gives', () => {
+  const { words } = JSON.parse(readFileSync('app/public/data/khitan.json', 'utf8'))
+  const cited = new Set(words.flatMap((/** @type {any} */ w) => w.rf ?? []).filter((/** @type {any[]} */ r) => r[0] === 'Jur' && r[1].includes('†')).map((/** @type {any[]} */ r) => r[2]))
+  expect(cited).toEqual(DAGGER_SOURCES)
+  for (const source of DAGGER_SOURCES) for (const messages of [en, ja, zhHans, zhHant]) expect(messages[`cog.dagger.${source}`]).toBeTruthy()
+})
+
 test('a cognate carries its corpus lemmas, most frequent first', () => {
   const { words } = JSON.parse(readFileSync('app/public/data/khitan.json', 'utf8'))
   const horse = words.find((/** @type {any} */ w) => w.k === 'cognate' && w.f === 'mir')
@@ -338,11 +345,28 @@ test('a cognate carries its corpus lemmas, most frequent first', () => {
   for (const w of words) for (let i = 1; i < (w.hc?.length ?? 0); i++) expect(w.hc[i - 1][2]).toBeGreaterThanOrEqual(w.hc[i][2])
 })
 
+test('prose quoting written words gives their spellings, each grapheme on record', () => {
+  fill(JSON.parse(readFileSync('app/public/data/khitan.json', 'utf8')))
+  expect(quotedSpellings('mirǰ［⟦133⟧⟦235⟧⟦162⟧］《馬飼い》')).toEqual([{ text: 'mirǰ［' }, { spelling: '133 235 162' }, { text: '］《馬飼い》' }])
+  expect(quotedSpellings('mori(n)')).toEqual([{ text: 'mori(n)' }])
+  const quoted = ix.words.flatMap((/** @type {any} */ w) => [w.cf ?? '', ...(w.rf ?? []).map((/** @type {any[]} */ r) => r[1])]).flatMap(quotedSpellings).flatMap(p => p.spelling?.split(' ') ?? [])
+  expect(quoted.length).toBeGreaterThan(50)
+  expect(quoted.filter(id => !ix.byId.has(id))).toEqual([])
+})
+
 test('a spelling names its graphemes without a code point once each', () => {
   fill(JSON.parse(readFileSync('app/public/data/khitan.json', 'utf8')))
   expect(uncoded('C09 235 246 ~ C09 235 169').map(g => g.id)).toEqual(['C09'])
   expect(uncoded('235 246')).toEqual([])
   expect(uncoded(undefined)).toEqual([])
+})
+
+test('an unclosed or empty quotation in a note stays text', () => {
+  expect(quotedSpellings('⟦123')).toEqual([{ text: '⟦123' }])
+  expect(quotedSpellings('a ⟦b ⟦133⟧')).toEqual([{ text: 'a ⟦b ' }, { spelling: '133' }])
+  expect(quotedSpellings('a ⟦ ⟧ ⟦b c⟧')).toEqual([{ text: 'a ⟦ ⟧ ⟦b c⟧' }])
+  expect(quotedSpellings('a ⟦⟧ b')).toEqual([{ text: 'a ⟦⟧ b' }])
+  expect(quotedSpellings('a ⟦001⟧⟦002⟧ b')).toEqual([{ text: 'a ' }, { spelling: '001 002' }, { text: ' b' }])
 })
 
 test('a link by code point opens the grapheme filed under a catalogue number', () => {
@@ -377,4 +401,21 @@ test('words connected with Turkic are found by either side, and borrowings come 
   expect(ix.turkic.filter(w => w.f === 'us-g' || w.f === 'kuuz').map(turkicDisputed)).toEqual([true, false])
   expect(heads('tavil')).toEqual(['陶里'])
   expect(searchTurkic('阿魯敦')[0].by[0].nt).toEqual(['rejects two other explanations', '否定另外兩種解釋', '否定另外两种解释', '他の2説を退ける', '다른 두 해석을 기각함'])
+})
+
+test('Persian and Arabic records are searched by original script, Romanization, gloss, and Chinese', () => {
+  expect(PERSIAN_CORPORA).toEqual(['jami', 'khitan_pa'])
+  expect(ix.persian).toHaveLength(32)
+  expect(searchPersian('', 'jami')).toHaveLength(22)
+  expect(searchPersian('', 'khitan_pa')).toHaveLength(10)
+  const romans = (/** @type {string} */ q) => searchPersian(q).map(e => e.r)
+  expect(romans('قوریلتای')).toEqual(['qūrīltāy'])
+  expect(romans('quriltay')).toEqual(['qūrīltāy'])
+  expect(romans('نوكر')).toEqual(['nōkar'])
+  expect(romans('ياسا')).toEqual(['yāsā'])
+  expect(romans('خان بالیغ')).toEqual(['Khān-bālīgh'])
+  expect(romans('菊兒汗')).toEqual(['gūr-khān / kūr-khān'])
+  expect(romans('قز اردو')).toEqual(['Quz-Ordū / Ghuz-Ordū'])
+  expect(romans('ujam')).toEqual(['Ūjām'])
+  expect(romans('zzz')).toEqual([])
 })

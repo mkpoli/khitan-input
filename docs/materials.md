@@ -145,3 +145,9 @@ An entry without an identification has none in the works read so far: Kane (2009
 `spelling` is empty where the work gives no sign numbers, and for `cal°-a` (183.1) and `uji` (131-337), whose signs 183.1 and 337 are not in the catalogue.
 
 Not read yet: Clauson (1972), Erdal (2013), Menges (1953, 1968), Róna-Tas (2019), Vovin (2003, 2013), 杨富学 (2005).
+## Persian and Arabic historical records
+
+`data/persian_records/entries.tsv` holds 32 entries shown under **Persian & Arabic** on `/words`:
+
+- **22 Mongolian and Turco-Mongolic words in Persian script (`jami`)** attested in Rashīd al-Dīn's *Jāmiʿ al-Tawārīkh* and catalogued in Gerhard Doerfer, *Türkische und mongolische Elemente im Neupersischen*, Vols. I–IV (1963–1975), each paired with a normalized Persian spelling, Roman transliteration, gloss, Chinese historical counterpart, and Khitan comparison where applicable. Individual manuscript folios are not yet checked here. Note on manuscripts: Edinburgh University Library Or.Ms.20 (c. 1307–1314) preserves the Arabic translation of the World History (vol. 2), whereas the Persian Mongol Chronicle (vol. 1) is preserved in BnF Supplément persan 1113 (c. 1430–1434) and Topkapı Hazine 1653/1654.
+- **10 Khitan / Liao / Qara Khitai terms, titles, and capital names in Persian and Arabic historical sources (`khitan_pa`)** from Juvaynī's *Tārīkh-i Jahāngushā* (ed. Qazvīnī 1916, vol. 2), al-Marwazī's *Ṭabāʾiʿ al-ḥayawān* (ed. Minorsky 1942, Arabic text p. 18, trans. p. 18, comm. pp. 74–75), Rashīd al-Dīn, Ibn al-Athīr, Gardīzī, al-Kāshgharī, and Michal Biran (2005), keeping linguistic origin (`Khit`, `Khit?`, `Turk`, `MMo`, `Turk-Khit`, etc.) distinct from historical association. Includes `گورخان` (*gūr-khān* / *kūr-khān*, 菊兒汗, with a note on the disputed first syllable *gür-* vs *kür-*) and al-Marwazī's Khitan capital `اوجام` (*Ūjām*).

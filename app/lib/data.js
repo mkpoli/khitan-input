@@ -8,6 +8,7 @@ export const ix = {
   /** @type {any[]} */ words: [],
   /** @type {any[]} */ liaoshi: [],
   /** @type {any[]} */ turkic: [],
+  /** @type {any[]} */ persian: [],
   /** @type {any[]} */ examples: [],
   /** @type {any[]} */ documents: [],
   /** @type {any[]} */ inscriptions: [],
@@ -53,7 +54,7 @@ export function fill(data) {
   ix.wordsByHanzi.clear()
   ix.source.clear()
   ix.readings = []
-  Object.assign(ix, { graphemes: data.graphemes, words: data.words, liaoshi: data.liaoshi ?? [], turkic: data.turkic ?? [], examples: data.examples, documents: data.documents, inscriptions: data.inscriptions, sources: data.sources, large: data.large, jurchenLinks: data.jurchen ?? [] })
+  Object.assign(ix, { graphemes: data.graphemes, words: data.words, liaoshi: data.liaoshi ?? [], turkic: data.turkic ?? [], persian: data.persian ?? [], examples: data.examples, documents: data.documents, inscriptions: data.inscriptions, sources: data.sources, large: data.large, jurchenLinks: data.jurchen ?? [] })
   /** @type {Map<string, { pua: string, khitan: string, khitanReading: string, j: string, jurchen: string, reading: string, gloss: string, lw: number | null, items: { rel: string, g: string, w: string }[] }>} */
   const jurchenMap = new Map()
   for (const row of ix.jurchenLinks) {
@@ -123,6 +124,11 @@ export function fill(data) {
     const forms = (w.fm ?? []).map((/** @type {any} */ f) => f.f)
     w.search = [w.f, w.f && fold(w.f), w.h, w.t, fold(w.t), ...w.g, ...cited, ...forms, ...forms.map(fold)].filter(Boolean).join(' ').toLowerCase()
   }
+  for (const e of ix.persian) {
+    const plainOrig = normalizeArabicPersian(e.o)
+    const plainRoman = stripLatinMarks(e.r)
+    e.search = [e.o, plainOrig, e.r, plainRoman, fold(e.r), e.g, e.h, e.loc, e.cf, e.nt].filter(Boolean).join(' ').toLowerCase()
+  }
 }
 
 /** The parts of the list of words connected with Turkic, in the order shown. */
@@ -142,6 +148,24 @@ export function turkicDisputed(w) {
   const doubts = w.by.filter((/** @type {any} */ c) => ['open', 'other', 'opposite', 'shared', 'reread', 'rejected'].includes(c.v))
   const origins = w.by.filter((/** @type {any} */ c) => ['turkic', 'uyghur', 'oguric', 'through'].includes(c.v))
   return doubts.some((/** @type {any} */ d) => origins.some((/** @type {any} */ o) => author(o) !== author(d)))
+}
+
+export const PERSIAN_CORPORA = /** @type {const} */ (['jami', 'khitan_pa'])
+
+/** Strip Arabic/Persian vowel marks, fold kaf/yeh variants (ك→ک, ي/ى→ی), and normalize ZWNJ to space for search. @param {string} text */
+const normalizeArabicPersian = text => text.replace(/[\u064B-\u065F\u0670]/g, '').replaceAll('\u0643', '\u06A9').replace(/[\u064A\u0649]/g, '\u06CC').replaceAll('\u200C', ' ').replace(/\s+/g, ' ')
+
+/** Remove Latin macrons/dots/acute/caron/ayn/hamza marks so plain ASCII finds Romanized forms. @param {string} text */
+const stripLatinMarks = text => text.normalize('NFD').replace(/[\u0300-\u036fʿʾ']/g, '').normalize('NFC')
+
+/** Persian and Arabic records matching the query and optional corpus filter. @param {string} query @param {string} [corpus] */
+export function searchPersian(query, corpus = '') {
+  const q = query.trim().toLowerCase()
+  const qPlain = stripLatinMarks(normalizeArabicPersian(q))
+  const folded = fold(q)
+  return ix.persian.filter(e =>
+    (!corpus || e.co === corpus)
+    && (!q || e.search.includes(q) || (qPlain && e.search.includes(qPlain)) || (folded && e.search.includes(folded))))
 }
 
 /** Entries of the 遼史 glossary holding the query. @param {string} query @param {boolean} [identified] only those a scholar identifies with a small-script word */
@@ -210,6 +234,10 @@ export const wordsWith = id => ix.words.filter(w => w.sp && w.sp.replace(/~/g, '
 /** The graphemes of a spelling that have no code point, each once. @param {string} [sp] @returns {any[]} */
 export const uncoded = sp => [...new Set((sp ?? '').replace(/~/g, ' ').split(/\s+/).filter(Boolean))]
   .map(id => ix.byId.get(id)).filter(g => g && !g.char)
+
+/** Prose with written words quoted as ⟦id⟧ runs, cut into text and spellings. @param {string} text @returns {{ text?: string, spelling?: string }[]} */
+export const quotedSpellings = text => text.split(/((?:⟦[^⟦⟧\s]+⟧)+)/).filter(Boolean)
+  .map(part => /^⟦[^⟦⟧\s]+⟧/.test(part) ? { spelling: part.slice(1, -1).split('⟧⟦').join(' ') } : { text: part })
 
 /** The primary reading of a character, for transcription. @param {string} ch */
 export const readingOf = ch => ix.byChar.get(ch)?.v ?? ''
@@ -338,6 +366,9 @@ const PREVIEW_GROUPS = [
   ['Dag', 'MgrH', 'Dgx', 'Bao', 'EYu', 'Bur', 'Kmg'],
 ]
 const PREVIEW_FALLBACK = ['Mong', 'MM', 'WO', 'SO', 'Kalm', 'Dag', 'MgrH', 'Dgx', 'Bao', 'EYu', 'Bur', 'Kmg', 'Kgj']
+
+/** Sources that define the dagger they print; the definition is `cog.dagger.<source>`. */
+export const DAGGER_SOURCES = new Set(['janhunen2003', 'kane_miyake2024'])
 
 /** Pick up to three representative Mongolic reflexes (prioritizing the active branch filter when set), and the Jurchen comparison if there is one, for a collapsed word row. @param {any[][]} [rf] @param {string} [branch] */
 export function cognatePreview(rf, branch = '') {
