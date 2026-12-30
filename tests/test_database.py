@@ -56,6 +56,22 @@ class Database(unittest.TestCase):
     def test_rhyme_scans_stay_in_their_document(self):
         self.assertEqual(self.one("SELECT reading FROM rhyme WHERE document='B.CAL' AND verse='2'"), "tuu")
 
+    def test_turkic_words_have_sources_and_known_graphemes(self):
+        self.assertEqual(self.one("SELECT count(*) FROM turkic_word"), 64)
+        self.assertEqual(self.one("SELECT count(*) FROM turkic_word WHERE n NOT IN (SELECT n FROM turkic_claim)"), 0)
+        self.assertEqual(self.one("SELECT count(DISTINCT n) FROM turkic_form"), 33)
+        self.assertEqual(self.one("SELECT count(*) FROM turkic_form WHERE source='wiktionary_turkic' AND revision IS NULL"), 0)
+        for remark in ("note FROM turkic_claim", "note FROM turkic_form", "gloss FROM turkic_form"):
+            column = remark.split()[0]
+            self.assertEqual(self.one(f"SELECT count(*) FROM (SELECT {remark}) WHERE {column} NOT IN (SELECT en FROM turkic_remark)"), 0, remark)
+        for table in ("turkic_claim", "turkic_form"):
+            for (source,) in self.db.execute(f"SELECT DISTINCT source FROM {table}"):
+                self.assertEqual(self.one("SELECT count(*) FROM source WHERE id=?", source), 1, source)
+        graphemes = {r[0] for r in self.db.execute("SELECT id FROM grapheme")}
+        for n, spelling in self.db.execute("SELECT n, spelling FROM turkic_word WHERE spelling IS NOT NULL"):
+            for grapheme in spelling.replace("~", " ").replace("/", " ").split():
+                self.assertIn(grapheme, graphemes, n)
+
     def test_liaoshi_glossary_keeps_text_and_identifications_apart(self):
         self.assertEqual(self.one("SELECT count(*) FROM liaoshi_entry"), 198)
         self.assertEqual(self.one("SELECT count(DISTINCT n) FROM liaoshi_identification"), 39)

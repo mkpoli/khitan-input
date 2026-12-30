@@ -1,0 +1,65 @@
+n	part	form	spelling	hanzi	turkic	gloss	gloss_zh_hant	gloss_zh_hans	gloss_ja	gloss_ko
+1	title	ir-g-en	235 334 140	夷離堇	erkin, irkin	tribal chief	部族首領	部族首领	部族の長	부족장
+2	title	û-e, û-e₂	372 348 ~ 372 109	于越	öge, ügä	a title, "counsellor"	官號，「顧問」	官号，“顾问”	称号「顧問」	칭호, ‘고문’
+3	title	di-í₂-in	037 114 018	惕隱	tegin	a title	官號	官号	称号	칭호
+4	title	d-y z-in	254 020 / 258 018	特進	tegin	a title	官號	官号	称号	칭호
+5	title		333	忒里蹇	terken, tärkän	empress	皇后	皇后	皇后	황후
+6	title	l-ém-a	261 270 189	林牙	el ïmga, alïmga	scribe, academician	書記，學士	书记，学士	書記，学士	서기, 학사
+7	title			可敦	qatun	empress	皇后	皇后	皇后	황후
+8	title			達剌干	tarqan	a title	官號	官号	称号	칭호
+9	title			梅里	buyruq	a title of imperial in-laws	后族的官號	后族的官号	外戚の称号	외척의 칭호
+10	title			莫弗紇, 莫賀弗	莫賀弗	tribal chief	部族首領	部族首领	部族の長	부족장
+11	title			阿魯敦	altun	"gold", in 阿魯敦于越	「金」，見於阿魯敦于越	“金”，见于阿鲁敦于越	「金」，阿魯敦于越に見える	‘금’, 阿魯敦于越에 보임
+12	title			詳穩	sangun, sängün	general	將軍	将军	将軍	장군
+13	title			賀跋支	kapïgčï	door-keeper	守門者	守门者	門番	문지기
+14	title			闥林	tärim	official of the subject states	屬國官	属国官	属国の官	속국의 관리
+15	title			蒲古	bökä	wrestler	力士	力士	力士	역사(씨름꾼)
+16	title	il-bun	302 288	夷離畢	el begi	tribal judge	掌刑獄的官	掌刑狱的官	刑獄をつかさどる官	형옥을 맡은 관리
+17	title		355	斡魯朵	ordu, ordo	ordo, palace	宮帳	宫帐	宮帳	궁장
+18	title	dor	218		törü	seal, rite	印，禮	印，礼	印，礼	도장, 예
+19	title	ming	207		mïŋ, bïŋ; bïŋa	thousand; military unit	千；軍事單位	千；军事单位	千，軍の単位	천; 군사 단위
+20	borrowing	tau-li-a	029 206 189	陶里	tabïšgan	hare	兔	兔	ウサギ	토끼
+21	borrowing	t-qo-a	247 168 189		takïgu	hen	雞	鸡	ニワトリ	닭
+22	borrowing	ém-a	270 189		ïmga	goat	山羊	山羊	ヤギ	염소
+23	borrowing	hus-hu	216 151		küskü	rat	鼠	鼠	ネズミ	쥐
+24	borrowing	uni	059		ineg, ingek	ox (year)	牛（年）	牛（年）	丑（年）	소(해)
+25	borrowing	lu	208		lu, luu	dragon	龍	龙	竜	용
+26	borrowing	ci-(r)-	162		yaz-	to write	寫	写	書く	쓰다
+27	borrowing	cal°-a			taš	stone	石	石	石	돌
+28	borrowing	d-ia	254 335		yagï	enemy	敵人	敌人	敵	적
+29	borrowing	us-g	068 334		üsig, üǰeg	letter, writing	文字	文字	文字	글자
+30	borrowing	b-as	311 174		basa	again	又，再	又，再	また	다시
+31	borrowing	b-u₅	311 131		bo, bu	this, that	這，那	这，那	これ，それ	이, 그
+32	borrowing	bod	309		bod	body, person	身體，人	身体，人	体，人	몸, 사람
+33	borrowing	t(e)-, t-gu	247 165		te-	to say	說	说	言う	말하다
+34	borrowing	úr-u, úr-i	097 131 ~ 097 339		urï	son; lad	兒子；少年	儿子；少年	息子，若者	아들; 젊은이
+35	borrowing	b-u-har₃	311 131 006		buhar	temple	寺廟	寺庙	寺	절
+36	borrowing	l-iu-	261 019		öl-	to pass away	去世	去世	亡くなる	돌아가다
+37	borrowing	bool-	311 186 149 ~ 295 186 149		bol-	to become	成為	成为	なる	되다
+38	borrowing	qudug		苦統, 胡篤	qut	blessing, good fortune	福	福	福	복
+39	name	Ku-ung-úr	178 345 097	控骨里	qoŋur	personal name	人名	人名	人名	인명
+40	name	S-ên G-e	244 073 / 334 348		Säŋä	personal name	人名	人名	人名	인명
+41	name	Sh-úng-or	028 357 076	雙古	čongqur	personal name	人名	人名	人名	인명
+42	name	S-ar-ha-án	244 123 051 290	撒懶	sazagan	personal name	人名	人名	人名	인명
+43	name	Xe-l-ñ	268 261 222	解領	kelin	woman’s name	女子名	女子名	女性の名	여자 이름
+44	uncertain	tu-úr-	202 097		tōr-	to die (honorific)	薨逝（敬語）	薨逝（敬语）	薨じる（敬語）	돌아가시다 (높임말)
+45	uncertain	t-ud₁	247 344	都督	totoq	military governor	都督	都督	都督	도독
+46	uncertain	qa-ha-an	053 051 011	可汗	qagan	emperor	皇帝	皇帝	皇帝	황제
+47	uncertain	bai-en₂	061 140		bayan	dynasty	朝代	朝代	王朝	왕조
+48	uncertain	y-or-ñ	020 076 222		yaru-, yarïn	light, to shine	光，照耀	光，照耀	光，輝く	빛, 빛나다
+49	uncertain	m-en	133 140		menggü	holy	神聖	神圣	聖なる	거룩한
+50	uncertain	sh-ri-	028 235	石烈	čerig	tribal unit	部族單位	部族单位	部族の単位	부족 단위
+51	uncertain			阿札割只	ajačï	an official	官名	官名	官名	관직명
+52	uncertain			失剌孫	sylysyn	leopard	豹	豹	ヒョウ	표범
+53	uncertain			暴里	bars	name given to a rebel; "demon"	賜予叛者的名字；「惡鬼」	赐予叛者的名字；“恶鬼”	謀反者に与えた名，「悪鬼」	반역자에게 준 이름; ‘악귀’
+54	uncertain	uji			uz	craftsman	工匠	工匠	職人	장인
+55	uncertain	xo-mu			qapïrčag	coffin	棺	棺	棺	관
+56	compared			曷朮	迦沙	iron	鐵	铁	鉄	철
+57	compared	boyroγʷ	C09 235 169		buyruq	minister	大臣	大臣	大臣	대신
+58	compared	bay	061		bay	rich	富	富	富む	부유한
+59	compared	bud-	309		büt-	to succeed	成就	成就	成る	이루어지다
+60	compared	əzən	244 140		äsän	well, at peace	平安	平安	安らか	평안한
+61	compared	ter-	074		tarï-	to sow	播種	播种	種をまく	씨 뿌리다
+62	compared	kuuz	178 041 ~ 233 041		küč	strength	力	力	力	힘
+63	compared	har	321		qara	black	黑	黑	黒い	검은
+64	compared	dalu-ñ	141 222		taluy	sea	海	海	海	바다

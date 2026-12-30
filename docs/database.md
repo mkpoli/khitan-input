@@ -72,6 +72,9 @@ His values keep their printed marks: a lowered digit separates homophones (`jur�
 | `corpus_lemma` | 139 | lemmas of the Historical Corpus of the Mongolic Languages that match a Mongolic comparandum, with occurrences and number of texts on 2026-12-25; `pos` is the corpus's own automatic label and is wrong for some lemmas (*bide* 'we' is a noun there) |
 | `liaoshi_entry`, `liaoshi_variant` | 198, 54 | the glossary of the 遼史 (卷116, 國語解) as printed in the early Ming edition, with leaf numbers, and the readings of the 1606 print that differ |
 | `liaoshi_identification` | 81 | words of 39 glossary entries that a scholar identifies with a small-script word, with the printed reading and page; `status` is `uncertain` where the scholar doubts it, and 4 entries have only such rows |
+| `turkic_word`, `turkic_claim` | 64, 123 | Khitan words a scholar connects with Turkic, and what each scholar says of the direction, how sure they are, and on which page |
+| `turkic_remark` | 66 | the remarks and meanings in those tables, in the five languages of the site |
+| `turkic_form` | 215 | the Turkic word in other Turkic languages, for 33 of the 64 words, from the named source's own word set; says nothing about Khitan |
 | `loan_spelling`, `loan_use` | 702, 1490 | Chinese words in the small script, by rhyme group |
 | `form` | 1178 | spellings with transcription, harvested from running text, by `source` |
 | `example`, `example_line`, `example_word` | 13, 36, 249 | interlinear sentences from Otake (2018), with citation; glosses by line because one gloss can cover two written words |

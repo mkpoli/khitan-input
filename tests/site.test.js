@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import { COGNATE_BRANCH_KEYS, cognatePreview, DAGGER_SOURCES, fill, graphemeAt, hasBranch, inBranch, ix, jurchenForLarge, jurchenLink, largeGlyphs, largeHanzi, largeUses, matchedReading, PERSIAN_CORPORA, phoneticTable, quotedSpellings, reflexHead, searchLiaoshi, searchPersian, searchWords, smallForHanzi, smallForLarge, uncoded } from '../app/lib/data.js'
+import { COGNATE_BRANCH_KEYS, cognatePreview, DAGGER_SOURCES, fill, graphemeAt, hasBranch, inBranch, ix, jurchenForLarge, jurchenLink, largeGlyphs, largeHanzi, largeUses, matchedReading, PERSIAN_CORPORA, phoneticTable, quotedSpellings, reflexHead, searchLiaoshi, searchPersian, searchTurkic, searchWords, smallForHanzi, smallForLarge, turkicDisputed, uncoded } from '../app/lib/data.js'
 import { readFileSync } from 'node:fs'
 import { indexShapes, parseShapes, rankShapes, rasterize, SIZE } from '../app/lib/shape.js'
 import { blockRows, fold, parseWord, FILLER } from '../app/lib/script.js'
@@ -386,6 +386,21 @@ test('the 遼史 glossary is searched by its text, a variant or a scholar’s re
   expect(heads('敝穩')).toEqual(['敞穩'])
   expect(heads('tawľaa')).toEqual(['陶里樺'])
   expect(searchLiaoshi('敞穩')[0].id).toEqual([{ w: '敞穩', sp: '162 175 273', r: 'ci-eng-un', s: 'rona_tas2026v1', p: 138 }])
+})
+
+test('words connected with Turkic are found by either side, and borrowings come first', () => {
+  expect(ix.turkic).toHaveLength(64)
+  expect(ix.turkic.map(w => w.k).filter((k, i, all) => k !== all[i - 1])).toEqual(['borrowing', 'title', 'name', 'uncertain', 'compared'])
+  expect(searchTurkic('', 'title')).toHaveLength(19)
+  const heads = (/** @type {string} */ q) => searchTurkic(q).map(w => w.h ?? w.f)
+  expect(heads('惕隱')).toEqual(['惕隱'])
+  expect(heads('tabïšgan')).toEqual(['陶里'])
+  expect(heads('таушан')).toEqual(['陶里'])
+  expect(turkicDisputed(searchTurkic('夷離堇')[0])).toBe(false)
+  expect(turkicDisputed(searchTurkic('詳穩')[0])).toBe(true)
+  expect(ix.turkic.filter(w => w.f === 'us-g' || w.f === 'kuuz').map(turkicDisputed)).toEqual([true, false])
+  expect(heads('tavil')).toEqual(['陶里'])
+  expect(searchTurkic('阿魯敦')[0].by[0].nt).toEqual(['rejects two other explanations', '否定另外兩種解釋', '否定另外两种解释', '他の2説を退ける', '다른 두 해석을 기각함'])
 })
 
 test('Persian and Arabic records are searched by original script, Romanization, gloss, and Chinese', () => {

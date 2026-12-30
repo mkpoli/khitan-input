@@ -28,6 +28,9 @@ Citations and terms are in `data/sources.tsv`.
 | Róna-Tas (2026), [vol. 1](https://konfuciuszintezet.hu/downloads/monographs/Rona-Tas_Gaoshi_VOL-1.pdf) 4.4, and vol. 2 18.1.2 | small-script spellings for words the 遼史 gives in Chinese transcription, in `data/liaoshi_glossary/identifications.tsv` | free download; no licence stated |
 | 『遼史』卷116 國語解: early Ming print, National Library of China 03821, [vol. 24](https://commons.wikimedia.org/wiki/File:NLC892-411999008909-219265_%E9%81%BC%E5%8F%B2_%E7%AC%AC24%E5%86%8A.pdf); 1606 print of the 北京國子監, National Archives of Japan 281-0027, [vol. 12](https://commons.wikimedia.org/wiki/File:NAJDA-281-0027_%E9%81%BC%E5%8F%B212.pdf) | 198 entries, transcribed by eye from the first print and compared with the second, in `data/liaoshi_glossary/` | public domain |
 | 清格爾泰 et al. (1985), 『契丹小字研究』, pp. 110–118 | identifications of glossary words with small-script words | publisher's copyright |
+| Róna-Tas (2016, 2017, 2021, 2026); Ünal (2022); 孙伯君 and 聂鸿音 (2008); 愛新覚羅 (2009); Wu and Janhunen (2010); Kane (2009); 大竹 (2015c, 2017, 2018, 2020) | statements that a Khitan word is connected with Turkic, with page, in `data/turkic/claims.tsv` | copyright of the authors and publishers; single forms cited |
+| Savelyev and Robbeets (2020), [dataset](https://github.com/lexibank/savelyevturkic) | five Turkic cognate sets, in `data/turkic/forms_savelyev2020.tsv` | CC BY 4.0 |
+| English Wiktionary, reconstructed Proto-Turkic entries, with the version of each | descendants of 32 Turkic words, in `data/turkic/forms_wiktionary.tsv` | CC BY-SA 4.0; that file stays under the same licence |
 | [Liu and Wang 2004 list](https://babelstone.co.uk/Khitan/LiuWang2004.html), transcribed by West | 189 large-script reconstructions | none stated |
 | [BabelStone Khitan Large Glyphs](https://www.babelstone.co.uk/Fonts/KhitanLarge.html) v1.012, 2023 | the face of the Large script page and the large-script drawing search; 1,469 Private Use glyphs, unordered and experimental | redistributable, not for sale alone |
 | Kiyose Gizaburō Norifu 清瀬義三郎則府, 「女真文字」, [地球ことば村](https://www.chikyukotobamura.org/muse/wr_easia_9.html), updated 2022-06-18 | the nine Jurchen characters with a Khitan large-script form, and the four directions written with a stem and a suffix | cited |
@@ -131,6 +134,17 @@ Jurchen Small Script; `character.jurchen_tentative` carries that. Noto Serif Khi
 
 An entry without an identification has none in the works read so far: Kane (2009), Otake (2015c, 2020), Róna-Tas (2026) and 清格爾泰 et al. (1985).
 
+## Words connected with Turkic
+
+`data/turkic/` keeps what is said about Khitan apart from the forms in Turkic languages.
+
+- `words.tsv` and `claims.tsv`: 64 Khitan words, and what each scholar says of them. `relation` is the origin the scholar gives, `certainty` how sure they are, `cited` the form they cite where it differs from the head form, `after` the work they follow. Where scholars differ, each has a row. The glosses in Chinese, Japanese and Korean are translations of the English one.
+- `remarks.tsv`: each English remark or meaning used in the other files, with its translation into the languages of the site.
+- `forms_wiktionary.tsv` and `forms_savelyev2020.tsv`: the Turkic word in other Turkic languages. A form is listed only where the source puts it in the same set. Nothing is matched here by sound, and the forms say nothing about Khitan.
+
+`spelling` is empty where the work gives no sign numbers, and for `cal°-a` (183.1) and `uji` (131-337), whose signs 183.1 and 337 are not in the catalogue.
+
+Not read yet: Clauson (1972), Erdal (2013), Menges (1953, 1968), Róna-Tas (2019), Vovin (2003, 2013), 杨富学 (2005).
 ## Persian and Arabic historical records
 
 `data/persian_records/entries.tsv` holds 32 entries shown under **Persian & Arabic** on `/words`:
