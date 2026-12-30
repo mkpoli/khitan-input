@@ -22,7 +22,9 @@ from __future__ import annotations
 import gzip
 import hashlib
 import json
+import os
 import pathlib
+import urllib.parse
 import urllib.request
 
 import numpy as np
@@ -50,7 +52,14 @@ def fetch(source: dict) -> Image.Image:
     """Read the page photograph, downloading it once and checking its digest."""
     CACHE.mkdir(parents=True, exist_ok=True)
     path = CACHE / source['image']
+    if path.exists():
+        digest = hashlib.sha256(path.read_bytes()).hexdigest()
+        if digest != source['sha256']:
+            path.unlink()
     if not path.exists():
+        parsed = urllib.parse.urlparse(source['url'])
+        if parsed.scheme != 'https':
+            raise SystemExit(f'{path.name}: expected https URL, got {source["url"]!r}')
         request = urllib.request.Request(
             source['url'], headers={'User-Agent': 'khitan-input/0.1 (https://khitan.mkpo.li/)'})
         with urllib.request.urlopen(request, timeout=120) as response:
@@ -58,7 +67,9 @@ def fetch(source: dict) -> Image.Image:
         digest = hashlib.sha256(data).hexdigest()
         if digest != source['sha256']:
             raise SystemExit(f'{path.name}: expected {source["sha256"]}, downloaded {digest}')
-        path.write_bytes(data)
+        tmp = path.with_suffix(f'{path.suffix}.tmp')
+        tmp.write_bytes(data)
+        os.replace(tmp, path)
     data = path.read_bytes()
     digest = hashlib.sha256(data).hexdigest()
     if digest != source['sha256']:

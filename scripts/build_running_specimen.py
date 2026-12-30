@@ -28,6 +28,38 @@ MUTED = (112, 108, 100)
 RED = (176, 48, 40)
 
 
+SERIF_FONTS = (
+    '/usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf',
+    '/System/Library/Fonts/Supplemental/Times New Roman.ttf',
+    'C:/Windows/Fonts/georgia.ttf',
+    'DejaVuSerif.ttf',
+)
+SANS_FONTS = (
+    '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf',
+    '/System/Library/Fonts/Supplemental/Arial.ttf',
+    'C:/Windows/Fonts/arial.ttf',
+    'DejaVuSans.ttf',
+)
+CJK_FONTS = (
+    '/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc',
+    '/usr/share/fonts/noto-cjk/NotoSansCJK-Regular.ttc',
+    '/System/Library/Fonts/PingFang.ttc',
+    '/System/Library/Fonts/STHeiti Medium.ttc',
+    'C:/Windows/Fonts/msyh.ttc',
+    'NotoSansCJK-Regular.ttc',
+)
+
+
+def load_font(candidates: tuple[str, ...], size: int) -> ImageFont.ImageFont | ImageFont.FreeTypeFont:
+    """Load the first available system font from `candidates`, falling back to Pillow's default."""
+    for candidate in candidates:
+        try:
+            return ImageFont.truetype(candidate, size)
+        except OSError:
+            continue
+    return ImageFont.load_default(size=size)
+
+
 def main() -> None:
     """Render the source page, the seven anchors and every cut form."""
     if not SOURCE.exists():
@@ -37,11 +69,11 @@ def main() -> None:
     source = Image.open(SOURCE).convert('RGB')
     cut_font = ImageFont.truetype(str(FONT), 104)
     grid_font = ImageFont.truetype(str(FONT), 46)
-    title_font = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf', 46)
-    subtitle_font = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf', 22)
-    label_font = ImageFont.truetype('/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc', 17)
-    small_font = ImageFont.truetype('/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc', 13)
-    index_font = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf', 15)
+    title_font = load_font(SERIF_FONTS, 46)
+    subtitle_font = load_font(SANS_FONTS, 22)
+    label_font = load_font(CJK_FONTS, 17)
+    small_font = load_font(CJK_FONTS, 13)
+    index_font = load_font(SANS_FONTS, 15)
 
     canvas = Image.new('RGB', (WIDTH, HEIGHT), PAPER)
     draw = ImageDraw.Draw(canvas)
