@@ -26,7 +26,8 @@ from otake_pdf import Thesis, ids  # noqa: E402
 
 OUT = Path(__file__).parent.parent / "data" / "otake_papers"
 PHONE = r"[a-zA-Zəɵʊɪıɨäöüëȫǖǟūāēīōȳůïǰčšžňľŋγχğḥʷᵘ̯̠̈̄’]"
-WORD = rf"\*?{PHONE}+(?:[-=.]{PHONE}+)*\??"
+# Three dots stand for an unread part of the word: č..., m...öγʷ, ...id.
+WORD = rf"\*?(?:\.{{3}})?{PHONE}+(?:(?:\.{{3}}|[-=.]){PHONE}+)*(?:\.{{3}})?\??"
 
 
 def write(name: str, header: list[str], rows: list[list]) -> None:
@@ -115,9 +116,8 @@ def reference(directory: str, marker: str) -> str:
 def pairs(text: str) -> list[tuple[str, str]]:
     """Each Khitan word with its transcription; a phrase of n words is followed by n transcriptions, in order."""
     found = []
-    # Three dots stand for the unread rest of a transcribed word.
-    for m in re.finditer(rf"((?:⟦[^⟧]+⟧)+(?:[^\S\n]+(?:⟦[^⟧]+⟧)+)*)(-?)[^\S\n]*({WORD}(?:(?:\.\.\.)?[^\S\n]+{WORD})*)", text):
-        khitan, latin = m[1].split(), [w.removesuffix("...") for w in m[3].split()]
+    for m in re.finditer(rf"((?:⟦[^⟧]+⟧)+(?:[^\S\n]+(?:⟦[^⟧]+⟧)+)*)(-?)[^\S\n]*({WORD}(?:[^\S\n]+{WORD})*)", text):
+        khitan, latin = m[1].split(), m[3].split()
         if m[2]:  # A hyphen ties the last word to its suffix.
             found.append((khitan[-1], latin[0]))
         elif len(khitan) <= len(latin):

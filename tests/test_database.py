@@ -159,6 +159,11 @@ class Database(unittest.TestCase):
             found = [r[0] for r in self.db.execute("SELECT transcription FROM form WHERE source=? AND spelling=?", (source, spelling))]
             self.assertEqual(found, [form], spelling)
 
+    def test_later_papers_keep_the_dots_of_partly_read_words(self):
+        for spelling, form in (("162 299", "č..."), ("162 335 299", "čää..."), ("133 253 118", "m...öγʷ"), ("248 118", "...öγʷ"), ("365 339", "...ii")):
+            found = [r[0] for r in self.db.execute("SELECT transcription FROM form WHERE source='otake2016' AND spelling=?", (spelling,))]
+            self.assertEqual(found, [form], spelling)
+
     def test_jurchen_links_match_large_readings(self):
         self.assertEqual(self.one("SELECT count(*) FROM jurchen_link"), 18)
         for pua, kr, lw in self.db.execute("SELECT khitan_pua, khitan_reading, liu_wang_no FROM jurchen_link WHERE liu_wang_no IS NOT NULL"):
