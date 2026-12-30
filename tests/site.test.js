@@ -398,6 +398,7 @@ test('Persian and Arabic records are searched by original script, Romanization, 
   expect(romans('quriltay')).toEqual(['qūrīltāy'])
   expect(romans('نوكر')).toEqual(['nōkar'])
   expect(romans('ياسا')).toEqual(['yāsā'])
+  expect(romans('خان بالیغ')).toEqual(['Khān-bālīgh'])
   expect(romans('菊兒汗')).toEqual(['gūr-khān / kūr-khān'])
   expect(romans('قز اردو')).toEqual(['Quz-Ordū / Ghuz-Ordū'])
   expect(romans('ujam')).toEqual(['Ūjām'])

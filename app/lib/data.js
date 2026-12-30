@@ -126,8 +126,8 @@ export function fill(data) {
 
 export const PERSIAN_CORPORA = /** @type {const} */ (['jami', 'khitan_pa'])
 
-/** Strip Arabic/Persian vowel marks and fold Arabic kaf/yeh variants (ك→ک, ي/ى→ی) for search. @param {string} text */
-const normalizeArabicPersian = text => text.replace(/[\u064B-\u065F\u0670]/g, '').replaceAll('\u0643', '\u06A9').replace(/[\u064A\u0649]/g, '\u06CC')
+/** Strip Arabic/Persian vowel marks, fold kaf/yeh variants (ك→ک, ي/ى→ی), and normalize ZWNJ to space for search. @param {string} text */
+const normalizeArabicPersian = text => text.replace(/[\u064B-\u065F\u0670]/g, '').replaceAll('\u0643', '\u06A9').replace(/[\u064A\u0649]/g, '\u06CC').replaceAll('\u200C', ' ').replace(/\s+/g, ' ')
 
 /** Remove Latin macrons/dots/acute/caron/ayn/hamza marks so plain ASCII finds Romanized forms. @param {string} text */
 const stripLatinMarks = text => text.normalize('NFD').replace(/[\u0300-\u036fʿʾ']/g, '').normalize('NFC')
