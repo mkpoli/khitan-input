@@ -72,6 +72,15 @@ class Database(unittest.TestCase):
             for grapheme in (spelling or "").replace("~", " ").replace("/", " ").split():
                 self.assertIn(grapheme, graphemes, part)
 
+    def test_persian_records_keep_original_roman_and_known_sources(self):
+        self.assertEqual(self.one("SELECT count(*) FROM persian_entry"), 32)
+        self.assertEqual(self.one("SELECT count(*) FROM persian_entry WHERE corpus='jami'"), 22)
+        self.assertEqual(self.one("SELECT count(*) FROM persian_entry WHERE corpus='khitan_pa'"), 10)
+        self.assertEqual(self.one("SELECT count(*) FROM persian_entry WHERE original='' OR roman=''"), 0)
+        for (source,) in self.db.execute("SELECT DISTINCT source FROM persian_entry"):
+            self.assertEqual(self.one("SELECT count(*) FROM source WHERE id=?", source), 1, source)
+        self.assertIn("gür", self.one("SELECT note FROM persian_entry WHERE original='گورخان'"))
+
     def test_loan_spelling_keeps_its_hanzi(self):
         self.assertEqual(self.one("SELECT transliteration FROM loan_spelling WHERE hanzi='檀'"), "taan")
 

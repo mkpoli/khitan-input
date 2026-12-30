@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import { COGNATE_BRANCH_KEYS, cognatePreview, DAGGER_SOURCES, fill, graphemeAt, hasBranch, inBranch, ix, jurchenForLarge, jurchenLink, largeGlyphs, largeHanzi, largeUses, matchedReading, phoneticTable, quotedSpellings, reflexHead, searchLiaoshi, searchWords, smallForHanzi, smallForLarge, uncoded } from '../app/lib/data.js'
+import { COGNATE_BRANCH_KEYS, cognatePreview, DAGGER_SOURCES, fill, graphemeAt, hasBranch, inBranch, ix, jurchenForLarge, jurchenLink, largeGlyphs, largeHanzi, largeUses, matchedReading, PERSIAN_CORPORA, phoneticTable, quotedSpellings, reflexHead, searchLiaoshi, searchPersian, searchWords, smallForHanzi, smallForLarge, uncoded } from '../app/lib/data.js'
 import { readFileSync } from 'node:fs'
 import { indexShapes, parseShapes, rankShapes, rasterize, SIZE } from '../app/lib/shape.js'
 import { blockRows, fold, parseWord, FILLER } from '../app/lib/script.js'
@@ -386,4 +386,20 @@ test('the 遼史 glossary is searched by its text, a variant or a scholar’s re
   expect(heads('敝穩')).toEqual(['敞穩'])
   expect(heads('tawľaa')).toEqual(['陶里樺'])
   expect(searchLiaoshi('敞穩')[0].id).toEqual([{ w: '敞穩', sp: '162 175 273', r: 'ci-eng-un', s: 'rona_tas2026v1', p: 138 }])
+})
+
+test('Persian and Arabic records are searched by original script, Romanization, gloss, and Chinese', () => {
+  expect(PERSIAN_CORPORA).toEqual(['jami', 'khitan_pa'])
+  expect(ix.persian).toHaveLength(32)
+  expect(searchPersian('', 'jami')).toHaveLength(22)
+  expect(searchPersian('', 'khitan_pa')).toHaveLength(10)
+  const romans = (/** @type {string} */ q) => searchPersian(q).map(e => e.r)
+  expect(romans('قوریلتای')).toEqual(['qūrīltāy'])
+  expect(romans('quriltay')).toEqual(['qūrīltāy'])
+  expect(romans('نوكر')).toEqual(['nōkar'])
+  expect(romans('ياسا')).toEqual(['yāsā'])
+  expect(romans('菊兒汗')).toEqual(['gūr-khān / kūr-khān'])
+  expect(romans('قز اردو')).toEqual(['Quz-Ordū / Ghuz-Ordū'])
+  expect(romans('ujam')).toEqual(['Ūjām'])
+  expect(romans('zzz')).toEqual([])
 })
