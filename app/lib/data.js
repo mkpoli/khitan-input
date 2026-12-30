@@ -7,6 +7,7 @@ export const ix = {
   /** @type {Map<string, any>} */ byChar: new Map(),
   /** @type {any[]} */ words: [],
   /** @type {any[]} */ liaoshi: [],
+  /** @type {any[]} */ persian: [],
   /** @type {any[]} */ examples: [],
   /** @type {any[]} */ documents: [],
   /** @type {any[]} */ inscriptions: [],
@@ -52,7 +53,7 @@ export function fill(data) {
   ix.wordsByHanzi.clear()
   ix.source.clear()
   ix.readings = []
-  Object.assign(ix, { graphemes: data.graphemes, words: data.words, liaoshi: data.liaoshi ?? [], examples: data.examples, documents: data.documents, inscriptions: data.inscriptions, sources: data.sources, large: data.large, jurchenLinks: data.jurchen ?? [] })
+  Object.assign(ix, { graphemes: data.graphemes, words: data.words, liaoshi: data.liaoshi ?? [], persian: data.persian ?? [], examples: data.examples, documents: data.documents, inscriptions: data.inscriptions, sources: data.sources, large: data.large, jurchenLinks: data.jurchen ?? [] })
   /** @type {Map<string, { pua: string, khitan: string, khitanReading: string, j: string, jurchen: string, reading: string, gloss: string, lw: number | null, items: { rel: string, g: string, w: string }[] }>} */
   const jurchenMap = new Map()
   for (const row of ix.jurchenLinks) {
@@ -116,6 +117,29 @@ export function fill(data) {
     const readings = (e.id ?? []).flatMap((/** @type {any} */ i) => [i.w, i.r, i.r && fold(i.r)])
     e.search = [e.h, e.nt, e.g, ...(e.vr ?? []).map((/** @type {any} */ v) => v.b), ...readings].filter(Boolean).join(' ').toLowerCase()
   }
+  for (const e of ix.persian) {
+    const plainOrig = normalizeArabicPersian(e.o)
+    const plainRoman = stripLatinMarks(e.r)
+    e.search = [e.o, plainOrig, e.r, plainRoman, fold(e.r), e.g, e.h, e.loc, e.cf, e.nt].filter(Boolean).join(' ').toLowerCase()
+  }
+}
+
+export const PERSIAN_CORPORA = /** @type {const} */ (['jami', 'khitan_pa'])
+
+/** Strip Arabic/Persian vowel marks, fold kaf/yeh variants (ك→ک, ي/ى→ی), and normalize ZWNJ to space for search. @param {string} text */
+const normalizeArabicPersian = text => text.replace(/[\u064B-\u065F\u0670]/g, '').replaceAll('\u0643', '\u06A9').replace(/[\u064A\u0649]/g, '\u06CC').replaceAll('\u200C', ' ').replace(/\s+/g, ' ')
+
+/** Remove Latin macrons/dots/acute/caron/ayn/hamza marks so plain ASCII finds Romanized forms. @param {string} text */
+const stripLatinMarks = text => text.normalize('NFD').replace(/[\u0300-\u036fʿʾ']/g, '').normalize('NFC')
+
+/** Persian and Arabic records matching the query and optional corpus filter. @param {string} query @param {string} [corpus] */
+export function searchPersian(query, corpus = '') {
+  const q = query.trim().toLowerCase()
+  const qPlain = stripLatinMarks(normalizeArabicPersian(q))
+  const folded = fold(q)
+  return ix.persian.filter(e =>
+    (!corpus || e.co === corpus)
+    && (!q || e.search.includes(q) || (qPlain && e.search.includes(qPlain)) || (folded && e.search.includes(folded))))
 }
 
 /** Entries of the 遼史 glossary holding the query. @param {string} query @param {boolean} [identified] only those a scholar identifies with a small-script word */

@@ -59,6 +59,12 @@ CREATE TABLE liaoshi_variant (n INTEGER NOT NULL REFERENCES liaoshi_entry, field
   ming TEXT NOT NULL, print_1606 TEXT NOT NULL, status TEXT);
 -- A scholar's identification of a word in the entry (part) with a small-script word. status 'uncertain' is the scholar's own doubt.
 CREATE TABLE liaoshi_identification (n INTEGER NOT NULL REFERENCES liaoshi_entry, part TEXT NOT NULL, spelling TEXT, reading TEXT, source TEXT NOT NULL REFERENCES source, page INTEGER NOT NULL, status TEXT);
+-- Mongolian vocabulary in Rashīd al-Dīn's Jāmiʿ al-Tawārīkh and Khitan words in Persian and Arabic historical sources.
+CREATE TABLE persian_entry (
+  n INTEGER PRIMARY KEY, corpus TEXT NOT NULL, script TEXT NOT NULL, original TEXT NOT NULL, roman TEXT NOT NULL,
+  language TEXT NOT NULL, gloss TEXT NOT NULL, hanzi TEXT, source TEXT NOT NULL REFERENCES source,
+  location TEXT NOT NULL, khitan_cf TEXT, note TEXT
+);
 CREATE TABLE loan_spelling (id INTEGER PRIMARY KEY, section TEXT, hanzi TEXT, spelling TEXT, text TEXT, transliteration TEXT, page INTEGER);
 CREATE TABLE loan_use (spelling_id INTEGER NOT NULL REFERENCES loan_spelling, use TEXT NOT NULL);
 CREATE TABLE bibliography (section TEXT, entry TEXT NOT NULL, page INTEGER);
