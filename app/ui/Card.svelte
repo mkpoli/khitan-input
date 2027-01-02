@@ -2,7 +2,7 @@
   // Everything recorded about the open grapheme: how to use it, Otake's value, every other scholar's
   // value under their name, where the Unicode link came from, and the words it spells.
   import { db } from '../lib/db.svelte.js'
-  import { graphemeAt, ix, wordsWith } from '../lib/data.js'
+  import { graphemeAt, isLegacyOtake, ix, rankOf, wordsWith } from '../lib/data.js'
   import { MARK, fromHex } from '../lib/script.js'
   import { link, route } from '../lib/route.svelte.js'
   import { ui, put, copy, choose, closeCard } from '../lib/ui.svelte.js'
@@ -10,7 +10,8 @@
   import Block from './Block.svelte'
 
   const g = $derived(db.status === 'ready' ? graphemeAt(route.g) : undefined)
-  const otake = $derived((g?.rs ?? []).filter((/** @type {any} */ r) => r.s.startsWith('otake')))
+  const otake = $derived((g?.rs ?? []).filter((/** @type {any} */ r) => r.s.startsWith('otake') && !isLegacyOtake(r.s)).sort((/** @type {any} */ a, /** @type {any} */ b) => rankOf(a) - rankOf(b)))
+  const otakeEarlier = $derived((g?.rs ?? []).filter((/** @type {any} */ r) => isLegacyOtake(r.s)))
   const others = $derived((g?.rs ?? []).filter((/** @type {any} */ r) => !r.s.startsWith('otake')))
   const words = $derived(g ? wordsWith(g.id) : [])
   const numbers = $derived(Object.entries(g?.num ?? {}).filter(([scheme]) => ['chinggeltei1985', 'chinggeltei2010', 'kane2009', 'n4725r'].includes(scheme)))
@@ -67,6 +68,17 @@
         </tbody></table>
       {:else}<p class="ui-hint">{t('card.noReading')}</p>{/if}
     </section>
+
+    {#if otakeEarlier.length}
+      <section>
+        <h3 class="ui-label">{t('card.otakeEarlier')}</h3>
+        <table class="values"><tbody>
+          {#each otakeEarlier as r, i (i)}
+            <tr><td class="said">{r.v}</td><td class="where">{t(`tier.${r.t}`)}<br>{sourceName(r.s)}{where(r)}{r.p ? `, p.${r.p}` : ''}</td></tr>
+          {/each}
+        </tbody></table>
+      </section>
+    {/if}
 
     {#if others.length}
       <section>

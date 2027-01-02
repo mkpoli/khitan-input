@@ -108,6 +108,28 @@ class Database(unittest.TestCase):
 
     def test_later_published_table_leads_the_primary_reading(self):
         self.assertEqual(self.one("SELECT value FROM primary_reading WHERE grapheme='226'"), "ɵ̈ɵ̈")
+        self.assertEqual(self.one("SELECT value_type FROM reading WHERE source='otake2025' AND grapheme='226'"), "V")
+
+    def test_otake_2020_plus_forbids_non_initial_s_and_keeps_schwa_correspondence(self):
+        def has_non_initial_s(text: str) -> bool:
+            for tok in re.split(r"[\s~,/()]+", text or ""):
+                clean = tok.lstrip("*?….-=")
+                if "s" in clean[1:]:
+                    return True
+            return False
+
+        for (val,) in self.db.execute("SELECT value FROM primary_reading"):
+            self.assertFalse(has_non_initial_s(val), f"primary_reading: {val}")
+        for table, col, where in (
+            ("cognate", "form", ""),
+            ("rhyme", "reading", ""),
+            ("loan_spelling", "transliteration", ""),
+            ("form", "transcription", "WHERE source IN ('otake2020', 'otake2024')"),
+        ):
+            for (val,) in self.db.execute(f"SELECT {col} FROM {table} {where}"):
+                self.assertFalse(has_non_initial_s(val), f"{table}.{col}: {val}")
+        for gid, val in (("348", "əə"), ("254", "əd"), ("327", "ee"), ("023", "ed"), ("335", "ää")):
+            self.assertEqual(self.one("SELECT value FROM primary_reading WHERE grapheme=?", gid), val, gid)
 
     def test_dissertation_record_states_its_availability(self):
         self.assertIn('abstracts only', self.one("SELECT terms FROM source WHERE id='otake2020'"))

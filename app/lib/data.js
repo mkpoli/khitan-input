@@ -29,12 +29,18 @@ export function largeGlyphs(pua) {
   return (pua ?? '').split(' ').filter(Boolean).map(hex => String.fromCodePoint(parseInt(hex, 16))).join('')
 }
 
-/** Otake's values rank above other scholars', stated values above inferred ones. @param {any} r */
-function rankOf(r) {
+/** Pre-2020 Otake papers whose notation predates the dissertation (e/ee for ə/əə, ä for e, non-initial s in 2015–2017). */
+export const LEGACY_OTAKE_SOURCES = new Set(['otake2015', 'otake2016', 'otake2017', 'otake2018'])
+
+/** Whether a source ID uses Otake's pre-2020 transcription system. @param {string} [src] */
+export const isLegacyOtake = src => Boolean(src && LEGACY_OTAKE_SOURCES.has(src))
+
+/** Otake's 2020+ values rank above earlier Otake papers and other scholars', stated values above inferred ones. @param {any} r */
+export function rankOf(r) {
   if (r.s === 'otake2025') return 0
-  if (r.s === 'otake2020') return r.t?.startsWith('stated') ? 0 : r.t === 'single_grapheme_word' ? 1 : 2
-  if (r.s?.startsWith('otake')) return 3
-  return 4
+  if (r.s === 'otake2020') return r.t?.startsWith('stated') ? 1 : r.t === 'single_grapheme_word' ? 2 : 3
+  if (r.s?.startsWith('otake')) return 4
+  return 5
 }
 
 const ROLE_ORDER = /** @type {Record<string, number>} */ ({ whole: 0, initial: 1, medial: 2, final: 3 })
@@ -190,19 +196,22 @@ export function searchReadings(query) {
   return [...best].sort((a, b) => a[1] - b[1] || a[0].id.localeCompare(b[0].id)).map(([g]) => g)
 }
 
-/** The value a reading search matched, which may not be the primary one. @param {any} g @param {string} query */
+/** The value a reading search matched, preferring Otake's 2020+ notation over earlier editions and other scholars. @param {any} g @param {string} query */
 export function matchedReading(g, query) {
   const key = fold(query.trim())
-  const values = (g.rs ?? []).filter((/** @type {any} */ r) => r.k !== 'semantic' && r.k !== 'mnemonic')
+  const values = (g.rs ?? [])
+    .filter((/** @type {any} */ r) => r.k !== 'semantic' && r.k !== 'mnemonic')
+    .sort((/** @type {any} */ a, /** @type {any} */ b) => rankOf(a) - rankOf(b))
   const hit = values.find((/** @type {any} */ r) => fold(r.v) === key) ?? values.find((/** @type {any} */ r) => key && fold(r.v).startsWith(key))
   return hit?.v ?? g.v
 }
 
-/** Words whose form, gloss, Chinese or segmentation holds the query. @param {string} query @param {string} [kind] @param {string} [branch] */
-export function searchWords(query, kind = '', branch = '') {
+/** Words whose form, gloss, Chinese or segmentation holds the query. Excludes pre-2020 Otake notations by default so the active transcription system stays consistent. @param {string} query @param {string} [kind] @param {string} [branch] @param {boolean} [includeLegacy] */
+export function searchWords(query, kind = '', branch = '', includeLegacy = false) {
   const q = query.trim().toLowerCase()
   const folded = fold(q)
   return ix.words.filter(w => {
+    if (!includeLegacy && isLegacyOtake(w.src)) return false
     if (kind === 'paired') {
       if (!w.large?.length) return false
     } else if (kind && w.k !== kind) {
@@ -228,8 +237,9 @@ export function lookup(query) {
 /** The grapheme a link names. A `U+` link follows its code point to a grapheme now filed under a catalogue number. @param {string} id */
 export const graphemeAt = id => ix.byId.get(id) ?? (/^U\+[0-9A-F]{4,5}$/.test(id) ? ix.byChar.get(fromHex(id.slice(2))) : undefined)
 
-/** Words whose spelling holds a grapheme. @param {string} id */
-export const wordsWith = id => ix.words.filter(w => w.sp && w.sp.replace(/~/g, ' ').split(/\s+/).includes(id))
+/** Words whose spelling holds a grapheme. Excludes pre-2020 Otake notations by default. @param {string} id @param {boolean} [includeLegacy] */
+export const wordsWith = (id, includeLegacy = false) => ix.words.filter(w =>
+  (includeLegacy || !isLegacyOtake(w.src)) && w.sp && w.sp.replace(/~/g, ' ').split(/\s+/).includes(id))
 
 /** The graphemes of a spelling that have no code point, each once. @param {string} [sp] @returns {any[]} */
 export const uncoded = sp => [...new Set((sp ?? '').replace(/~/g, ' ').split(/\s+/).filter(Boolean))]

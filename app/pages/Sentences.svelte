@@ -15,6 +15,7 @@
   <header class="ui-page-head">
     <h1 class="ui-page-title">{t('nav.sentences')}</h1>
     <p class="ui-page-intro">{t('sentences.intro')}</p>
+    <p class="notation-note">{t('sentences.notationNotice')}</p>
   </header>
   {#if !ready}<p class="ui-empty">{t('common.loading')}</p>{:else}
     {#each ix.examples as e (e.n)}
@@ -39,6 +40,7 @@
 </div>
 
 <style>
+  .notation-note{margin-top:var(--ui-space-xs);padding:var(--ui-space-xs) var(--ui-space-sm);border:1px solid var(--ui-color-border);border-radius:var(--ui-radius-sm);background:var(--ui-color-surface-sunken);color:var(--ui-color-ink-soft);font-size:var(--ui-text-xs)}
   .example{display:grid;gap:var(--ui-space-xs);padding-block:var(--ui-space-lg);border-bottom:1px solid var(--ui-color-border)}
   .meta{display:flex;align-items:center;gap:var(--ui-space-sm);color:var(--ui-color-ink-soft);font-size:var(--ui-text-sm)}
   .words{display:flex;flex-wrap:wrap;gap:var(--ui-space-sm) var(--ui-space-md);align-items:flex-start}

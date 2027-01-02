@@ -44,7 +44,7 @@ def main():
         used.add(cp)
         c = chars.get(cp, {})
         p = primary.get(g["id"], {})
-        types = {r["value_type"] for r in rows(db, f"SELECT value_type FROM reading WHERE grapheme='{g['id']}' AND source='otake2020' AND value_type IS NOT NULL")}
+        types = {r["value_type"] for r in rows(db, f"SELECT value_type FROM reading WHERE grapheme='{g['id']}' AND source IN ('otake2020', 'otake2025') AND value_type IS NOT NULL")}
         graphemes.append(compact({
             "id": g["id"], "cp": cp, "st": g["status"], "tg": g["target"], "um": g["unicode_method"], "uc": g["unicode_confidence"],
             "cand": g["unicode_candidate"], "v": p.get("value"), "vt": p.get("tier"), "vs": p.get("source"), "vp": p.get("page"),

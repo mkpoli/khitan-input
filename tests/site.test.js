@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import { COGNATE_BRANCH_KEYS, cognatePreview, DAGGER_SOURCES, fill, graphemeAt, hasBranch, inBranch, ix, jurchenForLarge, jurchenLink, largeGlyphs, largeHanzi, largeUses, matchedReading, PERSIAN_CORPORA, phoneticTable, quotedSpellings, reflexHead, searchLiaoshi, searchPersian, searchTurkic, searchWords, smallForHanzi, smallForLarge, turkicDisputed, uncoded } from '../app/lib/data.js'
+import { COGNATE_BRANCH_KEYS, cognatePreview, DAGGER_SOURCES, fill, graphemeAt, hasBranch, inBranch, isLegacyOtake, ix, jurchenForLarge, jurchenLink, largeGlyphs, largeHanzi, largeUses, matchedReading, PERSIAN_CORPORA, phoneticTable, quotedSpellings, rankOf, reflexHead, searchLiaoshi, searchPersian, searchTurkic, searchWords, smallForHanzi, smallForLarge, turkicDisputed, uncoded, wordsWith } from '../app/lib/data.js'
 import { readFileSync } from 'node:fs'
 import { indexShapes, parseShapes, rankShapes, rasterize, SIZE } from '../app/lib/shape.js'
 import { blockRows, fold, parseWord, FILLER } from '../app/lib/script.js'
@@ -424,4 +424,40 @@ test('Persian, Arabic, Tuyuhun, and Old Tibetan records are searched by original
   expect(romans('འ་ཞ')).toEqual(["'a-zha"])
   expect(romans('dru-gu')).toEqual(['dru-gu'])
   expect(romans('zzz')).toEqual([])
+})
+
+describe('Otake transcription consistency', () => {
+  test('separates pre-2020 Otake editions from the active 2020+ system and forbids non-initial s in default results', () => {
+    fill(structuredClone(codeData))
+    expect(isLegacyOtake('otake2015')).toBe(true)
+    expect(isLegacyOtake('otake2016')).toBe(true)
+    expect(isLegacyOtake('otake2017')).toBe(true)
+    expect(isLegacyOtake('otake2018')).toBe(true)
+    expect(isLegacyOtake('otake2020')).toBe(false)
+    expect(isLegacyOtake('otake2024')).toBe(false)
+    expect(isLegacyOtake('otake2025')).toBe(false)
+
+    const defaultWords = searchWords('')
+    expect(defaultWords.every(w => !isLegacyOtake(w.src))).toBe(true)
+    const hasNonInitialS = (/** @type {string} */ s) => s.split(/[\s~,/()]+/).some(tok => tok.replace(/^[*?….\-=]+/, '').slice(1).includes('s'))
+    expect(defaultWords.filter(w => hasNonInitialS(w.f ?? ''))).toEqual([])
+    expect(searchWords('mağas')).toEqual([])
+    expect(searchWords('mağas', '', '', true).some(w => w.src === 'otake2016')).toBe(true)
+
+    expect(wordsWith('254').every(w => !isLegacyOtake(w.src))).toBe(true)
+    expect(wordsWith('254', true).some(w => isLegacyOtake(w.src))).toBe(true)
+  })
+
+  test('ranks 2025/2020 readings ahead of 2018/2015 and places 226 ɵ̈ɵ̈ in V', () => {
+    fill(structuredClone(codeData))
+    const g254 = ix.byId.get('254')
+    const g348 = ix.byId.get('348')
+    const g226 = ix.byId.get('226')
+    expect(matchedReading(g254, 'ed')).toBe('əd')
+    expect(matchedReading(g348, 'ee')).toBe('əə')
+    expect(rankOf({ s: 'otake2025', t: 'stated' })).toBeLessThan(rankOf({ s: 'otake2020', t: 'stated' }))
+    expect(rankOf({ s: 'otake2020', t: 'stated' })).toBeLessThan(rankOf({ s: 'otake2018', t: 'stated' }))
+    expect(g226?.ty).toBe('V')
+    expect(g226?.v).toBe('ɵ̈ɵ̈')
+  })
 })

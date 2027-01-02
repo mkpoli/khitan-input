@@ -16,13 +16,15 @@
   let identified = $state(false)
   let part = $state('')
   let corpus = $state('')
+  let includeLegacy = $state(false)
   let limit = $state(100)
   const ready = $derived(db.status === 'ready')
-  const hits = $derived(ready && kind !== 'liaoshi' && kind !== 'turkic' && kind !== 'persian' ? searchWords(query, kind, kind === 'cognate' ? branch : '') : [])
+  const showLegacyToggle = $derived(kind === '' || kind === 'form')
+  const hits = $derived(ready && kind !== 'liaoshi' && kind !== 'turkic' && kind !== 'persian' ? searchWords(query, kind, kind === 'cognate' ? branch : '', showLegacyToggle && includeLegacy) : [])
   const entries = $derived(ready && (kind === 'liaoshi' || (!kind && query.trim())) ? searchLiaoshi(query, kind === 'liaoshi' && identified) : [])
   const turkic = $derived(ready && (kind === 'turkic' || (!kind && query.trim())) ? searchTurkic(query, kind === 'turkic' ? part : '') : [])
   const persian = $derived(ready && (kind === 'persian' || (!kind && query.trim())) ? searchPersian(query, kind === 'persian' ? corpus : '') : [])
-  $effect(() => { void query; void kind; void branch; void identified; void part; void corpus; limit = 100 })
+  $effect(() => { void query; void kind; void branch; void identified; void part; void corpus; void includeLegacy; limit = 100 })
 </script>
 
 <div class="ui-page" data-width="wide">
@@ -37,6 +39,9 @@
     {#each ['', 'paired', 'cognate', 'loan', 'rhyme', 'form', 'liaoshi', 'turkic', 'persian'] as key (key)}
       <button type="button" class="ui-chip" aria-pressed={kind === key} onclick={() => { kind = key; if (key !== 'cognate') branch = ''; if (key !== 'turkic') part = ''; if (key !== 'persian') corpus = '' }}>{t(key === 'paired' ? 'words.paired' : key ? `kind.${key}` : 'graphemes.all')}</button>
     {/each}
+    {#if showLegacyToggle}
+      <button type="button" class="ui-chip legacy-toggle" aria-pressed={includeLegacy} onclick={() => { includeLegacy = !includeLegacy }}>{t('words.includeLegacy')}</button>
+    {/if}
     <span class="ui-count">{hits.length + entries.length + turkic.length + persian.length}</span>
   </div>
   {#if kind === 'cognate'}
