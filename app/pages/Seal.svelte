@@ -25,20 +25,25 @@
   <SealSpecimen bind:weight />
 
   {#each seal.inscriptions as inscription (inscription.id)}
-    <section class="ui-section cover-section">
-      <figure class="cover">
-        <img src={inscription.image} width={inscription.image_width} height={inscription.image_height}
-          alt={`${inscription.title} (${inscription.plate})`} decoding="async" />
-        <figcaption class="ui-hint">
-          <span>{inscription.plate} · {inscription.object} · {inscription.date}</span><br />
-          {t('seal.figure')} <span class="credit">{inscription.source_record.author} · {inscription.source_record.licence}</span>
-        </figcaption>
-      </figure>
+    <section class="ui-section cover-section" class:no-image={!inscription.image}>
+      {#if inscription.image}
+        <figure class="cover">
+          <img src={inscription.image} width={inscription.image_width} height={inscription.image_height}
+            alt={`${inscription.title} (${inscription.plate})`} decoding="async" />
+          <figcaption class="ui-hint">
+            <span>{inscription.plate} · {inscription.object} · {inscription.date}</span><br />
+            {t('seal.figure')} <span class="credit">{inscription.source_record.author} · {inscription.source_record.licence}</span>
+          </figcaption>
+        </figure>
+      {/if}
 
       <div class="record">
         <h2 class="title">{inscription.title}</h2>
         <p class="meta">
           {inscription.person} · {inscription.plate} · {inscription.date}
+          {#if !inscription.image && inscription.source_record?.url}
+            · <a href={inscription.source_record.url} rel="noopener noreferrer">{t('seal.refPhoto')}</a>
+          {/if}
         </p>
         <p class="reading">
           <span class="ui-hint">{t('seal.firstLine')}</span>
@@ -60,7 +65,12 @@
             <li class="block" style={`grid-column:${inscription.columns - block.col + 1};grid-row:${block.row}`}
               title={`${block.id}: ${block.identification ?? t('seal.unidentified')}${block.unicode ? ` ${block.unicode}` : ''}`}>
               <span class="id">{block.id}</span>
-              <span class="pos">{block.col}·{block.row}</span>
+              {#if !inscription.image && block.identification}
+                <span class="char">{block.identification}</span>
+                <span class="code">{block.unicode}</span>
+              {:else}
+                <span class="pos">{block.col}·{block.row}</span>
+              {/if}
             </li>
           {/each}
         </ol>
@@ -76,7 +86,7 @@
     </div>
     <p class="typeface-note">{t('seal.typeface.note')}</p>
     <div class="typeface-grid" style:--seal-weight={weight}>
-      {#each seal.forms as form (form.id)}
+      {#each seal.forms.filter(form => form.id in mappings.blocks) as form (form.id)}
         <span class="typeface-cell">
           <span class="typeface-glyph" style={mappings.font_alternates.includes(form.id) ? 'font-feature-settings:"ss01" 1' : ''}>{form.identification}</span>
           <span class="typeface-code">{form.id} · {form.unicode}</span>
@@ -111,6 +121,10 @@
 
 <style>
   .cover-section{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:var(--ui-space-2xl);align-items:start}
+  .cover-section.no-image{grid-template-columns:minmax(0,1fr)}
+  .cover-section.no-image .blocks{grid-auto-rows:84px;max-inline-size:520px}
+  .block .char{font-family:'Noto Serif Khitan Small Script';font-size:28px;line-height:1.1}
+  .block .code{color:var(--ui-color-ink-muted);font-size:10px;font-variant-numeric:tabular-nums}
   .cover{margin:0;display:flex;flex-direction:column;gap:var(--ui-space-xs)}
   .cover img{inline-size:100%;block-size:auto;border:1px solid var(--ui-color-border);border-radius:var(--ui-radius-sm);background:#111}
   .cover figcaption{max-inline-size:60ch}
