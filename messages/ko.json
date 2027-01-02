@@ -109,6 +109,8 @@
   "persian.corpus": "문헌군",
   "persian.corpus.jami": "『집사』 (몽골어)",
   "persian.corpus.khitan_pa": "페르시아·아랍 사료 (거란·요)",
+  "persian.corpus.tuyuhun_zh": "『위서』 등 한문 사료 (토욕혼·선비)",
+  "persian.corpus.tuyuhun_bo": "돈황 고티베트어 사료 (토욕혼·돌궐)",
   "persian.citation": "출전",
   "persian.khitanCf": "거란어 대조",
   "persian.note": "비고",

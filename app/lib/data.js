@@ -150,7 +150,7 @@ export function turkicDisputed(w) {
   return doubts.some((/** @type {any} */ d) => origins.some((/** @type {any} */ o) => author(o) !== author(d)))
 }
 
-export const PERSIAN_CORPORA = /** @type {const} */ (['jami', 'khitan_pa'])
+export const PERSIAN_CORPORA = /** @type {const} */ (['jami', 'khitan_pa', 'tuyuhun_zh', 'tuyuhun_bo'])
 
 /** Strip Arabic/Persian vowel marks, fold kaf/yeh variants (ك→ک, ي/ى→ی), and normalize ZWNJ to space for search. @param {string} text */
 const normalizeArabicPersian = text => text.replace(/[\u064B-\u065F\u0670]/g, '').replaceAll('\u0643', '\u06A9').replace(/[\u064A\u0649]/g, '\u06CC').replaceAll('\u200C', ' ').replace(/\s+/g, ' ')
