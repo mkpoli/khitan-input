@@ -109,6 +109,8 @@
   "persian.corpus": "文獻群",
   "persian.corpus.jami": "《史集》（蒙古語）",
   "persian.corpus.khitan_pa": "波斯・阿拉伯史料（契丹・遼）",
+  "persian.corpus.tuyuhun_zh": "《魏書》等漢文史料（吐谷渾・鮮卑）",
+  "persian.corpus.tuyuhun_bo": "敦煌古藏文史料（吐谷渾・突厥）",
   "persian.citation": "出處",
   "persian.khitanCf": "契丹語對照",
   "persian.note": "備註",

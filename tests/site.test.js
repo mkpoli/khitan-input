@@ -403,11 +403,13 @@ test('words connected with Turkic are found by either side, and borrowings come 
   expect(searchTurkic('阿魯敦')[0].by[0].nt).toEqual(['rejects two other explanations', '否定另外兩種解釋', '否定另外两种解释', '他の2説を退ける', '다른 두 해석을 기각함'])
 })
 
-test('Persian and Arabic records are searched by original script, Romanization, gloss, and Chinese', () => {
-  expect(PERSIAN_CORPORA).toEqual(['jami', 'khitan_pa'])
-  expect(ix.persian).toHaveLength(32)
+test('Persian, Arabic, Tuyuhun, and Old Tibetan records are searched by original script, Romanization, gloss, and Chinese', () => {
+  expect(PERSIAN_CORPORA).toEqual(['jami', 'khitan_pa', 'tuyuhun_zh', 'tuyuhun_bo'])
+  expect(ix.persian).toHaveLength(52)
   expect(searchPersian('', 'jami')).toHaveLength(22)
   expect(searchPersian('', 'khitan_pa')).toHaveLength(10)
+  expect(searchPersian('', 'tuyuhun_zh')).toHaveLength(13)
+  expect(searchPersian('', 'tuyuhun_bo')).toHaveLength(7)
   const romans = (/** @type {string} */ q) => searchPersian(q).map(e => e.r)
   expect(romans('قوریلتای')).toEqual(['qūrīltāy'])
   expect(romans('quriltay')).toEqual(['qūrīltāy'])
@@ -417,5 +419,9 @@ test('Persian and Arabic records are searched by original script, Romanization, 
   expect(romans('菊兒汗')).toEqual(['gūr-khān / kūr-khān'])
   expect(romans('قز اردو')).toEqual(['Quz-Ordū / Ghuz-Ordū'])
   expect(romans('ujam')).toEqual(['Ūjām'])
+  expect(romans('阿干')).toEqual(['*aqan'])
+  expect(romans('比德真')).toEqual(['*bitigčin'])
+  expect(romans('འ་ཞ')).toEqual(["'a-zha"])
+  expect(romans('dru-gu')).toEqual(['dru-gu'])
   expect(romans('zzz')).toEqual([])
 })

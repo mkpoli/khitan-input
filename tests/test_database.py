@@ -89,9 +89,11 @@ class Database(unittest.TestCase):
                 self.assertIn(grapheme, graphemes, part)
 
     def test_persian_records_keep_original_roman_and_known_sources(self):
-        self.assertEqual(self.one("SELECT count(*) FROM persian_entry"), 32)
+        self.assertEqual(self.one("SELECT count(*) FROM persian_entry"), 52)
         self.assertEqual(self.one("SELECT count(*) FROM persian_entry WHERE corpus='jami'"), 22)
         self.assertEqual(self.one("SELECT count(*) FROM persian_entry WHERE corpus='khitan_pa'"), 10)
+        self.assertEqual(self.one("SELECT count(*) FROM persian_entry WHERE corpus='tuyuhun_zh'"), 13)
+        self.assertEqual(self.one("SELECT count(*) FROM persian_entry WHERE corpus='tuyuhun_bo'"), 7)
         self.assertEqual(self.one("SELECT count(*) FROM persian_entry WHERE original='' OR roman=''"), 0)
         for (source,) in self.db.execute("SELECT DISTINCT source FROM persian_entry"):
             self.assertEqual(self.one("SELECT count(*) FROM source WHERE id=?", source), 1, source)

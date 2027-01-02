@@ -13,7 +13,7 @@
 
 <li class="entry">
   <button class="main" type="button" aria-expanded={open} onclick={() => { open = !open }}>
-    <span class="orig" dir="rtl" lang={e.sc}>{e.o}</span>
+    <span class="orig" dir={e.sc === 'fa' || e.sc === 'ar' ? 'rtl' : 'ltr'} lang={e.sc}>{e.o}</span>
     <span class="roman">{e.r}</span>
     <span class="gloss">{e.g}</span>
     {#if e.h}<span class="pill" lang="zh-Hant">{e.h}</span>{/if}
