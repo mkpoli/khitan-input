@@ -31,7 +31,7 @@
     <h2 id="specimen-title">Qingling Seal</h2>
     <div class="presets">
       {#each covers as cover (cover.id)}
-        <button type="button" aria-pressed={sample === cover.text} onclick={() => sample = cover.text}>{t(cover.id === 'xuanyi' ? 'seal.xuanyi' : 'seal.daozong')}</button>
+        <button type="button" aria-pressed={sample === cover.text} onclick={() => sample = cover.text}>{t(`seal.${cover.id}`)}</button>
       {/each}
       <button type="button" aria-pressed={sample === proposed} onclick={() => sample = proposed}>{t('seal.proposed')}</button>
     </div>
