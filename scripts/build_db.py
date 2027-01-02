@@ -174,7 +174,8 @@ def main() -> None:
     for gid in sorted({r["grapheme"] for r in papers if r["grapheme"].startswith("x") or r["grapheme"].startswith("k")}):
         raise SystemExit(f"unidentified grapheme in a table: {gid}")
     for r in papers:
-        db.execute("INSERT INTO reading VALUES (?,?,?,?,?,?,?,?,?)", (r["grapheme"], assigned.get(r["grapheme"], (None,))[0], r["source"], r["value"].lstrip("*").rstrip("?"), "phonetic", None, r["tier"], r["location"], r["page"]))
+        vtype = {"TABLE I": "V", "TABLE II": "VC"}.get(r["location"]) if r["source"] == "otake2025" else None
+        db.execute("INSERT INTO reading VALUES (?,?,?,?,?,?,?,?,?)", (r["grapheme"], assigned.get(r["grapheme"], (None,))[0], r["source"], r["value"].lstrip("*").rstrip("?"), "phonetic", vtype, r["tier"], r["location"], r["page"]))
     # Primary, in the dissertation's notation: the 2025 tables, then the dissertation by evidence
     db.executescript("""
     INSERT INTO primary_reading

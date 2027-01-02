@@ -20,7 +20,8 @@
   /** @param {any[]} list @param {string} coda */
   const row = (list, coda) => VOWELS.map(vowel => list.filter(g => { const [v, c] = split(g.v); return v === vowel && c === coda }))
 
-  const vs = $derived(valued.filter(g => g.ty === 'V'))
+  const LONG_VOWELS = ['əə', 'aa', 'ɵɵ', 'oo', 'uu', 'ʊʊ', 'ii', 'ee', 'ää', 'ɵ̈ɵ̈', 'öö', 'üü', 'ıı']
+  const vs = $derived(valued.filter(g => g.ty === 'V').sort((a, b) => (LONG_VOWELS.indexOf(a.v) + 1 || 99) - (LONG_VOWELS.indexOf(b.v) + 1 || 99)))
   const vcs = $derived(valued.filter(g => g.ty === 'VC'))
   const vccs = $derived(valued.filter(g => g.ty === 'VCC'))
   const placed = $derived(new Set([...vs, ...vcs, ...vccs]))

@@ -1,7 +1,7 @@
 <script>
   // A word in a list: its block, form and meaning, opening onto its evidence.
   import { choose, copy, put } from '../lib/ui.svelte.js'
-  import { cognatePreview, DAGGER_SOURCES, inBranch, quotedSpellings, uncoded } from '../lib/data.js'
+  import { cognatePreview, DAGGER_SOURCES, inBranch, isLegacyOtake, quotedSpellings, uncoded } from '../lib/data.js'
   import { go, link } from '../lib/route.svelte.js'
   import { t } from '../lib/i18n.svelte.js'
   import Block from './Block.svelte'
@@ -12,6 +12,7 @@
   let note = $state('')
   const spellings = $derived((w.sp ?? '').split('~').map((/** @type {string} */ s) => s.trim()))
   const scholar = $derived(t(`scholar.${w.src}`))
+  const legacy = $derived(isLegacyOtake(w.src))
   const missing = $derived(uncoded(w.sp))
   const large = $derived(w.large ?? [])
   const preview = $derived(cognatePreview(w.rf, branch))
@@ -73,6 +74,7 @@
           {/each}
         </span>
       {/if}
+      {#if legacy}<span class="edition-badge">{scholar}</span>{/if}
       <span class="kind ui-hint">{t(`kind.${w.k}`)}</span>
     </button>
     {#if w.x}<button class="ui-button" data-size="icon-sm" data-variant="quiet" type="button" aria-label={t('card.add')} title={t('card.add')} onclick={() => put(`${w.x} `)}>+</button>{/if}
@@ -157,6 +159,7 @@
   .cog-pill[data-active='true'] .cog-lang{color:var(--ui-color-accent-ink)}
   .cog-lang{font-size:var(--ui-text-2xs);color:var(--ui-color-ink-muted)}
   .kind{margin-inline-start:auto;font-size:var(--ui-text-2xs)}
+  .edition-badge{padding:0 5px;border:1px solid var(--ui-color-border-strong);border-radius:var(--ui-radius-xs);background:var(--ui-color-surface-sunken);color:var(--ui-color-ink-soft);font-size:var(--ui-text-2xs);white-space:nowrap}
   .more{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:2px var(--ui-space-md);margin:var(--ui-space-xs) 0 var(--ui-space-sm) 64px;font-size:var(--ui-text-xs)}
   .more dt{color:var(--ui-color-ink-muted)}
   .more dd{margin:0;overflow-wrap:anywhere}
